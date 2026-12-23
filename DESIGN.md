@@ -669,7 +669,7 @@ On a page colour the pale fills would fade into the page, most of all the pale b
 
 ## Decisions and open questions
 
-**Waiting for the user:** the confirmation of this file on the sample. Until then the status is "proposed".
+None. The user confirmed this file on the sample on 2026-12-23.
 
 Decided by the user on the mock (2026-12-23):
 

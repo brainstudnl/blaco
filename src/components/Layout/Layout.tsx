@@ -2,7 +2,7 @@ import classNames from 'classnames/bind';
 import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { Fragment, PropsWithChildren, useLayoutEffect } from 'react';
-import { getSection } from '@blaco/utils/getSection';
+import { getPageColour } from '@blaco/utils/getPageColour';
 import styles from './Layout.module.css';
 
 const cx = classNames.bind(styles);
@@ -23,17 +23,19 @@ interface IProps extends PropsWithChildren<{}> {}
 export function Layout({ children }: IProps) {
   // The route, not the address: an unknown id shows the neutral 404 page.
   const { pathname } = useRouter();
-  const section = getSection(pathname);
-  // The ladder is its own section, with its own action.
+  const page = getPageColour(pathname);
+  // The ladder is another sport, with its own action.
   const action =
-    section === 'foosball'
+    page === 'ladder'
       ? { href: '/ladder/matches/create', label: 'Wedstrijd registreren' }
       : { href: '/tournaments/create', label: 'Nieuw toernooi' };
 
   // _document sets it for the first page, this follows client navigation.
   useLayoutEffect(() => {
-    document.documentElement.dataset.section = section;
-  }, [section]);
+    const root = document.documentElement;
+    if (page) root.dataset.page = page;
+    else delete root.dataset.page;
+  }, [page]);
 
   // Rendered twice, so the focus order matches the screen at both widths.
   const actionLink = (className: string) => (
@@ -51,7 +53,7 @@ export function Layout({ children }: IProps) {
 
   return (
     <Fragment>
-      <header className={cx(styles.header)} data-section="neutral">
+      <header className={cx(styles.header)}>
         <div className={cx(styles.inner)}>
           <Link href="/" className={cx(styles.brand)}>
             Blaco

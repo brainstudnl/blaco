@@ -14,40 +14,32 @@
   --neutral-12: #2b2f2d;
   --ink: #05100b;
 
-  /* Padel accent. Same run, accent ramp */
-  --padel-1: #f7fffb;
-  --padel-2: #eefdf6;
-  --padel-3: #d9faea;
-  --padel-4: #c4f5df;
-  --padel-5: #abefd2;
-  --padel-6: #8fe8c3;
-  --padel-7: #6addb2;
-  --padel-8: #1fc895;
-  --padel-9: #00d7a0;
-  --padel-10: #00c18f;
-  --padel-11: #007556;
-  --padel-12: #003727;
-  --padel-on-solid: #05100b;
+  /* Page hues. Steps of palette.mjs --chroma vivid --scheme light, per seed:
+     step 4 = pale, step 5 or 6 = the page, step 12 = quiet text on the page */
+  --mint-4: #c4f5df; /* seed 166.19 */
+  --mint-5: #abefd2;
+  --mint-12: #003727;
+  --blue-4: #d2ecff; /* seed 240 */
+  --blue-5: #bee4ff;
+  --blue-12: #0d3147;
+  --pink-4: #ffddee; /* seed 346.19 */
+  --pink-6: #ffbbdf;
+  --pink-12: #4c1637;
+  --yellow-4: #f0eabd; /* seed 100 */
+  --yellow-5: #f7e57a; /* derived: oklch(0.915 0.13 100), the ramp's hue with raised chroma */
+  --yellow-12: #352e00;
 
-  /* Foosball accent. palette.mjs --seed 346.19 --chroma vivid --scheme light */
-  --foosball-1: #fffcfd;
-  --foosball-2: #fff6fa;
-  --foosball-3: #ffeaf4;
-  --foosball-4: #ffddee;
-  --foosball-5: #ffcde7;
-  --foosball-6: #ffbbdf;
-  --foosball-7: #ffa1d5;
-  --foosball-8: #ff6ec5;
-  --foosball-9: #f728b2;
-  --foosball-10: #dd139e;
-  --foosball-11: #9e3475;
-  --foosball-12: #4c1637;
-  --foosball-on-solid: #140a0f;
+  /* Court stickers: four strong ramp steps of about equal lightness */
+  --court-1: #4eb5f6; /* blue, seed 240 step 8 */
+  --court-2: #ff70bb; /* pink, seed 350 step 8 */
+  --court-3: #00d7a0; /* green, seed 166.19 step 9 */
+  --court-4: #b296ff; /* violet, seed 295 step 8 */
 
-  /* Functional colours */
+  /* Functional colours. Seeds 25, 145, 85 and 240 */
   --error-3: #ffebe9;
   --error-9: #ff002b;
   --error-11: #a93433;
+  --error-12: #521615;
   --success-3: #dafbd9;
   --success-9: #00dd3e;
   --success-11: #03791f;
@@ -58,36 +50,50 @@
   --info-9: #0eafff;
   --info-11: #226a95;
 
-  /* Medals. Gold: seed 85 vivid step 9. Silver: neutral 7. Bronze: seed 50 balanced step 9 */
+  /* Medals. Gold: seed 85 vivid step 9. Silver: neutral 7. Bronze: seed 50 balanced step 9.
+     Bright gold for a whole table row, derived: oklch(0.83 0.17 85), the gold hue, lighter */
   --medal-gold: #e6ad00;
+  --medal-gold-bright: #f9bd01;
   --medal-silver: #bcc6c2;
   --medal-bronze: #e68a53;
 
-  /* Semantic aliases */
-  --background: var(--neutral-3);
+  /* Surfaces and text */
   --surface: var(--neutral-1);
-  --surface-hover: var(--neutral-2);
   --surface-disabled: var(--neutral-4);
-  --rule: var(--neutral-7);
   --border-disabled: var(--neutral-8);
   --outline: var(--ink);
+  --rule: var(--ink);
   --text: var(--ink);
   --text-secondary: var(--neutral-11);
   --text-disabled: var(--neutral-11);
+  --text-error: var(--error-11);
 
-  /* Section accent. Padel is the default; Layout switches it once per page. */
-  --accent-subtle: var(--padel-3);
-  --accent-solid: var(--padel-9);
-  --accent-on-solid: var(--padel-on-solid);
-  --accent-text: var(--padel-11);
+  /* Strong: solid black for what counts and for what is selected, the only fill with light text */
+  --strong: var(--ink);
+  --on-strong: var(--neutral-1);
 
-  /* Status tags: pale fill, dark text, own icon */
+  /* Page. The default is the neutral page; Layout sets data-page once per route */
+  --page: var(--neutral-4);
+  --page-subtle: var(--neutral-3);
+  --page-text: var(--ink);
+  --page-text-quiet: var(--neutral-11);
+  --page-text-error: var(--error-12);
+
+  /* Court sticker and medal rows */
+  --court-text: var(--ink);
+  --row-gold: var(--medal-gold-bright);
+  --row-silver: var(--medal-silver);
+  --row-bronze: var(--medal-bronze);
+  --row-text: var(--ink);
+
+  /* Status tags: pale fill in a card, card colour on a page, dark text, own icon */
   --status-planned-bg: var(--warning-3);
   --status-planned-text: var(--warning-11);
   --status-active-bg: var(--info-3);
   --status-active-text: var(--info-11);
   --status-done-bg: var(--neutral-4);
   --status-done-text: var(--neutral-11);
+  --status-on-page-bg: var(--surface);
 
   /* Type: Inter for everything */
   --font: 'Inter', system-ui, sans-serif;
@@ -119,11 +125,17 @@
   --radius-lg: 16px;
   --radius-full: 999px;
 
-  /* Depth: one hard shadow, only on things you can press */
+  /* Depth: one hard shadow, only on things you can press.
+     The main button is black, so its shadow starts with a gap in the card colour. */
   --shadow-offset: 4px;
+  --shadow-gap: 2px;
   --shadow: var(--shadow-offset) var(--shadow-offset) 0 var(--ink);
   --shadow-hover: 5px 5px 0 var(--ink);
   --shadow-pressed: 0 0 0 var(--ink);
+  --shadow-strong: var(--shadow-gap) var(--shadow-gap) 0 var(--surface),
+    6px 6px 0 var(--ink);
+  --shadow-strong-hover: var(--shadow-gap) var(--shadow-gap) 0 var(--surface),
+    7px 7px 0 var(--ink);
 
   /* Spacing */
   --space-1: 0.25rem;
@@ -141,9 +153,9 @@
   --content-width: 48rem;
   --table-cell-y: 0.625rem;
   --table-cell-x: 0.5rem;
-  --table-cell-x-wide: 0.75rem;
-  --table-rank-width: 2.5rem;
-  --table-points-width: 3.75rem;
+  --table-edge: 0.75rem;
+  --table-rank-width: 3rem;
+  --table-points-width: 4.25rem;
 
   /* Motion: only on hover and press */
   --duration-press: 80ms;
@@ -156,15 +168,23 @@
   --focus-ring: var(--ink);
   --focus-gap-color: var(--surface);
 }
-[data-section='foosball'] {
-  --accent-subtle: var(--foosball-3);
-  --accent-solid: var(--foosball-9);
-  --accent-on-solid: var(--foosball-on-solid);
-  --accent-text: var(--foosball-11);
+[data-page='ranking'] {
+  --page: var(--mint-5);
+  --page-subtle: var(--mint-4);
+  --page-text-quiet: var(--mint-12);
 }
-[data-section='neutral'] {
-  --accent-subtle: var(--neutral-4);
-  --accent-solid: var(--surface);
-  --accent-on-solid: var(--ink);
-  --accent-text: var(--ink);
+[data-page='tournaments'] {
+  --page: var(--blue-5);
+  --page-subtle: var(--blue-4);
+  --page-text-quiet: var(--blue-12);
+}
+[data-page='ladder'] {
+  --page: var(--pink-6);
+  --page-subtle: var(--pink-4);
+  --page-text-quiet: var(--pink-12);
+}
+[data-page='players'] {
+  --page: var(--yellow-5);
+  --page-subtle: var(--yellow-4);
+  --page-text-quiet: var(--yellow-12);
 }

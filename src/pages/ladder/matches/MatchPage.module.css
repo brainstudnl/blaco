@@ -38,8 +38,16 @@
 }
 
 .won .score {
-  color: var(--accent-on-solid);
-  background: var(--accent-solid);
+  color: var(--on-strong);
+  background: var(--strong);
   border-color: var(--outline);
   font-weight: var(--weight-black);
+}
+
+@media (forced-colors: active) {
+  .won .score {
+    forced-color-adjust: none;
+    color: HighlightText;
+    background: Highlight;
+  }
 }

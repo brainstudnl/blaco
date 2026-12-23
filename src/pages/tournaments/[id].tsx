@@ -57,7 +57,7 @@ export default function TournamentPage({
         links={[{ href: '/rules', label: 'Spelregels' }]}
       >
         <p className={cx(styles.meta)}>
-          <StatusTag status={tournament.status} />
+          <StatusTag status={tournament.status} onPage />
           <DotRow
             items={[
               formatDate(tournament.createdAt),

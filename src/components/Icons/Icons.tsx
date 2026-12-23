@@ -23,12 +23,15 @@ const MEDALS = {
 export function Medal({ rank }: { rank: keyof typeof MEDALS }) {
   return (
     <svg
-      className={cx(styles.medal, `rank${rank}`)}
+      className={cx(styles.medal)}
       viewBox="0 0 20 24"
       {...a11y(MEDALS[rank])}
     >
-      <path className={cx(styles.ribbon)} d="M5 1.5h10l-2 8H7z" />
-      <circle cx="10" cy="15" r="7" />
+      <path
+        className={cx(styles.ribbon)}
+        d="M3.5 1h5l1.5 4 1.5-4h5l-3.5 8.5h-6z"
+      />
+      <circle cx="10" cy="15.5" r="6.5" />
     </svg>
   );
 }

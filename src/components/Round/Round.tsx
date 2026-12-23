@@ -17,7 +17,7 @@ interface IProps {
 export function Round({ round, isCurrent, pointsPerMatch, onSaved }: IProps) {
   return (
     <div className={cx(styles.base)}>
-      <h3 className={cx(styles.heading)}>
+      <h3 className={cx(styles.heading, { current: isCurrent })}>
         Ronde {round.number}
         {isCurrent ? <span className={cx(styles.now)}>Nu</span> : null}
       </h3>

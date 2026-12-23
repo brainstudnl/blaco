@@ -12,3 +12,9 @@
   --tag-bg: var(--status-done-bg);
   --tag-text: var(--status-done-text);
 }
+
+.planned.onPage,
+.active.onPage,
+.finished.onPage {
+  --tag-bg: var(--status-on-page-bg);
+}

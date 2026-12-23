@@ -5,17 +5,18 @@
  * Colours come from the tokens only.
  */
 
-/* Component tokens. Repeated per section so an accent override reaches them. */
-:root,
-[data-section] {
+/* Component tokens. */
+:root {
   --button-height: var(--control-height);
-  --button-bg: var(--accent-solid);
-  --button-text: var(--accent-on-solid);
+  --button-bg: var(--strong);
+  --button-text: var(--on-strong);
+  --button-shadow: var(--shadow-strong);
+  --button-shadow-hover: var(--shadow-strong-hover);
   --button-secondary-bg: var(--surface);
   --button-secondary-text: var(--text);
 
   --input-bg: var(--surface);
-  --input-bg-hover: var(--accent-subtle);
+  --input-bg-hover: var(--page-subtle);
   --input-text: var(--text);
   --input-outline: var(--outline);
 
@@ -23,9 +24,9 @@
   --overlay-outline: var(--outline);
 
   --option-height: var(--target);
-  --option-bg-hover: var(--accent-subtle);
-  --option-bg-selected: var(--accent-solid);
-  --option-text-selected: var(--accent-on-solid);
+  --option-bg-hover: var(--page-subtle);
+  --option-bg-selected: var(--strong);
+  --option-text-selected: var(--on-strong);
 
   --table-line: var(--rule);
   --table-line-strong: var(--outline);
@@ -90,7 +91,7 @@
   background: var(--button-bg);
   border: var(--outline-width) solid var(--outline);
   border-radius: var(--radius-md);
-  box-shadow: var(--shadow);
+  box-shadow: var(--button-shadow);
   font-weight: var(--weight-heavy);
   line-height: var(--leading-tight);
   text-align: center;
@@ -109,13 +110,15 @@
 .p-button-secondary {
   --button-bg: var(--button-secondary-bg);
   --button-text: var(--button-secondary-text);
+  --button-shadow: var(--shadow);
+  --button-shadow-hover: var(--shadow-hover);
 }
 
 @media (hover: hover) {
   .p-button:hover:not(:disabled, .p-disabled) {
     text-decoration: none;
     transform: translate(-1px, -1px);
-    box-shadow: var(--shadow-hover);
+    box-shadow: var(--button-shadow-hover);
   }
 }
 
@@ -173,7 +176,7 @@
 
 .p-button.p-button-link:active:not(:disabled) {
   transform: none;
-  background: var(--accent-subtle);
+  background: var(--page-subtle);
   box-shadow: none;
 }
 
@@ -182,7 +185,7 @@
 }
 
 .p-button.p-button-link:disabled {
-  color: var(--text-disabled);
+  color: var(--page-text-quiet);
   background: transparent;
   border-color: transparent;
 }
@@ -214,9 +217,9 @@
 
 /* The stored winning score keeps its fill, also on hover. */
 .p-inputtext[data-winner='true'] {
-  --input-bg: var(--accent-solid);
-  --input-bg-hover: var(--accent-solid);
-  --input-text: var(--accent-on-solid);
+  --input-bg: var(--strong);
+  --input-bg-hover: var(--strong);
+  --input-text: var(--on-strong);
 }
 
 .p-inputtext.p-invalid,
@@ -226,7 +229,7 @@
 .p-calendar.p-invalid .p-inputtext {
   --input-bg: var(--error-3);
   --input-bg-hover: var(--error-3);
-  --input-outline: var(--error-9);
+  --input-outline: var(--error-11);
 }
 
 @media (hover: hover) {
@@ -286,6 +289,8 @@
 .p-inputnumber .p-button.p-inputnumber-button {
   --button-bg: var(--button-secondary-bg);
   --button-text: var(--button-secondary-text);
+  --button-shadow: var(--shadow);
+  --button-shadow-hover: var(--shadow-hover);
   flex: none;
   width: var(--target);
   padding: 0;
@@ -373,9 +378,9 @@
   min-width: 0;
   max-width: 100%;
   padding-left: var(--space-3);
-  background: var(--accent-subtle);
+  background: var(--page-subtle);
   border: var(--outline-thin) solid var(--outline);
-  border-radius: var(--radius-md);
+  border-radius: var(--radius-full);
 }
 
 .p-multiselect-token-label {
@@ -401,8 +406,8 @@
 }
 
 .p-multiselect-token-icon:active {
-  background: var(--accent-solid);
-  color: var(--accent-on-solid);
+  background: var(--strong);
+  color: var(--on-strong);
 }
 
 .p-disabled .p-multiselect-token {
@@ -463,13 +468,13 @@
 
 @media (hover: hover) {
   .p-multiselect-close:hover {
-    background: var(--accent-subtle);
+    background: var(--page-subtle);
   }
 }
 
 .p-multiselect-close:active {
-  background: var(--accent-solid);
-  color: var(--accent-on-solid);
+  background: var(--strong);
+  color: var(--on-strong);
 }
 
 .p-dropdown-items,
@@ -496,6 +501,19 @@
   min-width: 0;
 }
 
+.p-dropdown-item {
+  gap: var(--space-2);
+}
+
+.p-dropdown-item .p-icon {
+  flex: none;
+}
+
+.p-multiselect-item > span {
+  /* A name of two lines stays clear of the focus ring. */
+  padding-block: var(--space-2);
+}
+
 .p-multiselect-item {
   gap: var(--space-1);
   padding-block: 0;
@@ -514,8 +532,8 @@
   }
 }
 
-.p-dropdown-item:active:not(.p-disabled),
-.p-multiselect-item:active:not(.p-disabled) {
+.p-dropdown-item:active:not(.p-highlight, .p-disabled),
+.p-multiselect-item:active:not(.p-highlight, .p-disabled) {
   background: var(--option-bg-hover);
   box-shadow: inset 0 0 0 var(--outline-thin) var(--outline);
 }
@@ -524,7 +542,7 @@
 .p-multiselect-item.p-highlight {
   color: var(--option-text-selected);
   background: var(--option-bg-selected);
-  font-weight: var(--weight-heavy);
+  font-weight: var(--weight-strong);
 }
 
 /* The ring is drawn inside, because the list clips what sticks out. */
@@ -532,8 +550,14 @@
 .p-multiselect-item:focus-visible,
 .p-multiselect-item:has(:focus-visible) {
   outline: var(--focus-width) solid var(--focus-ring);
-  outline-offset: calc(-1 * var(--focus-width));
+  outline-offset: calc(-1 * (var(--focus-width) + var(--focus-gap)));
   box-shadow: none;
+}
+
+.p-dropdown-item.p-highlight.p-focus,
+.p-multiselect-item.p-highlight:focus-visible,
+.p-multiselect-item.p-highlight:has(:focus-visible) {
+  outline-color: var(--option-text-selected);
 }
 
 .p-dropdown-item.p-disabled,
@@ -579,15 +603,20 @@
 }
 
 .p-multiselect-panel .p-checkbox.p-highlight .p-checkbox-box {
-  color: var(--accent-on-solid);
-  background: var(--accent-solid);
+  color: var(--on-strong);
+  background: var(--strong);
+}
+
+/* A black box on a black row needs a light edge. */
+.p-multiselect-item.p-highlight .p-checkbox-box {
+  border-color: var(--on-strong);
 }
 
 @media (hover: hover) {
   .p-multiselect-header
     .p-checkbox:not(.p-highlight, .p-disabled):hover
     .p-checkbox-box {
-    background: var(--accent-subtle);
+    background: var(--page-subtle);
   }
 }
 
@@ -739,6 +768,33 @@
   font-weight: var(--weight-heavy);
 }
 
+/* A check next to the fill, in the corner of the cell. */
+.p-datepicker td > span.p-highlight,
+.p-monthpicker-month.p-highlight,
+.p-yearpicker-year.p-highlight {
+  position: relative;
+}
+
+.p-datepicker td > span.p-highlight::after,
+.p-monthpicker-month.p-highlight::after,
+.p-yearpicker-year.p-highlight::after {
+  content: '';
+  position: absolute;
+  top: var(--space-1);
+  right: var(--space-2);
+  width: 0.25rem;
+  height: 0.5rem;
+  border: solid currentColor;
+  border-width: 0 var(--outline-thin) var(--outline-thin) 0;
+  transform: rotate(45deg);
+}
+
+.p-datepicker td > span:focus-visible.p-highlight,
+.p-monthpicker-month.p-highlight:focus-visible,
+.p-yearpicker-year.p-highlight:focus-visible {
+  outline-color: var(--option-text-selected);
+}
+
 .p-datepicker td > span.p-disabled,
 .p-monthpicker-month.p-disabled,
 .p-yearpicker-year.p-disabled {
@@ -811,8 +867,9 @@
   border-bottom: var(--outline-thin) solid var(--table-line);
 }
 
+/* The box around the table closes the last row. */
 .p-datatable-tbody > tr:last-child > td {
-  border-bottom: var(--outline-width) solid var(--table-line-strong);
+  border-bottom: 0;
 }
 
 .p-datatable-tbody > tr.p-datatable-emptymessage > td {
@@ -833,13 +890,6 @@
   background: var(--surface);
   border: var(--outline-thin) solid var(--outline);
   border-radius: var(--radius-full);
-}
-
-@media (min-width: 768px) {
-  .p-datatable-thead > tr > th,
-  .p-datatable-tbody > tr > td {
-    padding-inline: var(--table-cell-x-wide);
-  }
 }
 
 /* ---------- Tag: a label, not a control ---------- */
@@ -889,5 +939,26 @@
   .p-button:active:not(:disabled, .p-disabled),
   .p-button.p-button-loading:is(:disabled, .p-disabled) {
     transform: none;
+  }
+}
+
+/* ---------- Forced colours ---------- */
+
+/* Fills are lost here, so what is filled with "strong" takes system colours. */
+@media (forced-colors: active) {
+  .p-inputtext[data-winner='true'],
+  .p-dropdown-item.p-highlight,
+  .p-multiselect-item.p-highlight,
+  .p-multiselect-panel .p-checkbox.p-highlight .p-checkbox-box,
+  .p-datepicker td > span.p-highlight,
+  .p-monthpicker-month.p-highlight,
+  .p-yearpicker-year.p-highlight {
+    forced-color-adjust: none;
+    color: HighlightText;
+    background: Highlight;
+  }
+
+  .p-dropdown-item.p-highlight .p-icon {
+    color: HighlightText;
   }
 }

@@ -21,22 +21,19 @@
   stroke-width: 2;
 }
 
-.medal .ribbon {
-  fill: var(--accent-solid);
+/* A medal sits in a row of its own colour, so the medal itself is white. */
+.medal circle {
+  fill: var(--surface);
 }
 
-.rank1 circle,
+.medal .ribbon {
+  fill: var(--ink);
+  stroke-width: 1;
+}
+
 .star path,
 .crown path {
   fill: var(--medal-gold);
-}
-
-.rank2 circle {
-  fill: var(--medal-silver);
-}
-
-.rank3 circle {
-  fill: var(--medal-bronze);
 }
 
 .star {
@@ -69,4 +66,19 @@
 
 .dashed {
   stroke-dasharray: 2.5 2.6;
+}
+
+/* SVG keeps its own colours, and ink is lost on a dark forced background. */
+@media (forced-colors: active) {
+  .medal circle {
+    fill: Canvas;
+  }
+
+  .medal {
+    stroke: CanvasText;
+  }
+
+  .medal .ribbon {
+    fill: CanvasText;
+  }
 }
