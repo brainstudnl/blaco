@@ -1,6 +1,6 @@
 # JOURNEY: Brainstud Padel
 
-The structure of the app: who uses it, how it is organised and what each page contains. Colour and type are set in DESIGN.md (not written yet). Interface text in this file is today's Dutch text, or a draft marked "concept". Final copy comes later.
+The structure of the app: who uses it, how it is organised and what each page contains. Colour, type, shape and the other visual values are set in DESIGN.md (locked on 2026-12-23). Interface text in this file is today's Dutch text, or a draft marked "concept". Final copy comes later.
 
 There is no user research. Everything about users and their behaviour is an **assumption** based on the research doc (`.design-foundations/research/2026-12-23-padel-ui-restyle.md`), unless it says it is a user decision.
 
@@ -82,7 +82,7 @@ Every button, input, standalone link and overlay option is at least 44px high **
 
 | Control                             | Size                                                                                                                                                                                                                        |
 | ----------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Header tabs                         | 48px high                                                                                                                                                                                                                   |
+| Header tabs                         | 48px high below 768px, 60px from 768px                                                                                                                                                                                      |
 | Header button, app name, page links | 44px high                                                                                                                                                                                                                   |
 | Score inputs                        | 64 by 48px                                                                                                                                                                                                                  |
 | Banen, Rondes, ladder scores        | Step buttons "−" and "+" each 44px wide and as high as the input (48px), left and right of it (`buttonLayout="horizontal"`), never stacked half-height buttons. Ladder score fields have no step buttons today and get none |
@@ -100,25 +100,25 @@ Neutral on every page. It holds, in this code order:
 
 The action goes to a page, so it is a link styled as a button.
 
-**At 360px** (two rows, about 96px high, scrolls away with the page; the same up to 767px):
+**At 360px** (two rows, 107px high, scrolls away with the page; the same up to 767px):
 
 ```
 | Brainstud Padel            [ Nieuw toernooi ] |   row 1, 44px targets
 | Ranglijst  Toernooien  Ladder  Spelers        |   row 2, tabs 48px
 ```
 
-**At desktop width** (768px and up, one row, about 52px high, stays fixed):
+**At desktop width** (768px and up, one row, 63px high, stays fixed):
 
 ```
 | Brainstud Padel     Ranglijst Toernooien Ladder Spelers     [ Nieuw toernooi ] |
 ```
 
 - Desktop order is name, tabs, button. Render the button before the `nav` for phone and after it for desktop, and hide one (see "Order on screen").
-- **Tab row below 768px:** the row spans the screen with 4px side padding. Each tab is `flex: 1 1 auto` (its own text width plus an equal share of the rest), with `padding: 0 4px`, 15px text, weight 600, and weight 700 for the current tab. "Toernooien" in weight 700 is 83px wide; its tab is 98px at 320px and 108px at 360px, on one line.
-- **Tabs from 768px:** content width, `padding: 0 12px`, centred between name and button.
+- **Tab row below 768px:** the row spans the screen with 4px side padding. Each tab is `flex: 1 1 auto` (its own text width plus an equal share of the rest), with `padding: 0 4px`, 14px text, weight 600, and weight 800 for the current tab. "Toernooien" in weight 800 is 79px wide; its tab is 98px at 320px and 108px at 360px, on one line.
+- **Tabs from 768px:** content width, `padding: 0 12px`, 16px text, 60px high, centred between name and button. The row is 60px high so the shadow of the button stays clear of the header line (see DESIGN.md, "Depth").
 - Set `scroll-padding-top` to the header height plus 16px on desktop, so a focused field is not hidden behind it.
 - Below 360px the label "Wedstrijd registreren" wraps to two lines inside the button.
-- Size limits from the fit check: app name up to 18px at weight 800, button text up to 14px at weight 700, tab text up to 15px, button side padding 12px, 16px page padding around the first row. Larger values need a new check at 320 and 360px.
+- Sizes from the fit check, measured again on the styled sample: app name 18px at weight 900, button text 14px at weight 700, tab text 14px with weight 800 for the current tab, button side padding 12px, 16px page padding around the first row. Larger values need a new check at 320 and 360px.
 - The theme toggle and both floating buttons are removed.
 
 ### Page header
@@ -167,7 +167,7 @@ One table pattern (`StandingsTable`) for the ranking and a tournament.
 
 **At 640px and up:** all columns: #, Speler (with avatar), Toernooien (ranking only), Gespeeld, Gewonnen, Saldo, Gemiddeld, Punten.
 
-**Below 640px:** three columns: #, Speler, Punten. No avatar. A second line under the name holds the counts, so the name gets about 227px at 360px (187px at 320px).
+**Below 640px:** three columns: #, Speler, Punten. No avatar. A second line under the name holds the counts, so the name gets 212px at 360px (172px at 320px), with the cell padding and column widths from DESIGN.md.
 
 | Column     | Ranking `/`           | Tournament page       | Why                                                                                                                          |
 | ---------- | --------------------- | --------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
@@ -177,7 +177,7 @@ One table pattern (`StandingsTable`) for the ranking and a tournament.
 | Saldo      | hidden                | adapted (second line) | Second tie-breaker: it decides places inside one tournament; over all tournaments ties that far are rare (assumption)        |
 | Toernooien | hidden                | not shown             | Gespeeld already shows how active a player is                                                                                |
 
-Example second line: `1 gespeeld · 1 gewonnen · saldo +6`. It may wrap to two lines.
+Example second line: `1 gespeeld · 1 gewonnen · saldo +6`. It may wrap to two lines. It wraps between items, never inside one, and no line starts or ends with a dot.
 
 ### Status tag
 
@@ -231,7 +231,7 @@ Code order: court and save state, side A names, score A, side B names, score B, 
 - Inputs stay editable after saving; typing a new score is how you correct one. No separate edit button.
 - **Saved, page updating:** between a successful save and the reloaded data the card keeps the submitted values as its stored score. So the label and winner are right at once and the button does not come back. Today `saving` turns off before the new data arrives, which shows the button again; fix that.
 - **Focus after saving:** the card's `form` gets `tabIndex={-1}`, so script can focus it without adding a tab stop. When the save succeeds and focus was on the button (or has dropped to the page), move focus to the card, with a visible focus ring. If focus is elsewhere (for example Enter in an input, or the user has moved on), leave it.
-- The winner is shown only from the stored score, with a "winner" icon (text alternative "Winnaar") and heavier names, not colour alone.
+- The winner is shown only from the stored score, not by colour alone: both names of the winning pair are heavier and each name has its own "winner" icon (text alternative "Winnaar"). One icon for a pair would read as one winner.
 
 ### Forms
 

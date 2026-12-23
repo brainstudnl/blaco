@@ -1,0 +1,170 @@
+{
+  "version": 1,
+  "entries": [
+    {
+      "seed": "blaco|2026-12-23|0|pin:chroma=vivid,discipline=ledger-grid,family=playful-geometric,signature=hard-offset-shadow",
+      "output": {
+        "seed": "blaco|2026-12-23|0|pin:chroma=vivid,discipline=ledger-grid,family=playful-geometric,signature=hard-offset-shadow",
+        "project": "blaco",
+        "date": "2026-12-23",
+        "reroll": 0,
+        "candidates": 5,
+        "pins": {
+          "family": "playful-geometric",
+          "discipline": "ledger-grid",
+          "signature": "hard-offset-shadow",
+          "chroma": "vivid"
+        },
+        "baseHue": 113.67,
+        "goldenAngle": 137.50776405003785,
+        "constraintTier": 0,
+        "cellSpace": {
+          "families": 12,
+          "disciplines": 9,
+          "cells": 108,
+          "banned": 6,
+          "excluded": 0,
+          "available": 1
+        },
+        "hands": [
+          {
+            "index": 1,
+            "family": {
+              "id": "playful-geometric",
+              "name": "Playful Geometric"
+            },
+            "composition": {
+              "id": "ledger-grid",
+              "name": "Ledger Grid",
+              "variance": 2,
+              "scale": "uniform small type, few size jumps",
+              "density": "high and even — tabular rows and columns",
+              "symmetry": "columnar, ruled",
+              "hierarchy": "flat with rank cues (position, weight), not size",
+              "ground": "ruled paper — hairlines structure everything",
+              "dominantElement": "the table/ruling system itself"
+            },
+            "hue": {
+              "deg": 113.67,
+              "name": "lime",
+              "paletteCommand": "node scripts/palette.mjs --seed 113.67 --chroma vivid --harmony mono"
+            },
+            "signature": {
+              "id": "hard-offset-shadow",
+              "text": "All interactive elements share one hard offset shadow that shifts on press"
+            }
+          },
+          {
+            "index": 2,
+            "family": {
+              "id": "playful-geometric",
+              "name": "Playful Geometric"
+            },
+            "composition": {
+              "id": "ledger-grid",
+              "name": "Ledger Grid",
+              "variance": 2,
+              "scale": "uniform small type, few size jumps",
+              "density": "high and even — tabular rows and columns",
+              "symmetry": "columnar, ruled",
+              "hierarchy": "flat with rank cues (position, weight), not size",
+              "ground": "ruled paper — hairlines structure everything",
+              "dominantElement": "the table/ruling system itself"
+            },
+            "hue": {
+              "deg": 251.18,
+              "name": "blue",
+              "paletteCommand": "node scripts/palette.mjs --seed 251.18 --chroma vivid --harmony mono"
+            },
+            "signature": {
+              "id": "hard-offset-shadow",
+              "text": "All interactive elements share one hard offset shadow that shifts on press"
+            }
+          },
+          {
+            "index": 3,
+            "family": {
+              "id": "playful-geometric",
+              "name": "Playful Geometric"
+            },
+            "composition": {
+              "id": "ledger-grid",
+              "name": "Ledger Grid",
+              "variance": 2,
+              "scale": "uniform small type, few size jumps",
+              "density": "high and even — tabular rows and columns",
+              "symmetry": "columnar, ruled",
+              "hierarchy": "flat with rank cues (position, weight), not size",
+              "ground": "ruled paper — hairlines structure everything",
+              "dominantElement": "the table/ruling system itself"
+            },
+            "hue": {
+              "deg": 28.69,
+              "name": "orange",
+              "paletteCommand": "node scripts/palette.mjs --seed 28.69 --chroma vivid --harmony mono"
+            },
+            "signature": {
+              "id": "hard-offset-shadow",
+              "text": "All interactive elements share one hard offset shadow that shifts on press"
+            }
+          },
+          {
+            "index": 4,
+            "family": {
+              "id": "playful-geometric",
+              "name": "Playful Geometric"
+            },
+            "composition": {
+              "id": "ledger-grid",
+              "name": "Ledger Grid",
+              "variance": 2,
+              "scale": "uniform small type, few size jumps",
+              "density": "high and even — tabular rows and columns",
+              "symmetry": "columnar, ruled",
+              "hierarchy": "flat with rank cues (position, weight), not size",
+              "ground": "ruled paper — hairlines structure everything",
+              "dominantElement": "the table/ruling system itself"
+            },
+            "hue": {
+              "deg": 166.19,
+              "name": "teal",
+              "paletteCommand": "node scripts/palette.mjs --seed 166.19 --chroma vivid --harmony mono"
+            },
+            "signature": {
+              "id": "hard-offset-shadow",
+              "text": "All interactive elements share one hard offset shadow that shifts on press"
+            }
+          },
+          {
+            "index": 5,
+            "family": {
+              "id": "playful-geometric",
+              "name": "Playful Geometric"
+            },
+            "composition": {
+              "id": "ledger-grid",
+              "name": "Ledger Grid",
+              "variance": 2,
+              "scale": "uniform small type, few size jumps",
+              "density": "high and even — tabular rows and columns",
+              "symmetry": "columnar, ruled",
+              "hierarchy": "flat with rank cues (position, weight), not size",
+              "ground": "ruled paper — hairlines structure everything",
+              "dominantElement": "the table/ruling system itself"
+            },
+            "hue": {
+              "deg": 303.7,
+              "name": "purple",
+              "paletteCommand": "node scripts/palette.mjs --seed 303.7 --chroma vivid --harmony mono"
+            },
+            "signature": {
+              "id": "hard-offset-shadow",
+              "text": "All interactive elements share one hard offset shadow that shifts on press"
+            }
+          }
+        ],
+        "contract": "The model justifies and executes this dealt hand — it does not re-choose. Rejected hand: re-deal with --reroll N+1; both deals stay recorded in used-dna.json. Pinned axes are user law — dealt around, never re-chosen."
+      }
+    }
+  ]
+}

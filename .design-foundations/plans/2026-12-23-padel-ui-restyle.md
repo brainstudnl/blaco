@@ -5,7 +5,7 @@
 **Started:** 2026-12-23 16:39
 **Track:** Standard
 **Entry stage:** Discover (no DESIGN.md or JOURNEY.md existed)
-**Current Phase:** 1
+**Current Phase:** 2
 **Source:** `.design-foundations/research/2026-12-23-padel-ui-restyle.md`
 **Branch:** `padel-ui`
 
@@ -380,4 +380,25 @@ The user judges two points on it: does the phone lead, and does the navigation p
 | One styled sample before the lock       | Planner | The user needs to see colour on a real page to confirm DESIGN.md          |
 | No `data-viz` phase                     | Planner | The app has tables but no charts                                          |
 
+**Delegated on 2026-12-23:** while the Phase 2 options were ready for approval, the user asked to complete the build end to end and to make the choices for them. The orchestrator therefore confirms DESIGN.md on the user's behalf, and the build no longer pauses. Choices made this way:
+
+- Colour set: Mint Sticker (mint for padel, pink for foosball). Lime looks like olive on screen; blue is closest to a stock theme.
+- Phone standings: three columns with a second line. Banen and Rondes: step buttons side by side.
+- No link that jumps to the current round, because the brief rules out new features.
+
 ## Execution log
+
+### Phase 1: Page specs (Gate: Standard)
+
+- [x] BUILD: discovery, design and production complete
+- [x] REVIEW: PASS on the second attempt
+- [x] Committed
+
+Commit: 5feb7d5
+
+Summary: JOURNEY.md holds the specs for the header, the shared patterns and all ten pages, with measured fits at 320 and 360px in Inter.
+
+Accepted findings:
+
+- Column sets of the ranked table: the reviewer read the phone table as valid for every width. Phase 3 clarifies the wording, the plural of the resting line and the Saldo example.
+- Name widths in the standings depend on cell padding. Phase 2 sets the padding and Phase 5 checks the widths on the real page.
