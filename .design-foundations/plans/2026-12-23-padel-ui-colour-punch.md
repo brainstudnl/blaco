@@ -1,9 +1,10 @@
 # Design plan: Padel UI colour punch
 
 **Date:** 2026-12-23
-**Status:** in-progress
+**Status:** complete
 **Started:** 2026-12-23 20:39
-**Current Phase:** 2
+**Completed:** 2026-12-23 21:43
+**Duration:** 1h 04m
 **Track:** Quick
 **Entry stage:** Design. Discover is skipped: JOURNEY.md has the page specs and the page structure does not change. DESIGN.md is locked; Phase 1 reopens only its colour roles, its colour rules and the look of the parts named below.
 **Source:** `.design-foundations/research/2026-12-23-padel-ui-colour-punch.md`
@@ -105,13 +106,13 @@ The user judges four points: the mint and yellow swap, the strength of the page 
 
 **Done when:**
 
-- [ ] DW-1.1: DESIGN.md locked again (token block updated and the direction confirmed by the user), with no rule left that contradicts the colour decisions above.
-- [ ] DW-1.2: All text/background pairs pass WCAG AA (≥4.5:1) on each page colour, court colour, medal row and on black, including quiet and error text, verified by computed ratio.
-- [ ] DW-1.3: Outlines of inputs and buttons and the focus indicator reach ≥3:1 against each page colour and against white.
-- [ ] DW-1.4: Each pair of court colours differs by at least 20 ΔE2000 in normal vision and at least 10 in simulated deuteranopia and protanopia. For a pair below that under simulation, DESIGN.md names the second cue.
-- [ ] DW-1.5: The sample renders at 360px and desktop width with no hard-coded colours outside the token block.
-- [ ] DW-1.6: The four page colours lie within 8 points of CIE L\* of each other.
-- [ ] DW-1.7: DESIGN.md states the choice for each item under "Decide and write down", and the width values of the boxed ranked table.
+- [x] DW-1.1: DESIGN.md locked again (token block updated and the direction confirmed by the user), with no rule left that contradicts the colour decisions above.
+- [x] DW-1.2: All text/background pairs pass WCAG AA (≥4.5:1) on each page colour, court colour, medal row and on black, including quiet and error text, verified by computed ratio.
+- [x] DW-1.3: Outlines of inputs and buttons and the focus indicator reach ≥3:1 against each page colour and against white.
+- [x] DW-1.4: Each pair of court colours differs by at least 20 ΔE2000 in normal vision and at least 10 in simulated deuteranopia and protanopia. For a pair below that under simulation, DESIGN.md names the second cue.
+- [x] DW-1.5: The sample renders at 360px and desktop width with no hard-coded colours outside the token block.
+- [x] DW-1.6: The four page colours lie within 8 points of CIE L\* of each other.
+- [x] DW-1.7: DESIGN.md states the choice for each item under "Decide and write down", and the width values of the boxed ranked table.
 
 ---
 
@@ -143,16 +144,16 @@ The user judges four points: the mint and yellow swap, the strength of the page 
 
 **Done when:**
 
-- [ ] DW-2.1: Token coverage: every colour comes from a semantic token in DESIGN.md, with no hard-coded colours in components.
-- [ ] DW-2.2: At 360px and desktop width, all ten pages and the 404 page have the background from the colour decisions table, and the header is white on each.
-- [ ] DW-2.3: A court has the same sticker colour in every round, and court 5 repeats the colour of court 1.
-- [ ] DW-2.4: Saved, unsaved, error, saving and unplayed match cards are distinguishable, also in greyscale.
-- [ ] DW-2.5: Buttons and inputs show designed default, hover, focus, pressed, disabled and loading states on each page colour.
-- [ ] DW-2.6: Rendered text passes WCAG AA; outlines and focus reach ≥3:1.
-- [ ] DW-2.7: There is no sideways scrolling at 320px, controls on a phone are at least 44px high, and names in the ranked table still fit within two lines at 360px.
-- [ ] DW-2.8: JOURNEY.md has no statement that contradicts DESIGN.md, such as the two sport sections or a neutral `/players`.
-- [ ] DW-2.9: On a page shorter than the screen and on overscroll the page colour fills the screen, and in forced-colours mode the winner, the current tab and all controls stay recognisable.
-- [ ] DW-2.10: The design-review-agent returns no Critical findings; Major findings are resolved or explicitly accepted.
+- [x] DW-2.1: Token coverage: every colour comes from a semantic token in DESIGN.md, with no hard-coded colours in components.
+- [x] DW-2.2: At 360px and desktop width, all ten pages and the 404 page have the background from the colour decisions table, and the header is white on each.
+- [x] DW-2.3: A court has the same sticker colour in every round, and court 5 repeats the colour of court 1.
+- [x] DW-2.4: Saved, unsaved, error, saving and unplayed match cards are distinguishable, also in greyscale.
+- [x] DW-2.5: Buttons and inputs show designed default, hover, focus, pressed, disabled and loading states on each page colour.
+- [x] DW-2.6: Rendered text passes WCAG AA; outlines and focus reach ≥3:1.
+- [x] DW-2.7: There is no sideways scrolling at 320px, controls on a phone are at least 44px high, and names in the ranked table still fit within two lines at 360px.
+- [x] DW-2.8: JOURNEY.md has no statement that contradicts DESIGN.md, such as the two sport sections or a neutral `/players`.
+- [x] DW-2.9: On a page shorter than the screen and on overscroll the page colour fills the screen, and in forced-colours mode the winner, the current tab and all controls stay recognisable.
+- [x] DW-2.10: The design-review-agent returns no Critical findings; Major findings are resolved or explicitly accepted.
 
 ---
 
@@ -188,6 +189,22 @@ The user judges four points: the mint and yellow swap, the strength of the page 
 - [x] Colours confirmed by the user on the sample, 2026-12-23
 - [x] Committed
 
+Commit: 03db3de
+
 Accepted: courts 1 (blue) and 4 (violet) look alike with red-green colour blindness; "Baan n" tells them apart. The page yellow and the row gold are derived from a ramp hue with raised chroma instead of a plain ramp step.
 
 Summary: DESIGN.md is locked with one colour per page, four court colours, medal rows and the black role; the sample is `mocks/colour-punch-styled.html`.
+
+### Phase 2: Coloured pages, in code (Gate: Full)
+
+- [x] BUILD: discovery, design and production complete
+- [x] REVIEW: PASS on the second review. The first one failed on dropdowns of 42px; the measured height is 48px (42px is the inside of the outline), and it left several states unchecked, so it was run again
+- [x] Committed
+
+Commit: d4db856
+
+Not checked: overscroll and touch on a real phone, and a screen reader.
+
+Minor findings left open: in forced colours the calendar's "today" mark, the dot before an `h2` and the round lines disappear; arrow keys do not move between options in the player multiselect; the default 404 page scrolls a little.
+
+Summary: all pages have their own background colour with white cards, court stickers, medal rows and black winning scores; JOURNEY.md matches.
