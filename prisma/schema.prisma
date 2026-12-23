@@ -13,6 +13,22 @@ model Player {
   created_at  DateTime           @default(now())
   tournaments TournamentPlayer[]
   matches     MatchPlayer[]
+
+  // The foosball ladder: 1 is the top rung, new players start at the bottom.
+  level              Int           @default(10)
+  challenger_matches LadderMatch[] @relation("challenger")
+  defender_matches   LadderMatch[] @relation("defender")
+}
+
+model LadderMatch {
+  id               Int      @id @default(autoincrement())
+  challenger       Player   @relation("challenger", fields: [challenger_id], references: [id])
+  defender         Player   @relation("defender", fields: [defender_id], references: [id])
+  challenger_id    Int
+  defender_id      Int
+  score_challenger Int
+  score_defender   Int
+  played_at        DateTime
 }
 
 model Tournament {

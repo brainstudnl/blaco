@@ -1,16 +1,24 @@
--- The foosball ladder is replaced by padel tournaments. Players keep their
--- id and name; ladder levels and ladder matches are dropped.
+-- Padel tournaments come next to the foosball ladder. Players keep their id,
+-- name and ladder level, and the ladder matches move to their own table.
 
--- Runs first, so duplicate names stop the migration before anything is dropped.
+-- Runs first, so duplicate names stop the migration before anything changes.
 CREATE UNIQUE INDEX `Player_name_key` ON `User`(`name`);
 
--- DropTable
-DROP TABLE `Match`;
+-- RenameTable: the ladder matches make room for the padel `Match` table.
+ALTER TABLE `Match` DROP FOREIGN KEY `Match_challenger_id_fkey`;
+ALTER TABLE `Match` DROP FOREIGN KEY `Match_defender_id_fkey`;
+RENAME TABLE `Match` TO `LadderMatch`;
 
 -- RenameTable
-ALTER TABLE `User` DROP COLUMN `level`,
+ALTER TABLE `User` MODIFY `level` INTEGER NOT NULL DEFAULT 10,
     ADD COLUMN `created_at` DATETIME(3) NOT NULL DEFAULT CURRENT_TIMESTAMP(3);
 RENAME TABLE `User` TO `Player`;
+
+-- AddForeignKey
+ALTER TABLE `LadderMatch` ADD CONSTRAINT `LadderMatch_challenger_id_fkey` FOREIGN KEY (`challenger_id`) REFERENCES `Player`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
+
+-- AddForeignKey
+ALTER TABLE `LadderMatch` ADD CONSTRAINT `LadderMatch_defender_id_fkey` FOREIGN KEY (`defender_id`) REFERENCES `Player`(`id`) ON DELETE RESTRICT ON UPDATE CASCADE;
 
 -- CreateTable
 CREATE TABLE `Tournament` (

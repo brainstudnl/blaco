@@ -1,0 +1,27 @@
+.base {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.8rem;
+}
+
+.group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+}
+
+.button {
+  margin-top: 2rem;
+}
+
+@media screen and (max-width: 768px) {
+  .base {
+    display: flex;
+    flex-direction: column;
+  }
+}
+
+.error {
+  color: var(--red-400);
+  margin-top: 1.2rem;
+}

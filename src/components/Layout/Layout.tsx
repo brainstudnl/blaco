@@ -12,6 +12,7 @@ const cx = classNames.bind(styles);
 const LINKS = [
   { href: '/', label: 'Ranglijst' },
   { href: '/tournaments', label: 'Toernooien' },
+  { href: '/ladder', label: 'Ladder' },
   { href: '/players', label: 'Spelers' },
 ];
 
@@ -27,6 +28,8 @@ export function Layout({ children }: IProps) {
   const [theme, setTheme] = useState('dark');
   const router = useRouter();
   const currentPath = usePathname();
+  // The ladder is its own section, with its own action and rules.
+  const inLadder = isActive(currentPath, '/ladder');
 
   function handleChangeTheme() {
     const newTheme = theme === 'dark' ? 'light' : 'dark';
@@ -56,11 +59,19 @@ export function Layout({ children }: IProps) {
               </Link>
             ))}
           </div>
-          <Button
-            label="Nieuw toernooi"
-            size="small"
-            onClick={() => router.push('/tournaments/create')}
-          />
+          {inLadder ? (
+            <Button
+              label="Wedstrijd registreren"
+              size="small"
+              onClick={() => router.push('/ladder/matches/create')}
+            />
+          ) : (
+            <Button
+              label="Nieuw toernooi"
+              size="small"
+              onClick={() => router.push('/tournaments/create')}
+            />
+          )}
         </div>
       </nav>
       <main className={cx(styles.main)}>
@@ -71,7 +82,7 @@ export function Layout({ children }: IProps) {
           aria-label={theme === 'dark' ? 'Licht thema' : 'Donker thema'}
         />
         <Link
-          href="/rules"
+          href={inLadder ? '/ladder/rules' : '/rules'}
           className={cx(styles.rules)}
           aria-label="Spelregels"
         >

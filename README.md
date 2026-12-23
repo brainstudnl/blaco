@@ -1,6 +1,10 @@
 # Blaco
 
-Brainstud's padel tournament tracker. It runs Americano tournaments: every round you play with a different partner, and the points your side scores count for you. The app makes the schedule, takes the scores and keeps a ranking over all tournaments.
+Brainstud's competition tracker, with two modes.
+
+**Padel** runs Americano tournaments: every round you play with a different partner, and the points your side scores count for you. The app makes the schedule, takes the scores and keeps a ranking over all tournaments.
+
+**Ladder** is the foosball ladder competition: you challenge someone on the level above, and take their place when you win.
 
 ## Setup
 
@@ -40,7 +44,7 @@ Open http://localhost:3000 with your browser to see the result.
 
 ## Testing
 
-The schedule and standings rules live in `src/domain` and have unit tests:
+The schedule, standings and ladder rules live in `src/domain` and have unit tests:
 
 ```bash
 $ bun test
