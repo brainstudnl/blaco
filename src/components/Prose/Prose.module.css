@@ -1,0 +1,23 @@
+.base {
+  max-width: 65ch;
+  overflow-wrap: anywhere;
+}
+
+.base p,
+.base ul,
+.base ol {
+  margin-bottom: var(--space-4);
+}
+
+.base h1 {
+  margin-bottom: var(--space-4);
+}
+
+.base ul,
+.base ol {
+  padding-left: var(--space-5);
+}
+
+.base li {
+  margin-bottom: var(--space-2);
+}
