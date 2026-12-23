@@ -1,55 +1,34 @@
-import { User } from '@prisma/client';
-import classNames from 'classnames/bind';
 import { GetServerSidePropsResult, InferGetServerSidePropsType } from 'next';
 import Head from 'next/head';
-import { Level } from '@blaco/components/Level';
-import { getUrl } from '@blaco/utils/getUrl';
-import styles from './Home.module.css';
-
-const cx = classNames.bind(styles);
-
-const levels = Array.from({ length: 10 }, (_, i) => i + 1);
+import Link from 'next/link';
+import { StandingsTable } from '@blaco/components/StandingsTable';
+import { IRankedPlayer, getRanking } from '@blaco/services/RankingService';
 
 export default function Home({
-  usersPerLevel,
+  ranking,
 }: InferGetServerSidePropsType<typeof getServerSideProps>) {
   return (
     <>
       <Head>
-        <title>Brainstud Ladder Competition</title>
+        <title>Ranglijst | Brainstud Padel</title>
       </Head>
-      <header className={cx(styles.header)}>
-        <h1>Leaderboard</h1>
-      </header>
+      <h1>Ranglijst</h1>
+      <p className="intro">
+        De punten van alle toernooien bij elkaar.{' '}
+        <Link href="/tournaments">Bekijk de toernooien</Link>
+      </p>
 
-      <div className={cx(styles.levels)}>
-        {levels.map((level) => (
-          <Level
-            key={level}
-            level={level}
-            players={usersPerLevel[`level-${level}`]}
-          />
-        ))}
-      </div>
+      <StandingsTable
+        standings={ranking}
+        showTournaments
+        emptyMessage="Nog geen wedstrijden gespeeld. Start een toernooi om de ranglijst te vullen."
+      />
     </>
   );
 }
 
 export async function getServerSideProps(): Promise<
-  GetServerSidePropsResult<{ usersPerLevel: Record<string, User[]> }>
+  GetServerSidePropsResult<{ ranking: IRankedPlayer[] }>
 > {
-  const res = await fetch(getUrl('/api/users'));
-  const fetchedUsers: User[] = await res.json();
-  const usersPerLevel: Record<string, User[]> = {};
-
-  fetchedUsers.forEach((user) => {
-    const level = `level-${user.level}`;
-    if (!Object.prototype.hasOwnProperty.call(usersPerLevel, level)) {
-      usersPerLevel[level] = [];
-    }
-
-    usersPerLevel[level].push(user);
-  });
-
-  return { props: { usersPerLevel } };
+  return { props: { ranking: await getRanking() } };
 }

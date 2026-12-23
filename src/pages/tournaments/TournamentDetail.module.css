@@ -1,0 +1,44 @@
+.header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 0.8rem;
+}
+
+.header > div {
+  min-width: 0;
+}
+
+.header > :global(.p-tag) {
+  flex-shrink: 0;
+  margin-top: 1.6rem;
+}
+
+.header h1 {
+  margin-bottom: 0.4rem;
+  overflow-wrap: anywhere;
+}
+
+.meta,
+.resting {
+  font-size: 0.875rem;
+  color: var(--text-color-secondary);
+}
+
+.round {
+  margin-bottom: 1.6rem;
+}
+
+.round h3 {
+  margin-bottom: 0.6rem;
+}
+
+.matches {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.resting {
+  margin-top: 0.5rem;
+}

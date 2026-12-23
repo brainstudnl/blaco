@@ -2,7 +2,7 @@ import { Head, Html, Main, NextScript } from 'next/document';
 
 export default function Document() {
   return (
-    <Html lang="en">
+    <Html lang="nl">
       <Head>
         {/* eslint-disable-next-line @next/next/no-css-tags */}
         <link

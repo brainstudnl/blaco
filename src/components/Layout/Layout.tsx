@@ -9,6 +9,17 @@ import styles from './Layout.module.css';
 
 const cx = classNames.bind(styles);
 
+const LINKS = [
+  { href: '/', label: 'Ranglijst' },
+  { href: '/tournaments', label: 'Toernooien' },
+  { href: '/players', label: 'Spelers' },
+];
+
+function isActive(currentPath: string | null, href: string) {
+  if (!currentPath) return false;
+  return href === '/' ? currentPath === '/' : currentPath.startsWith(href);
+}
+
 interface IProps extends PropsWithChildren<{}> {}
 
 export function Layout({ children }: IProps) {
@@ -34,20 +45,21 @@ export function Layout({ children }: IProps) {
       <nav className={cx(styles.nav)}>
         <div className={cx(styles.navInner)}>
           <div className={cx(styles.links)}>
-            <Link href="/" className={currentPath === '/' ? 'active' : ''}>
-              Leaderboard
-            </Link>
-            <Link
-              href="/matches"
-              className={currentPath === '/matches' ? 'active' : ''}
-            >
-              Gespeeld
-            </Link>
+            {LINKS.map(({ href, label }) => (
+              <Link
+                key={href}
+                href={href}
+                className={isActive(currentPath, href) ? 'active' : ''}
+                aria-current={isActive(currentPath, href) ? 'page' : undefined}
+              >
+                {label}
+              </Link>
+            ))}
           </div>
           <Button
-            label="Wedstrijd registreren"
+            label="Nieuw toernooi"
             size="small"
-            onClick={() => router.push('/match/create')}
+            onClick={() => router.push('/tournaments/create')}
           />
         </div>
       </nav>
@@ -56,8 +68,13 @@ export function Layout({ children }: IProps) {
           className={cx(styles.theme)}
           onClick={handleChangeTheme}
           icon={cx('pi', theme === 'dark' ? 'pi-sun' : 'pi-moon')}
+          aria-label={theme === 'dark' ? 'Licht thema' : 'Donker thema'}
         />
-        <Link href="/rules" className={cx(styles.rules)}>
+        <Link
+          href="/rules"
+          className={cx(styles.rules)}
+          aria-label="Spelregels"
+        >
           <i className="pi pi-question-circle" />
         </Link>
 

@@ -1,0 +1,33 @@
+.base {
+  width: 100%;
+}
+
+.narrow {
+  width: 1%;
+  white-space: nowrap;
+}
+
+.player {
+  max-width: 0;
+  width: 40%;
+}
+
+.number {
+  text-align: right;
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+}
+
+.number :global(.p-column-header-content) {
+  justify-content: flex-end;
+}
+
+.points {
+  font-weight: 700;
+}
+
+@media screen and (max-width: 640px) {
+  .wide {
+    display: none;
+  }
+}

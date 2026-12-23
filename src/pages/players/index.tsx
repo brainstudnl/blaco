@@ -1,0 +1,95 @@
+import classNames from 'classnames/bind';
+import { GetServerSidePropsResult, InferGetServerSidePropsType } from 'next';
+import Head from 'next/head';
+import { useRouter } from 'next/router';
+import { Button } from 'primereact/button';
+import { InputText } from 'primereact/inputtext';
+import { FormEvent, useState } from 'react';
+import { PlayerChip } from '@blaco/components/PlayerChip';
+import { IPlayer, listPlayers } from '@blaco/services/PlayerService';
+import { sendJson } from '@blaco/utils/sendJson';
+import styles from './Players.module.css';
+
+const cx = classNames.bind(styles);
+
+export default function PlayersPage({
+  players,
+}: InferGetServerSidePropsType<typeof getServerSideProps>) {
+  const router = useRouter();
+  const [name, setName] = useState('');
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setSaving(true);
+    setError(null);
+
+    try {
+      await sendJson('/api/players', 'POST', { name });
+      setName('');
+      await router.replace(router.asPath, undefined, { scroll: false });
+    } catch (caught) {
+      setError((caught as Error).message);
+    } finally {
+      setSaving(false);
+    }
+  }
+
+  return (
+    <>
+      <Head>
+        <title>Spelers | Brainstud Padel</title>
+      </Head>
+      <h1>Spelers</h1>
+
+      <form className={cx(styles.form)} onSubmit={handleSubmit}>
+        <label htmlFor="player-name">Nieuwe speler</label>
+        <div className={cx(styles.row)}>
+          <InputText
+            id="player-name"
+            value={name}
+            onChange={(event) => {
+              setName(event.target.value);
+              setError(null);
+            }}
+            placeholder="Naam"
+            maxLength={255}
+            autoComplete="off"
+            invalid={!!error}
+            aria-describedby={error ? 'player-name-error' : undefined}
+          />
+          <Button
+            type="submit"
+            label="Toevoegen"
+            disabled={!name.trim()}
+            loading={saving}
+          />
+        </div>
+        {error ? (
+          <p id="player-name-error" role="alert" className={cx(styles.error)}>
+            {error}
+          </p>
+        ) : null}
+      </form>
+
+      {players.length ? (
+        <ul className={cx(styles.list)}>
+          {players.map((player) => (
+            <li key={player.id}>
+              <PlayerChip name={player.name} />
+            </li>
+          ))}
+        </ul>
+      ) : (
+        <p>Er zijn nog geen spelers. Voeg de eerste toe.</p>
+      )}
+    </>
+  );
+}
+
+export async function getServerSideProps(): Promise<
+  GetServerSidePropsResult<{ players: IPlayer[] }>
+> {
+  return { props: { players: await listPlayers() } };
+}
