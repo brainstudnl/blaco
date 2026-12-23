@@ -16,14 +16,10 @@
   width: 50px;
 }
 
-.user span {
+.user > span {
   font-size: 0.875rem;
   display: block;
   margin-top: 0.3rem;
-}
-
-.table :global(.p-datatable-header) {
-  text-align: center;
 }
 
 .table thead {

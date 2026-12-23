@@ -12,6 +12,8 @@ import { InputNumber } from 'primereact/inputnumber';
 import { InputText } from 'primereact/inputtext';
 import { MultiSelect } from 'primereact/multiselect';
 import { FormEvent, useState } from 'react';
+import { ErrorMessage } from '@blaco/components/ErrorMessage';
+import { PageHeader } from '@blaco/components/PageHeader';
 import {
   MAX_PLAYERS,
   MAX_ROUNDS,
@@ -77,16 +79,22 @@ export default function CreateTournament({
       <Head>
         <title>Nieuw toernooi | Blaco</title>
       </Head>
-      <h1>Nieuw toernooi</h1>
-      <p className="intro">
-        Een Americano: elke ronde speel je met een andere partner en de punten
-        die je scoort tellen voor jezelf.
-      </p>
+      <PageHeader
+        title="Nieuw toernooi"
+        links={[{ href: '/rules', label: 'Spelregels' }]}
+      >
+        <p>
+          Een Americano: elke ronde speel je met een andere partner en de punten
+          die je scoort, tellen voor jezelf.
+        </p>
+      </PageHeader>
 
       {players.length < PLAYERS_PER_COURT ? (
         <p>
           Een toernooi heeft minimaal {PLAYERS_PER_COURT} spelers nodig.{' '}
-          <Link href="/players">Voeg eerst spelers toe</Link>
+          <Link href="/players" className="link">
+            Voeg eerst spelers toe
+          </Link>
         </p>
       ) : (
         <form className={cx(styles.form)} onSubmit={handleSubmit}>
@@ -114,6 +122,13 @@ export default function CreateTournament({
               optionValue="id"
               display="chip"
               filter={players.length > 8}
+              filterPlaceholder="Zoek op naam"
+              pt={{
+                filterInput: { root: { 'aria-label': 'Zoek op naam' } },
+                headerCheckbox: {
+                  input: { 'aria-label': 'Alle spelers kiezen' },
+                },
+              }}
               selectionLimit={MAX_PLAYERS}
               placeholder="Kies minimaal 4 spelers"
               aria-describedby="players-help"
@@ -132,6 +147,9 @@ export default function CreateTournament({
               min={1}
               max={courtLimit}
               showButtons
+              buttonLayout="horizontal"
+              incrementButtonIcon="pi pi-plus"
+              decrementButtonIcon="pi pi-minus"
               disabled={courtLimit === 1}
             />
           </div>
@@ -145,6 +163,9 @@ export default function CreateTournament({
               min={1}
               max={MAX_ROUNDS}
               showButtons
+              buttonLayout="horizontal"
+              incrementButtonIcon="pi pi-plus"
+              decrementButtonIcon="pi pi-minus"
             />
           </div>
 
@@ -159,9 +180,7 @@ export default function CreateTournament({
           </div>
 
           {error ? (
-            <p role="alert" className={cx(styles.error, styles.full)}>
-              {error}
-            </p>
+            <ErrorMessage className={cx(styles.full)}>{error}</ErrorMessage>
           ) : null}
 
           <div className={cx(styles.buttons, styles.full)}>

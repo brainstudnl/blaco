@@ -1,12 +1,78 @@
 .base {
   position: relative;
   display: flex;
+  flex: none;
   justify-content: center;
   align-items: center;
 }
 
-.base img {
-  border-radius: 50%;
+.circle {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  width: 100%;
+  height: 100%;
   overflow: hidden;
+  color: var(--text);
+  background: var(--accent-subtle);
+  border: var(--outline-thin) solid var(--outline);
+  border-radius: var(--radius-full);
+  font-weight: var(--weight-heavy);
+  line-height: 1;
+}
+
+.photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
   object-fit: cover;
+}
+
+.small {
+  width: 25px;
+  height: 25px;
+  font-size: var(--text-xs);
+}
+
+.medium {
+  width: 50px;
+  height: 50px;
+  font-size: var(--text-sm);
+}
+
+.large,
+.xlarge {
+  font-weight: var(--weight-black);
+}
+
+.large {
+  width: 75px;
+  height: 75px;
+  font-size: var(--text-xl);
+}
+
+.xlarge {
+  width: 100px;
+  height: 100px;
+  font-size: var(--text-3xl);
+}
+
+.large .circle,
+.xlarge .circle {
+  border-width: var(--outline-width);
+}
+
+/* Only the player on level 1 is this large. */
+.xlarge .circle {
+  color: var(--accent-on-solid);
+  background: var(--accent-solid);
+}
+
+@media (min-width: 768px) {
+  .small {
+    width: 28px;
+    height: 28px;
+  }
 }

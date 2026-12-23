@@ -22,7 +22,7 @@ Every element you can press (a button, a link that looks like a button, a linked
 ## Expressive moments
 
 - **The score.** Score inputs hold the largest numerals on the page (24px, weight 900, tabular). The winning stored score gets the section fill.
-- **Medals and crown.** A small medal next to ranks 1 to 3; the crown above the player on ladder level 1. Gold, silver and bronze appear nowhere else.
+- **Medals and crown.** A small medal next to ranks 1 to 3; the crown above the player on ladder level 1. Gold, silver and bronze mean nothing else. The unsaved mark uses the amber of `--warning-9`, which has the same value as gold, so it is a diamond and not a disc.
 - **The press.** The button lands on its shadow in 80ms.
 
 Everything else stays calm: no decoration in forms, tables or running text.
@@ -154,8 +154,8 @@ Success green is close to mint. For that reason the "Afgerond" tag is neutral an
   --status-planned-text: var(--warning-11);
   --status-active-bg: var(--info-3);
   --status-active-text: var(--info-11);
-  --status-done-bg: var(--neutral-5);
-  --status-done-text: var(--ink);
+  --status-done-bg: var(--neutral-4);
+  --status-done-text: var(--neutral-11);
 
   /* Type: Inter for everything */
   --font: 'Inter', system-ui, sans-serif;
@@ -276,7 +276,7 @@ The design uses more pairs than the script checks. These are computed with the s
 | Foosball accent text on page                                    | `--foosball-11`         | `--background`        | 5.77:1  | 4.5:1  | PASS   |
 | Tag Gepland                                                     | `--status-planned-text` | `--status-planned-bg` | 5.29:1  | 4.5:1  | PASS   |
 | Tag Bezig                                                       | `--status-active-text`  | `--status-active-bg`  | 5.20:1  | 4.5:1  | PASS   |
-| Tag Afgerond                                                    | `--status-done-text`    | `--status-done-bg`    | 14.42:1 | 4.5:1  | PASS   |
+| Tag Afgerond                                                    | `--status-done-text`    | `--status-done-bg`    | 4.87:1  | 4.5:1  | PASS   |
 | Error text on card                                              | `--error-11`            | `--surface`           | 6.38:1  | 4.5:1  | PASS   |
 | Error text on page                                              | `--error-11`            | `--background`        | 5.73:1  | 4.5:1  | PASS   |
 | Error text on error pale                                        | `--error-11`            | `--error-3`           | 5.68:1  | 4.5:1  | PASS   |
@@ -306,7 +306,7 @@ The design uses more pairs than the script checks. These are computed with the s
 | Medal outline against gold                                      | `--ink`                 | `--medal-gold`        | 9.53:1  | 3:1    | PASS   |
 | Medal outline against silver                                    | `--ink`                 | `--medal-silver`      | 11.05:1 | 3:1    | PASS   |
 | Medal outline against bronze                                    | `--ink`                 | `--medal-bronze`      | 7.49:1  | 3:1    | PASS   |
-| Unsaved dot outline against warning fill                        | `--ink`                 | `--warning-9`         | 9.53:1  | 3:1    | PASS   |
+| Unsaved mark outline against warning fill                       | `--ink`                 | `--warning-9`         | 9.53:1  | 3:1    | PASS   |
 | Disabled outline on page (exempt, for information)              | `--border-disabled`     | `--background`        | 2.01:1  | none   | n/a    |
 
 Lowest text pair: 4.87:1 (quiet text on the neutral pale fill). Lowest outline pair: 3.46:1 (error outline against the pale error fill). Every size of text passes at the body target, so large text passes too.
@@ -440,7 +440,7 @@ One rule for every focusable element:
 | ---------------- | ------------------------------------------------------------------- |
 | Nog geen uitslag | Dashed circle icon, quiet text                                      |
 | Opgeslagen       | Check icon, quiet text; the winning pair is marked (see below)      |
-| Niet opgeslagen  | Amber dot with ink outline, ink text in weight 700, the save button |
+| Niet opgeslagen  | Amber diamond, ink outline, ink text in weight 700, the save button |
 | Save failed      | As "Niet opgeslagen", with the error message below the button       |
 
 **Winner mark:** shown only from the stored score. Both names of the winning pair are weight 800 and each name ends with a gold star (18px, ink outline, text alternative "Winnaar"). The star stays on the line of the last word of the name. A side never shows one star for two players. The winning score has the section fill. A ladder match has one player per side, so one star.
@@ -453,7 +453,7 @@ One rule for every focusable element:
 | -------- | ------------- | ----------------------------- |
 | Gepland  | Clock         | `--warning-3`, `--warning-11` |
 | Bezig    | Play triangle | `--info-3`, `--info-11`       |
-| Afgerond | Check         | `--neutral-5`, ink            |
+| Afgerond | Check         | `--neutral-4`, `--neutral-11` |
 
 The three differ in icon and word, so they can be told apart without colour (checked on a greyscale render). None uses mint, pink or green, and none has an outline or a shadow, so a tag does not look like a button or like the "Nu" mark.
 
@@ -481,7 +481,7 @@ The three differ in icon and word, so they can be told apart without colour (che
 None. The user delegated the choices on 2026-12-23, and they are settled as follows:
 
 - **Colour set: Mint Sticker.** Mint for padel, pink for foosball. Lime at this contrast looks like olive on a screen, and blue is the closest to a stock theme.
-- **"Afgerond" stays neutral** and "Gepland" stays amber. Success green is 21° from mint, so a green tag would look like the padel accent.
+- **"Afgerond" stays neutral**, in quiet text so it does not outweigh the other two, and "Gepland" stays amber. Success green is 21° from mint, so a green tag would look like the padel accent.
 - **The header button stays neutral**: a default (`--surface`) button on every page, also on sport pages.
 
 Left to later phases, inside these tokens:

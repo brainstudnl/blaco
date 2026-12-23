@@ -8,6 +8,7 @@ import {
   useEffect,
   useState,
 } from 'react';
+import { ErrorMessage } from '@blaco/components/ErrorMessage';
 import { PlayerChip } from '@blaco/components/PlayerChip';
 import { isValidScore } from '@blaco/domain/standings';
 import type { IMatch } from '@blaco/services/TournamentService';
@@ -158,11 +159,7 @@ export function MatchCard({ match, pointsPerMatch, onSaved }: IProps) {
         </div>
       ) : null}
 
-      {error ? (
-        <p role="alert" className={cx(styles.error)}>
-          {error}
-        </p>
-      ) : null}
+      {error ? <ErrorMessage>{error}</ErrorMessage> : null}
     </form>
   );
 }

@@ -7,6 +7,7 @@ import type {
 import Head from 'next/head';
 import { useRouter } from 'next/router';
 import { MatchCard } from '@blaco/components/MatchCard';
+import { PageHeader } from '@blaco/components/PageHeader';
 import { StandingsTable } from '@blaco/components/StandingsTable';
 import { StatusTag } from '@blaco/components/StatusTag';
 import {
@@ -35,17 +36,19 @@ export default function TournamentPage({
         <title>{`${tournament.name} | Blaco`}</title>
       </Head>
 
-      <header className={cx(styles.header)}>
-        <div>
-          <h1>{tournament.name}</h1>
-          <p className={cx(styles.meta)}>
+      <PageHeader
+        title={tournament.name}
+        links={[{ href: '/rules', label: 'Spelregels' }]}
+      >
+        <p className={cx(styles.meta)}>
+          <StatusTag status={tournament.status} />
+          <span>
             {formatDate(tournament.createdAt)} · {tournament.playerCount}{' '}
             spelers · wedstrijden tot {tournament.pointsPerMatch} punten ·{' '}
             {tournament.matchesPlayed} van {tournament.matchesTotal} gespeeld
-          </p>
-        </div>
-        <StatusTag status={tournament.status} />
-      </header>
+          </span>
+        </p>
+      </PageHeader>
 
       <section aria-labelledby="standings">
         <h2 id="standings">Stand</h2>

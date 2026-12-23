@@ -7,31 +7,12 @@
 
 .row {
   display: flex;
-  gap: 0.8rem;
+  gap: var(--space-3);
+  /* Room for the shadow of the button. */
+  padding: 0 var(--shadow-offset) var(--shadow-offset) 0;
 }
 
 .row input {
   flex: 1;
   min-width: 0;
-}
-
-.error {
-  color: var(--red-400);
-  font-size: 0.875rem;
-}
-
-.list {
-  list-style: none;
-  padding: 0;
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  gap: 0.6rem;
-}
-
-.list li {
-  display: flex;
-  padding: 0.6rem 0.8rem;
-  background-color: var(--surface-card);
-  border: 1px solid var(--surface-border);
-  border-radius: var(--border-radius);
 }

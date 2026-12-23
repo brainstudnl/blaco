@@ -1,10 +1,8 @@
 import classNames from 'classnames/bind';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
 import { useRouter } from 'next/router';
-import { PrimeReactContext } from 'primereact/api';
-import { Button } from 'primereact/button';
-import { Fragment, PropsWithChildren, useContext, useState } from 'react';
+import { Fragment, PropsWithChildren, useLayoutEffect } from 'react';
+import { getSection } from '@blaco/utils/getSection';
 import styles from './Layout.module.css';
 
 const cx = classNames.bind(styles);
@@ -16,81 +14,65 @@ const LINKS = [
   { href: '/players', label: 'Spelers' },
 ];
 
-function isActive(currentPath: string | null, href: string) {
-  if (!currentPath) return false;
-  return href === '/' ? currentPath === '/' : currentPath.startsWith(href);
+function isActive(route: string, href: string) {
+  return href === '/' ? route === '/' : route.startsWith(href);
 }
 
 interface IProps extends PropsWithChildren<{}> {}
 
 export function Layout({ children }: IProps) {
-  const { changeTheme } = useContext(PrimeReactContext);
-  const [theme, setTheme] = useState('dark');
-  const router = useRouter();
-  const currentPath = usePathname();
-  // The ladder is its own section, with its own action and rules.
-  const inLadder = isActive(currentPath, '/ladder');
+  // The route, not the address: an unknown id shows the neutral 404 page.
+  const { pathname } = useRouter();
+  const section = getSection(pathname);
+  // The ladder is its own section, with its own action.
+  const action =
+    section === 'foosball'
+      ? { href: '/ladder/matches/create', label: 'Wedstrijd registreren' }
+      : { href: '/tournaments/create', label: 'Nieuw toernooi' };
 
-  function handleChangeTheme() {
-    const newTheme = theme === 'dark' ? 'light' : 'dark';
+  // _document sets it for the first page, this follows client navigation.
+  useLayoutEffect(() => {
+    document.documentElement.dataset.section = section;
+  }, [section]);
 
-    changeTheme?.(
-      `lara-${theme}-purple`,
-      `lara-${newTheme}-purple`,
-      'theme-link',
-    );
-
-    setTheme(newTheme);
-  }
+  // Rendered twice, so the focus order matches the screen at both widths.
+  const actionLink = (className: string) => (
+    <Link
+      href={action.href}
+      className={cx(
+        'p-button p-component p-button-secondary',
+        styles.action,
+        className,
+      )}
+    >
+      {action.label}
+    </Link>
+  );
 
   return (
     <Fragment>
-      <nav className={cx(styles.nav)}>
-        <div className={cx(styles.navInner)}>
-          <div className={cx(styles.links)}>
+      <header className={cx(styles.header)} data-section="neutral">
+        <div className={cx(styles.inner)}>
+          <Link href="/" className={cx(styles.brand)}>
+            Brainstud Padel
+          </Link>
+          {actionLink(styles.phoneOnly)}
+          <nav className={cx(styles.tabs)} aria-label="Hoofdmenu">
             {LINKS.map(({ href, label }) => (
               <Link
                 key={href}
                 href={href}
-                className={isActive(currentPath, href) ? 'active' : ''}
-                aria-current={isActive(currentPath, href) ? 'page' : undefined}
+                className={cx(styles.tab)}
+                aria-current={isActive(pathname, href) ? 'page' : undefined}
               >
                 {label}
               </Link>
             ))}
-          </div>
-          {inLadder ? (
-            <Button
-              label="Wedstrijd registreren"
-              size="small"
-              onClick={() => router.push('/ladder/matches/create')}
-            />
-          ) : (
-            <Button
-              label="Nieuw toernooi"
-              size="small"
-              onClick={() => router.push('/tournaments/create')}
-            />
-          )}
+          </nav>
+          {actionLink(styles.desktopOnly)}
         </div>
-      </nav>
-      <main className={cx(styles.main)}>
-        <Button
-          className={cx(styles.theme)}
-          onClick={handleChangeTheme}
-          icon={cx('pi', theme === 'dark' ? 'pi-sun' : 'pi-moon')}
-          aria-label={theme === 'dark' ? 'Licht thema' : 'Donker thema'}
-        />
-        <Link
-          href={inLadder ? '/ladder/rules' : '/rules'}
-          className={cx(styles.rules)}
-          aria-label="Spelregels"
-        >
-          <i className="pi pi-question-circle" />
-        </Link>
-
-        {children}
-      </main>
+      </header>
+      <main className={cx(styles.main)}>{children}</main>
     </Fragment>
   );
 }

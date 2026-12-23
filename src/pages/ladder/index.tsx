@@ -1,8 +1,8 @@
 import classNames from 'classnames/bind';
 import { GetServerSidePropsResult, InferGetServerSidePropsType } from 'next';
 import Head from 'next/head';
-import Link from 'next/link';
 import { Level } from '@blaco/components/Level';
+import { PageHeader } from '@blaco/components/PageHeader';
 import { BOTTOM_LEVEL } from '@blaco/domain/ladder';
 import {
   ILadderPlayer,
@@ -20,15 +20,17 @@ export default function LadderPage({
   return (
     <>
       <Head>
-        <title>Ladder | Brainstud</title>
+        <title>Ladder | Brainstud Padel</title>
       </Head>
-      <header className={cx(styles.header)}>
-        <h1>Ladder</h1>
-        <p className="intro">
-          De laddercompetitie tafelvoetbal.{' '}
-          <Link href="/ladder/matches">Gespeelde wedstrijden</Link>
-        </p>
-      </header>
+      <PageHeader
+        title="Ladder"
+        links={[
+          { href: '/ladder/matches', label: 'Gespeelde wedstrijden' },
+          { href: '/ladder/rules', label: 'Spelregels' },
+        ]}
+      >
+        <p>{describeLadder(playersPerLevel)}</p>
+      </PageHeader>
 
       <div className={cx(styles.levels)}>
         {levels.map((level) => (
@@ -37,6 +39,18 @@ export default function LadderPage({
       </div>
     </>
   );
+}
+
+function describeLadder(playersPerLevel: Record<number, ILadderPlayer[]>) {
+  const question = 'Wie is de baas van de voetbaltafel?';
+  const used = Object.keys(playersPerLevel).map(Number);
+
+  if (used.length === 0) return question;
+  if (used.length === 1 && used[0] === BOTTOM_LEVEL) {
+    return `${question} Iedereen staat nog onderaan, dus daag uit wie je wilt.`;
+  }
+
+  return `${question} Daag iemand van de trede boven je uit. Als je wint, is die plek van jou.`;
 }
 
 export async function getServerSideProps(): Promise<

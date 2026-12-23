@@ -5,6 +5,9 @@ import { useRouter } from 'next/router';
 import { Button } from 'primereact/button';
 import { InputText } from 'primereact/inputtext';
 import { FormEvent, useState } from 'react';
+import { Card, CardList } from '@blaco/components/CardList';
+import { ErrorMessage } from '@blaco/components/ErrorMessage';
+import { PageHeader } from '@blaco/components/PageHeader';
 import { PlayerChip } from '@blaco/components/PlayerChip';
 import { IPlayer, listPlayers } from '@blaco/services/PlayerService';
 import { sendJson } from '@blaco/utils/sendJson';
@@ -41,7 +44,7 @@ export default function PlayersPage({
       <Head>
         <title>Spelers | Blaco</title>
       </Head>
-      <h1>Spelers</h1>
+      <PageHeader title="Spelers" />
 
       <form className={cx(styles.form)} onSubmit={handleSubmit}>
         <label htmlFor="player-name">Nieuwe speler</label>
@@ -67,20 +70,18 @@ export default function PlayersPage({
           />
         </div>
         {error ? (
-          <p id="player-name-error" role="alert" className={cx(styles.error)}>
-            {error}
-          </p>
+          <ErrorMessage id="player-name-error">{error}</ErrorMessage>
         ) : null}
       </form>
 
       {players.length ? (
-        <ul className={cx(styles.list)}>
+        <CardList columns>
           {players.map((player) => (
-            <li key={player.id}>
+            <Card key={player.id}>
               <PlayerChip name={player.name} />
-            </li>
+            </Card>
           ))}
-        </ul>
+        </CardList>
       ) : (
         <p>Er zijn nog geen spelers. Voeg de eerste toe.</p>
       )}

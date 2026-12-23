@@ -4,6 +4,7 @@ import Head from 'next/head';
 import { Column } from 'primereact/column';
 import { DataTable } from 'primereact/datatable';
 import { Fragment } from 'react';
+import { PageHeader } from '@blaco/components/PageHeader';
 import { UserAvatar } from '@blaco/components/UserAvatar';
 import { ILadderMatch, listLadderMatches } from '@blaco/services/LadderService';
 import styles from './MatchPage.module.css';
@@ -16,12 +17,15 @@ export default function MatchesPage({
   return (
     <>
       <Head>
-        <title>Gespeelde wedstrijden | Ladder</title>
+        <title>Gespeelde wedstrijden | Brainstud Padel</title>
       </Head>
+      <PageHeader
+        title="Gespeelde wedstrijden"
+        links={[{ href: '/ladder/rules', label: 'Spelregels' }]}
+      />
       <DataTable
         value={matches}
         stripedRows
-        header="Gespeelde wedstrijden"
         className={cx(styles.table)}
         emptyMessage="Nog geen wedstrijden gespeeld"
       >

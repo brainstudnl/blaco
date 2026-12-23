@@ -1,0 +1,14 @@
+.planned {
+  --tag-bg: var(--status-planned-bg);
+  --tag-text: var(--status-planned-text);
+}
+
+.active {
+  --tag-bg: var(--status-active-bg);
+  --tag-text: var(--status-active-text);
+}
+
+.finished {
+  --tag-bg: var(--status-done-bg);
+  --tag-text: var(--status-done-text);
+}

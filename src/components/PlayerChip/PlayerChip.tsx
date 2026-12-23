@@ -13,7 +13,8 @@ export function PlayerChip({ name }: IProps) {
   return (
     <span className={cx(styles.base)}>
       <UserAvatar name={name} size="small" />
-      <span className={cx(styles.name)}>{name}</span>
+      {/* Tables limit the number of lines through this class. */}
+      <span className={cx(styles.name, 'player-name')}>{name}</span>
     </span>
   );
 }

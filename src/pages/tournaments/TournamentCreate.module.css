@@ -11,29 +11,12 @@
   min-width: 0;
 }
 
-.group :global(.p-inputnumber-input) {
-  width: 100%;
-  min-width: 0;
-}
-
-/* Show every chosen player, on more lines when needed. */
-.group :global(.p-multiselect-label) {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  white-space: normal;
-}
-
 .full {
   grid-column: 1 / -1;
 }
 
 .help {
   color: var(--text-color-secondary);
-}
-
-.error {
-  color: var(--red-400);
 }
 
 .buttons {

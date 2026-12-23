@@ -5,7 +5,7 @@
 **Started:** 2026-12-23 16:39
 **Track:** Standard
 **Entry stage:** Discover (no DESIGN.md or JOURNEY.md existed)
-**Current Phase:** 3
+**Current Phase:** 4
 **Source:** `.design-foundations/research/2026-12-23-padel-ui-restyle.md`
 **Branch:** `padel-ui`
 
@@ -417,3 +417,19 @@ Findings carried over or accepted:
 
 - Standings at 640 to 767px leave too little room for names. Decision: the compact phone columns apply up to 767px. Phase 3 updates JOURNEY.md and DESIGN.md; Phase 5 builds it.
 - Phase 4: hover must not remove the fill of a winning score or stick after a tap; focus must not remove the bar of the current tab; set scroll padding under the fixed header; avatar initials at least `--text-xs`; the unsaved dot must not look like a medal; "Afgerond" must not weigh more than the other two tags.
+
+### Phase 3: Dutch copy (Gate: Standard)
+
+- [x] BUILD: discovery, design and production complete
+- [x] REVIEW: NOT PASSED BY A REVIEWER: three reviews failed on ever smaller points; the orchestrator settled the last ones under the user's delegation and closed the phase
+- [x] Committed
+
+Commit: fb43b4c
+
+Summary: JOURNEY.md holds the final Dutch copy per page, shared texts, terms and error messages; one breakpoint at 768px for table, block order, match card and forms.
+
+Findings carried over or accepted:
+
+- Last points settled by the orchestrator: the empty ranking text also fits a tournament without scores; the ladder date field gets the format `dd-mm-yy`, because typing a date never worked with `dd MM yy`, and a message for a refused date; small wording fixes.
+- Phase 5: at exactly 768px the ranking leaves about 90px for a name; check on the real page.
+- Existing bug outside this plan: on a new ladder everyone is on level 10 and a win swaps two equal levels, so nobody moves up (`createLadderMatch`).

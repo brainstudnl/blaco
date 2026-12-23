@@ -1,6 +1,6 @@
 import { GetServerSidePropsResult, InferGetServerSidePropsType } from 'next';
 import Head from 'next/head';
-import Link from 'next/link';
+import { PageHeader } from '@blaco/components/PageHeader';
 import { StandingsTable } from '@blaco/components/StandingsTable';
 import { IRankedPlayer, getRanking } from '@blaco/services/RankingService';
 
@@ -12,11 +12,18 @@ export default function Home({
       <Head>
         <title>Ranglijst | Blaco</title>
       </Head>
-      <h1>Ranglijst</h1>
-      <p className="intro">
-        De punten van alle toernooien bij elkaar.{' '}
-        <Link href="/tournaments">Bekijk de toernooien</Link>
-      </p>
+      <PageHeader
+        title="Ranglijst"
+        links={[
+          { href: '/tournaments', label: 'Bekijk de toernooien' },
+          { href: '/rules', label: 'Spelregels' },
+        ]}
+      >
+        <p>
+          De punten van alle toernooien bij elkaar. Wie bovenaan staat, mag
+          opscheppen.
+        </p>
+      </PageHeader>
 
       <StandingsTable
         standings={ranking}

@@ -15,6 +15,7 @@
 
 .base :global(.avatar__image) {
   position: relative;
+  border-width: var(--outline-width);
 }
 
 .place {
@@ -32,6 +33,7 @@
   justify-content: center;
   font-size: 0.75rem;
   font-weight: 700;
+  border: var(--outline-thin) solid var(--ink);
 }
 
 .name {
@@ -39,13 +41,9 @@
   margin-top: 1rem;
 }
 
-.level-1 :global(.avatar__image) {
-  border: 3px solid #ffd700;
-}
-
 .level-1 .place {
-  background-color: #ffd700;
-  color: var(--surface-a);
+  background-color: var(--medal-gold);
+  color: var(--ink);
 }
 
 .level-1 .name {
@@ -57,21 +55,13 @@
 }
 
 .level-2 .place {
-  background-color: #bdc3c7;
-  color: var(--surface-a);
+  background-color: var(--medal-silver);
+  color: var(--ink);
 }
 
 .level-3 .place {
-  background-color: #cd7f32;
-  color: var(--surface-a);
-}
-
-.level-2 :global(.avatar__image) {
-  border: 2px solid #bdc3c7;
-}
-
-.level-3 :global(.avatar__image) {
-  border: 2px solid #cd7f32;
+  background-color: var(--medal-bronze);
+  color: var(--ink);
 }
 
 .crown {
@@ -79,5 +69,4 @@
   top: 0;
   left: 50%;
   transform: translate(-50%, -50%);
-  filter: drop-shadow(0px 0px 4px #72630b);
 }
