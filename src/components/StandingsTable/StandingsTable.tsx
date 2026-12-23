@@ -1,6 +1,8 @@
 import classNames from 'classnames/bind';
 import { Column } from 'primereact/column';
 import { DataTable } from 'primereact/datatable';
+import { DotRow } from '@blaco/components/DotRow';
+import { Medal } from '@blaco/components/Icons';
 import { PlayerChip } from '@blaco/components/PlayerChip';
 import type { IStanding } from '@blaco/domain/standings';
 import styles from './StandingsTable.module.css';
@@ -14,9 +16,11 @@ interface IRow extends IStanding {
 
 interface IProps {
   standings: IRow[];
-  /** Adds a column with the number of tournaments a player took part in. */
-  showTournaments?: boolean;
-  emptyMessage?: string;
+  /**
+   * The ranking over all tournaments counts tournaments and shows the average
+   * on a phone; a single tournament shows the point difference there.
+   */
+  overall?: boolean;
 }
 
 const average = new Intl.NumberFormat('nl', {
@@ -24,65 +28,74 @@ const average = new Intl.NumberFormat('nl', {
   maximumFractionDigits: 1,
 });
 
-export function StandingsTable({
-  standings,
-  showTournaments = false,
-  emptyMessage = 'Nog geen wedstrijden gespeeld',
-}: IProps) {
+const formatAverage = (row: IRow) =>
+  row.played ? average.format(row.average) : '–';
+const formatDifference = (row: IRow) =>
+  row.difference > 0 ? `+${row.difference}` : `${row.difference}`;
+
+/** A medal is for the top three, once they have played. Ties share it. */
+function renderRank({ rank, played }: IRow) {
+  const hasMedal = played > 0 && (rank === 1 || rank === 2 || rank === 3);
+
   return (
-    <DataTable
-      value={standings}
-      dataKey="playerId"
-      stripedRows
-      size="small"
-      className={cx(styles.base)}
-      emptyMessage={emptyMessage}
-    >
-      <Column field="rank" header="#" className={cx(styles.narrow)} />
-      <Column
-        header="Speler"
-        className={cx(styles.player)}
-        body={(row: IRow) => <PlayerChip name={row.name} />}
-      />
-      {showTournaments ? (
-        <Column
-          field="tournaments"
-          header="Toernooien"
-          className={cx(styles.number, styles.wide)}
-          headerClassName={cx(styles.number, styles.wide)}
+    <span className={cx(styles.rankValue)}>
+      <span className={cx(styles.rankNumber)}>{rank}</span>
+      {hasMedal ? <Medal rank={rank} /> : null}
+    </span>
+  );
+}
+
+export function StandingsTable({ standings, overall = false }: IProps) {
+  function renderPlayer(row: IRow) {
+    return (
+      <>
+        <PlayerChip name={row.name} />
+        <DotRow
+          className={cx(styles.counts)}
+          items={[
+            `${row.played} gespeeld`,
+            `${row.wins} gewonnen`,
+            overall
+              ? `gemiddeld ${formatAverage(row)}`
+              : `saldo ${formatDifference(row)}`,
+          ]}
         />
-      ) : null}
+      </>
+    );
+  }
+
+  // PrimeReact styles header and body cells through separate props.
+  const cells = (...classes: string[]) => ({
+    headerClassName: cx(...classes),
+    bodyClassName: cx(...classes),
+  });
+  // Only shown from 768px: on a phone the line under the name has the counts.
+  const wide = cells(styles.number, styles.wide);
+
+  return (
+    <DataTable value={standings} dataKey="playerId" className={cx(styles.base)}>
       <Column
-        field="played"
-        header="Gespeeld"
-        className={cx(styles.number)}
-        headerClassName={cx(styles.number)}
-      />
-      <Column
-        field="wins"
-        header="Gewonnen"
-        className={cx(styles.number)}
-        headerClassName={cx(styles.number)}
-      />
-      <Column
-        header="Saldo"
-        className={cx(styles.number, styles.wide)}
-        headerClassName={cx(styles.number, styles.wide)}
-        body={(row: IRow) =>
-          row.difference > 0 ? `+${row.difference}` : row.difference
+        header={
+          <>
+            <span aria-hidden>#</span>
+            <span className="p-hidden-accessible">Plek</span>
+          </>
         }
+        {...cells(styles.rank)}
+        body={renderRank}
       />
-      <Column
-        header="Gemiddeld"
-        className={cx(styles.number, styles.wide)}
-        headerClassName={cx(styles.number, styles.wide)}
-        body={(row: IRow) => (row.played ? average.format(row.average) : '–')}
-      />
+      <Column header="Speler" {...cells(styles.player)} body={renderPlayer} />
+      {overall ? (
+        <Column field="tournaments" header="Toernooien" {...wide} />
+      ) : null}
+      <Column field="played" header="Gespeeld" {...wide} />
+      <Column field="wins" header="Gewonnen" {...wide} />
+      <Column header="Saldo" {...wide} body={formatDifference} />
+      <Column header="Gemiddeld" {...wide} body={formatAverage} />
       <Column
         field="pointsFor"
         header="Punten"
-        className={cx(styles.number, styles.points)}
-        headerClassName={cx(styles.number)}
+        {...cells(styles.number, styles.points)}
       />
     </DataTable>
   );

@@ -10,3 +10,11 @@
   line-height: var(--leading-snug);
   overflow-wrap: anywhere;
 }
+
+.winner {
+  font-weight: var(--weight-heavy);
+}
+
+.end {
+  white-space: nowrap;
+}

@@ -26,6 +26,10 @@
     gap: var(--space-5);
   }
 
+  .text {
+    flex: 1;
+  }
+
   .links {
     flex: none;
     margin-top: 0;

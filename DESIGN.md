@@ -172,6 +172,7 @@ Success green is close to mint. For that reason the "Afgerond" tag is neutral an
   --leading-snug: 1.3;
   --leading-normal: 1.5;
   --weight-body: 500;
+  --weight-medium: 600;
   --weight-strong: 700;
   --weight-heavy: 800;
   --weight-black: 900;
@@ -368,7 +369,7 @@ Steps of 4px: `--space-1` 4, `-2` 8, `-3` 12, `-4` 16, `-5` 24, `-6` 32, `-7` 48
 | Part                         | Phone (below 768px) | From 768px        |
 | ---------------------------- | ------------------- | ----------------- |
 | Cell padding, top and bottom | 10px                | 10px              |
-| Cell padding, left and right | 8px                 | 12px              |
+| Cell padding, left and right | 8px                 | 12px, numbers 8px |
 | Rank column                  | 40px, no padding    | 40px, 4px at left |
 | Points column                | 60px, no padding    | fits its content  |
 | Table layout                 | fixed               | automatic         |
@@ -487,4 +488,4 @@ None. The user delegated the choices on 2026-12-23, and they are settled as foll
 Left to later phases, inside these tokens:
 
 - Phase 4 sets the sizes of the loading spinner and the overlays of dropdown and calendar.
-- Phase 5 checks the name width in the phone standings (212px at 360px) on the real page.
+- Phase 5 measured the names on the real page: 212px at 360px and 172px at 320px in the phone standings, and about 120px next to the avatar in the ranking from 768px.

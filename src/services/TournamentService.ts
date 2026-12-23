@@ -100,7 +100,9 @@ export async function createTournament(
 
   const players = await getPlayersById(playerIds);
   if (players.length !== playerIds.length) {
-    throw new ValidationError('Een van de gekozen spelers bestaat niet.');
+    throw new ValidationError(
+      'Een van de gekozen spelers bestaat niet meer. Herlaad de pagina en kies opnieuw.',
+    );
   }
 
   const schedule = generateSchedule(playerIds, courts, rounds);
@@ -118,7 +120,10 @@ export async function recordScore(matchId: number, input: unknown) {
   const { scoreA, scoreB } = (input ?? {}) as Record<string, unknown>;
 
   const match = Number.isInteger(matchId) ? await getMatch(matchId) : null;
-  if (!match) throw new NotFoundError('Deze wedstrijd bestaat niet.');
+  if (!match)
+    throw new NotFoundError(
+      'Deze wedstrijd bestaat niet meer. Herlaad de pagina.',
+    );
 
   if (scoreA === null && scoreB === null) {
     await updateMatchScore(matchId, null, null);
@@ -132,7 +137,7 @@ export async function recordScore(matchId: number, input: unknown) {
     !isValidScore(scoreA, scoreB, total)
   ) {
     throw new ValidationError(
-      `De scores moeten hele getallen zijn en samen ${total} punten tellen.`,
+      `Vul hele getallen in. Samen moeten ze ${total} zijn.`,
     );
   }
 
@@ -144,9 +149,11 @@ function parseTournamentInput(input: unknown) {
     {}) as Record<string, unknown>;
 
   const trimmedName = typeof name === 'string' ? name.trim() : '';
-  if (!trimmedName) throw new ValidationError('Geef het toernooi een naam.');
+  if (!trimmedName) throw new ValidationError('Vul een naam in.');
   if (trimmedName.length > 255) {
-    throw new ValidationError('De naam is maximaal 255 tekens lang.');
+    throw new ValidationError(
+      'De naam is maximaal 255 tekens lang. Maak de naam korter.',
+    );
   }
 
   if (
@@ -156,16 +163,18 @@ function parseTournamentInput(input: unknown) {
     throw new ValidationError('Kies de spelers die meedoen.');
   }
   if (new Set(playerIds).size !== playerIds.length) {
-    throw new ValidationError('Een speler kan maar één keer meedoen.');
+    throw new ValidationError(
+      'Een speler kan maar één keer meedoen. Kies elke speler één keer.',
+    );
   }
   if (playerIds.length < PLAYERS_PER_COURT) {
     throw new ValidationError(
-      `Een Americano heeft minimaal ${PLAYERS_PER_COURT} spelers nodig.`,
+      `Een toernooi heeft minimaal ${PLAYERS_PER_COURT} spelers nodig. Kies er minimaal ${PLAYERS_PER_COURT}.`,
     );
   }
   if (playerIds.length > MAX_PLAYERS) {
     throw new ValidationError(
-      `Een Americano heeft maximaal ${MAX_PLAYERS} spelers.`,
+      `Een toernooi heeft maximaal ${MAX_PLAYERS} spelers. Kies er maximaal ${MAX_PLAYERS}.`,
     );
   }
 
@@ -173,8 +182,8 @@ function parseTournamentInput(input: unknown) {
   if (!isIntegerBetween(courts, 1, courtLimit)) {
     throw new ValidationError(
       courtLimit === 1
-        ? `Met ${playerIds.length} spelers speel je op 1 baan.`
-        : `Met ${playerIds.length} spelers speel je op 1 tot ${courtLimit} banen.`,
+        ? `Met ${playerIds.length} spelers speel je op 1 baan. Pas het aantal banen aan.`
+        : `Met ${playerIds.length} spelers speel je op 1 tot ${courtLimit} banen. Pas het aantal banen aan.`,
     );
   }
   if (!isIntegerBetween(rounds, 1, MAX_ROUNDS)) {

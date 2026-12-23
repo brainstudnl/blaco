@@ -3,28 +3,26 @@
   flex-wrap: wrap;
   align-items: center;
   gap: var(--space-1) var(--space-2);
-}
-
-.meta,
-.resting {
   font-size: var(--text-sm);
-  color: var(--text-color-secondary);
+  line-height: var(--leading-snug);
 }
 
-.round {
-  margin-bottom: 1.6rem;
+/* On a phone the rounds come first, from 768px the standings. */
+.wideOnly {
+  display: none;
 }
 
-.round h3 {
-  margin-bottom: 0.6rem;
-}
+@media (min-width: 768px) {
+  /* The facts wrap beside the tag, not below it. */
+  .meta > :last-child {
+    flex: 1;
+  }
 
-.matches {
-  display: flex;
-  flex-direction: column;
-  gap: 0.6rem;
-}
+  .wideOnly {
+    display: block;
+  }
 
-.resting {
-  margin-top: 0.5rem;
+  .phoneOnly {
+    display: none;
+  }
 }

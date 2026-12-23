@@ -6,6 +6,7 @@ import { Button } from 'primereact/button';
 import { InputText } from 'primereact/inputtext';
 import { FormEvent, useState } from 'react';
 import { Card, CardList } from '@blaco/components/CardList';
+import { EmptyState } from '@blaco/components/EmptyState';
 import { ErrorMessage } from '@blaco/components/ErrorMessage';
 import { PageHeader } from '@blaco/components/PageHeader';
 import { PlayerChip } from '@blaco/components/PlayerChip';
@@ -60,6 +61,7 @@ export default function PlayersPage({
             maxLength={255}
             autoComplete="off"
             invalid={!!error}
+            aria-invalid={!!error}
             aria-describedby={error ? 'player-name-error' : undefined}
           />
           <Button
@@ -83,7 +85,9 @@ export default function PlayersPage({
           ))}
         </CardList>
       ) : (
-        <p>Er zijn nog geen spelers. Voeg de eerste toe.</p>
+        <EmptyState>
+          Nog niemand op de lijst. Voeg jezelf als eerste toe.
+        </EmptyState>
       )}
     </>
   );

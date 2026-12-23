@@ -12,7 +12,8 @@ export interface IPlayer {
 }
 
 const MAX_NAME_LENGTH = 255;
-const DUPLICATE_NAME = 'Er is al een speler met deze naam.';
+const DUPLICATE_NAME =
+  'Er is al een speler met deze naam. Zet er bijvoorbeeld een achternaam bij.';
 
 export async function listPlayers(): Promise<IPlayer[]> {
   const players = await getPlayers();
@@ -25,7 +26,7 @@ export async function createPlayer(input: unknown): Promise<IPlayer> {
   if (!name) throw new ValidationError('Vul een naam in.');
   if (name.length > MAX_NAME_LENGTH) {
     throw new ValidationError(
-      `Een naam is maximaal ${MAX_NAME_LENGTH} tekens lang.`,
+      `De naam is maximaal ${MAX_NAME_LENGTH} tekens lang. Maak de naam korter.`,
     );
   }
   if (await findPlayerByName(name)) throw new ValidationError(DUPLICATE_NAME);

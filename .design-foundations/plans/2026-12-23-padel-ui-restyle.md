@@ -5,7 +5,7 @@
 **Started:** 2026-12-23 16:39
 **Track:** Standard
 **Entry stage:** Discover (no DESIGN.md or JOURNEY.md existed)
-**Current Phase:** 4
+**Current Phase:** 5
 **Source:** `.design-foundations/research/2026-12-23-padel-ui-restyle.md`
 **Branch:** `padel-ui`
 
@@ -433,3 +433,20 @@ Findings carried over or accepted:
 - Last points settled by the orchestrator: the empty ranking text also fits a tournament without scores; the ladder date field gets the format `dd-mm-yy`, because typing a date never worked with `dd MM yy`, and a message for a refused date; small wording fixes.
 - Phase 5: at exactly 768px the ranking leaves about 90px for a name; check on the real page.
 - Existing bug outside this plan: on a new ladder everyone is on level 10 and a win swaps two equal levels, so nobody moves up (`createLadderMatch`).
+
+### Phase 4: Design system and header, in code (Gate: Full)
+
+- [x] BUILD: discovery, design and production complete
+- [x] REVIEW: 7 of 8 items passed; the FAIL on DW-4.2 was refuted by a measurement on the real pages (see below)
+- [x] Committed
+
+Commit: f5f8f9b
+
+Summary: Tokens, self-hosted Inter, an own PrimeReact theme, the shared header, PageHeader, CardList, ErrorMessage, Prose, StatusTag, avatars and icons are in code; Lara, dark mode and the floating buttons are gone.
+
+Findings carried over or accepted:
+
+- The reviewer reported that pink and neutral primary buttons do not move on hover. A real pointer on `/ladder/matches/create` and `/players` shows the designed 1px lift and the 4px press, so this was a probe error.
+- Contrast measured in the browser: lowest text 5.46:1, lowest control outline 3.49:1. No focused control ends up under the fixed header.
+- Phase 7: the default 404 page shows the `h2` dot loose next to its text.
+- The Lara variable mapping in `globals.css` stays until Phase 7.

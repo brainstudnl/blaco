@@ -4,14 +4,14 @@ import type {
   InferGetServerSidePropsType,
 } from 'next';
 import Head from 'next/head';
-import Link from 'next/link';
 import { useRouter } from 'next/router';
 import { Button } from 'primereact/button';
 import { Dropdown } from 'primereact/dropdown';
 import { InputNumber } from 'primereact/inputnumber';
 import { InputText } from 'primereact/inputtext';
 import { MultiSelect } from 'primereact/multiselect';
-import { FormEvent, useState } from 'react';
+import { FormEvent, KeyboardEvent, useRef, useState } from 'react';
+import { EmptyState } from '@blaco/components/EmptyState';
 import { ErrorMessage } from '@blaco/components/ErrorMessage';
 import { PageHeader } from '@blaco/components/PageHeader';
 import {
@@ -22,6 +22,7 @@ import {
   maxCourts,
 } from '@blaco/domain/americano';
 import { IPlayer, listPlayers } from '@blaco/services/PlayerService';
+import { formatCount, pluralize } from '@blaco/utils/formatCount';
 import { sendJson } from '@blaco/utils/sendJson';
 import styles from './TournamentCreate.module.css';
 
@@ -36,6 +37,7 @@ export default function CreateTournament({
   players,
 }: InferGetServerSidePropsType<typeof getServerSideProps>) {
   const router = useRouter();
+  const playersRef = useRef<MultiSelect>(null);
   const [name, setName] = useState('');
   const [playerIds, setPlayerIds] = useState<number[]>([]);
   const [pointsPerMatch, setPointsPerMatch] = useState(24);
@@ -53,6 +55,14 @@ export default function CreateTournament({
     (hasEnoughPlayers ? defaultRoundCount(playerIds.length, courts) : 3);
   const resting = Math.max(playerIds.length - courts * PLAYERS_PER_COURT, 0);
   const canSave = !!name.trim() && hasEnoughPlayers && !saving;
+
+  /** PrimeReact only closes the list on Escape while the field has focus. */
+  function closePlayersOnEscape(event: KeyboardEvent) {
+    if (event.key !== 'Escape') return;
+
+    playersRef.current?.hide();
+    playersRef.current?.focus();
+  }
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -90,12 +100,11 @@ export default function CreateTournament({
       </PageHeader>
 
       {players.length < PLAYERS_PER_COURT ? (
-        <p>
-          Een toernooi heeft minimaal {PLAYERS_PER_COURT} spelers nodig.{' '}
-          <Link href="/players" className="link">
-            Voeg eerst spelers toe
-          </Link>
-        </p>
+        <EmptyState
+          link={{ href: '/players', label: 'Voeg eerst spelers toe' }}
+        >
+          Een toernooi heeft minimaal {PLAYERS_PER_COURT} spelers nodig.
+        </EmptyState>
       ) : (
         <form className={cx(styles.form)} onSubmit={handleSubmit}>
           <div className={cx(styles.group, styles.full)}>
@@ -114,6 +123,7 @@ export default function CreateTournament({
           <div className={cx(styles.group, styles.full)}>
             <label htmlFor="players">Spelers</label>
             <MultiSelect
+              ref={playersRef}
               inputId="players"
               value={playerIds}
               onChange={(event) => setPlayerIds(event.value)}
@@ -124,6 +134,7 @@ export default function CreateTournament({
               filter={players.length > 8}
               filterPlaceholder="Zoek op naam"
               pt={{
+                panel: { onKeyDown: closePlayersOnEscape },
                 filterInput: { root: { 'aria-label': 'Zoek op naam' } },
                 headerCheckbox: {
                   input: { 'aria-label': 'Alle spelers kiezen' },
@@ -208,10 +219,10 @@ function describePlayers(count: number, courts: number, resting: number) {
     return `${count} van minimaal ${PLAYERS_PER_COURT} spelers gekozen.`;
   }
 
-  const onCourts = `${count} spelers op ${courts} ${courts === 1 ? 'baan' : 'banen'}`;
+  const onCourts = `${formatCount(count, 'speler', 'spelers')} op ${formatCount(courts, 'baan', 'banen')}`;
   if (resting === 0) return `${onCourts}: iedereen speelt elke ronde.`;
 
-  return `${onCourts}: elke ronde ${resting === 1 ? 'rust 1 speler' : `rusten ${resting} spelers`}.`;
+  return `${onCourts}: elke ronde ${pluralize(resting, 'rust', 'rusten')} ${formatCount(resting, 'speler', 'spelers')}.`;
 }
 
 export async function getServerSideProps(): Promise<

@@ -1,5 +1,6 @@
 import { GetServerSidePropsResult, InferGetServerSidePropsType } from 'next';
 import Head from 'next/head';
+import { EmptyState } from '@blaco/components/EmptyState';
 import { PageHeader } from '@blaco/components/PageHeader';
 import { StandingsTable } from '@blaco/components/StandingsTable';
 import { IRankedPlayer, getRanking } from '@blaco/services/RankingService';
@@ -25,11 +26,14 @@ export default function Home({
         </p>
       </PageHeader>
 
-      <StandingsTable
-        standings={ranking}
-        showTournaments
-        emptyMessage="Nog geen wedstrijden gespeeld. Start een toernooi om de ranglijst te vullen."
-      />
+      {ranking.length ? (
+        <StandingsTable standings={ranking} overall />
+      ) : (
+        <EmptyState>
+          Nog geen uitslagen. Start een toernooi of vul een uitslag in, dan
+          verschijnt hier de ranglijst.
+        </EmptyState>
+      )}
     </>
   );
 }
