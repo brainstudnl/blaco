@@ -1,7 +1,9 @@
 # Design plan: Padel UI colour punch
 
 **Date:** 2026-12-23
-**Status:** approved (direction approved by the user on the mock, 2026-12-23)
+**Status:** in-progress
+**Started:** 2026-12-23 20:39
+**Current Phase:** 2
 **Track:** Quick
 **Entry stage:** Design. Discover is skipped: JOURNEY.md has the page specs and the page structure does not change. DESIGN.md is locked; Phase 1 reopens only its colour roles, its colour rules and the look of the parts named below.
 **Source:** `.design-foundations/research/2026-12-23-padel-ui-colour-punch.md`
@@ -176,3 +178,16 @@ The user judges four points: the mint and yellow swap, the strength of the page 
 - Phase 1: no explicit yes from the user → DESIGN.md is not locked and Phase 2 does not start.
 - Phase 2: a save that fails → the error is visible and readable at 360px.
 - Phase 2: a tournament with five courts → "Baan 5" is readable and has the colour of court 1.
+
+## Execution log
+
+### Phase 1: Page colours and design rules (Gate: Full)
+
+- [x] BUILD: discovery, design and production complete (2 attempts)
+- [x] REVIEW: PASS on the second attempt. The first failed on the keyboard focus of a dropdown option; colours that had drifted from the approved mock were corrected in the same round
+- [x] Colours confirmed by the user on the sample, 2026-12-23
+- [x] Committed
+
+Accepted: courts 1 (blue) and 4 (violet) look alike with red-green colour blindness; "Baan n" tells them apart. The page yellow and the row gold are derived from a ramp hue with raised chroma instead of a plain ramp step.
+
+Summary: DESIGN.md is locked with one colour per page, four court colours, medal rows and the black role; the sample is `mocks/colour-punch-styled.html`.
