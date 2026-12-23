@@ -1,11 +1,12 @@
 # Design plan: Padel UI restyle
 
 **Date:** 2026-12-23
-**Status:** in-progress
+**Status:** complete
 **Started:** 2026-12-23 16:39
 **Track:** Standard
 **Entry stage:** Discover (no DESIGN.md or JOURNEY.md existed)
-**Current Phase:** 7
+**Completed:** 2026-12-23 20:09
+**Duration:** 3h 30m
 **Source:** `.design-foundations/research/2026-12-23-padel-ui-restyle.md`
 **Branch:** `padel-ui`
 
@@ -483,3 +484,21 @@ Findings carried over or accepted:
 - Changed after the build: the group names on the match form are for screen readers only, because the first label says the same.
 - Accepted: on a low screen the calendar can cover its own field. Placing it inside the field made a phone page scroll sideways. The calendar shows the chosen date itself.
 - Accepted: a points value above 10 becomes 10 in the field, as before the restyle.
+
+### Phase 7: Consistency pass (Gate: Standard)
+
+- [x] BUILD: discovery, design and production complete
+- [x] REVIEW: FAIL -> FAIL -> PASS (3 attempts)
+- [x] Committed
+
+Commit: 5a99805
+
+Summary: The ten pages read as one product without old theme styles, and both forms and score entry work by keyboard; the restyle is finished on padel-ui.
+
+Findings carried over or accepted:
+
+- Built by the orchestrator instead of a build agent, because the work was cleanup and measuring. The review was independent.
+- Fixed after the reviews: "Rust:" names are 16px on desktop, the player checkboxes have a name and report the right state, focus stays useful after saving, and the 404 text is aligned.
+- Accepted: arrow keys and Enter do not work inside the open player list (Tab and Space do); the search box in a ladder dropdown needs a click (arrow keys choose without it).
+- Accepted: names of 35 characters or more can be cut in the ranking.
+- Accepted: "Toernooi starten" stays grey without a reason when only the name is missing.
