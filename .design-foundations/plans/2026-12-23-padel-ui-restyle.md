@@ -5,7 +5,7 @@
 **Started:** 2026-12-23 16:39
 **Track:** Standard
 **Entry stage:** Discover (no DESIGN.md or JOURNEY.md existed)
-**Current Phase:** 2
+**Current Phase:** 3
 **Source:** `.design-foundations/research/2026-12-23-padel-ui-restyle.md`
 **Branch:** `padel-ui`
 
@@ -402,3 +402,18 @@ Accepted findings:
 
 - Column sets of the ranked table: the reviewer read the phone table as valid for every width. Phase 3 clarifies the wording, the plural of the resting line and the Saldo example.
 - Name widths in the standings depend on cell padding. Phase 2 sets the padding and Phase 5 checks the widths on the real page.
+
+### Phase 2: Visual identity (Gate: Full)
+
+- [x] BUILD: discovery, design and production complete
+- [x] REVIEW: PASS
+- [x] Committed
+
+Commit: 279f161
+
+Summary: DESIGN.md is locked as Mint Sticker: mint for padel, pink for foosball, thick ink outlines, one hard shadow on things you can press, Inter for all text; mocks/tournament-styled.html is the reference on pixels.
+
+Findings carried over or accepted:
+
+- Standings at 640 to 767px leave too little room for names. Decision: the compact phone columns apply up to 767px. Phase 3 updates JOURNEY.md and DESIGN.md; Phase 5 builds it.
+- Phase 4: hover must not remove the fill of a winning score or stick after a tap; focus must not remove the bar of the current tab; set scroll padding under the fixed header; avatar initials at least `--text-xs`; the unsaved dot must not look like a medal; "Afgerond" must not weigh more than the other two tags.

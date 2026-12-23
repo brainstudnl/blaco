@@ -1,6 +1,6 @@
 # JOURNEY: Brainstud Padel
 
-The structure of the app: who uses it, how it is organised and what each page contains. Colour, type, shape and the other visual values are set in DESIGN.md (locked on 2026-12-23). Interface text in this file is today's Dutch text, or a draft marked "concept". Final copy comes later.
+The structure of the app: who uses it, how it is organised and what each page contains. Colour, type, shape and the other visual values are set in DESIGN.md (locked on 2026-12-23). All Dutch interface text in this file is final. A word in braces, such as `{points}`, is filled in by the app; the examples show real values.
 
 There is no user research. Everything about users and their behaviour is an **assumption** based on the research doc (`.design-foundations/research/2026-12-23-padel-ui-restyle.md`), unless it says it is a user decision.
 
@@ -51,13 +51,164 @@ Brainstud Padel
 
 ### Widths
 
-| Name    | Width        | What changes                                                                                                        |
-| ------- | ------------ | ------------------------------------------------------------------------------------------------------------------- |
-| Phone   | below 640px  | Match cards stack per side, tables use the phone columns, rounds before standings, two-row header that scrolls away |
-| Between | 640 to 767px | Desktop match cards, tables and standings order; the header keeps two rows and still scrolls away                   |
-| Desktop | 768px and up | One-row header that stays fixed                                                                                     |
+| Name    | Width        | What changes                                                                                                                               |
+| ------- | ------------ | ------------------------------------------------------------------------------------------------------------------------------------------ |
+| Phone   | below 768px  | Match cards stack per side, tables use the compact columns, rounds before standings, two-row header that scrolls away, forms in one column |
+| Desktop | 768px and up | One-row match cards, all table columns, standings before rounds, one-row header that stays fixed, forms in columns                         |
+
+There is one breakpoint, at 768px. Everything switches there. (The styled sample in `mocks/` still switches its table and cards at 640px; this file and DESIGN.md are leading.)
 
 The phone leads (user decision). Content is at most 768px wide including 16px side padding. No page scrolls sideways at 320px.
+
+### Voice
+
+The app talks like a colleague at the court: Dutch, "je", short, and words you would say out loud.
+
+- **Intros and empty states** may be playful. At most one joke per page, never one that hides the next step. No puns that need explaining, no emoji, no row of exclamation marks.
+- **Headings** say what the page is. Header links point to them.
+- **Errors, labels and buttons** are plain. An error says what happened and what to do. No "oeps", no blame, no exclamation mark.
+- **Empty states** name the next step.
+
+### Terms
+
+One word per concept, in both sports.
+
+| Concept                                    | Word                  | Not               |
+| ------------------------------------------ | --------------------- | ----------------- |
+| A padel event with a schedule              | toernooi              |                   |
+| The padel format, only when explaining it  | Americano             |                   |
+| One game between two sides                 | wedstrijd             | match, potje      |
+| The result of one match, both numbers      | uitslag               | score             |
+| What one side or player gets               | punten                | score, doelpunten |
+| Order within one tournament                | stand                 |                   |
+| Order over all tournaments                 | ranglijst             |                   |
+| The foosball order                         | ladder                |                   |
+| One row of the ladder                      | trede                 | level, niveau     |
+| Someone who takes part                     | speler                | deelnemer         |
+| Part of a tournament                       | ronde, baan           |                   |
+| Not playing this round                     | rust                  |                   |
+| The two roles in a ladder match            | uitdager, uitgedaagde |                   |
+| Keep a score or a ladder match ("Opslaan") | opslaan               | bewaren           |
+| Put a new player on the list ("Toevoegen") | toevoegen             |                   |
+| Make a new tournament ("Toernooi starten") | starten               |                   |
+
+The two rules pages keep their own text, including "deelnemers" and "scores".
+
+### Shared texts
+
+Texts that appear on more than one page or belong to no single page. Page texts are in "Page specs".
+
+**Page titles:** `<page> | Brainstud Padel` on all ten pages. A tournament uses its own name as `<page>`.
+
+**Header:** "Brainstud Padel", "Ranglijst", "Toernooien", "Ladder", "Spelers", "Nieuw toernooi", "Wedstrijd registreren". Navigation name: "Hoofdmenu". Page links: "Bekijk de toernooien", "Gespeelde wedstrijden", "Spelregels".
+
+**Status tags:** "Gepland", "Bezig", "Afgerond". **Round mark:** "Nu".
+
+**Table headers:** "#", "Speler", "Toernooien", "Gespeeld", "Gewonnen", "Saldo", "Gemiddeld", "Punten".
+
+**Counts.** One number decides singular or plural: singular when it is exactly 1, plural for every other value, also 0.
+
+| Text                                         | Deciding number | Singular (it is 1)         | Plural (any other value)      |
+| -------------------------------------------- | --------------- | -------------------------- | ----------------------------- |
+| `{players}` speler(s)                        | `{players}`     | 1 speler                   | 9 spelers                     |
+| `{courts}` baan/banen                        | `{courts}`      | 1 baan                     | 2 banen                       |
+| `{played}` van `{total}` wedstrijd(en)       | `{total}`       | 0 van 1 wedstrijd gespeeld | 1 van 18 wedstrijden gespeeld |
+| elke ronde rust/rusten `{resting}` speler(s) | `{resting}`     | elke ronde rust 1 speler   | elke ronde rusten 3 spelers   |
+
+"`{count}` van minimaal 4 spelers gekozen" is always "spelers", because the noun belongs to the 4. "`{0}`" in the overlay texts is PrimeReact's own placeholder.
+
+"gespeeld", "gewonnen" and "punten" do not change; the app never shows "1 punten", because a match has at least 16.
+
+**Text for screen readers only:**
+
+| Where                             | Text                                                                           |
+| --------------------------------- | ------------------------------------------------------------------------------ |
+| Match card                        | name "Baan {court}: {names} tegen {names}"; inputs "Punten van {names}" (kept) |
+| Table header "#"                  | "Plek"                                                                         |
+| Medal                             | "Gouden medaille", "Zilveren medaille", "Bronzen medaille"                     |
+| Winner star                       | "Winnaar"                                                                      |
+| Crown on ladder level 1           | "Bovenaan de ladder"                                                           |
+| Level number on the ladder        | "Trede " before the number                                                     |
+| Match list rows                   | "Uitdager: " and "Uitgedaagde: " before the name                               |
+| Avatar                            | empty `alt`: the name is always next to it                                     |
+| Select-all box in the player list | "Alle spelers kiezen"                                                          |
+| Close button of the player list   | "Sluiten"                                                                      |
+
+**Overlays.** PrimeReact shows English by default. Add one Dutch locale with these values and select it for the whole app.
+
+| Key                                           | Text                                                                                               |
+| --------------------------------------------- | -------------------------------------------------------------------------------------------------- |
+| `emptyMessage`                                | "Er zijn nog geen spelers. Voeg ze toe bij Spelers."                                               |
+| `emptyFilterMessage`, `emptySearchMessage`    | "Niemand gevonden. Probeer een andere naam."                                                       |
+| `emptySelectionMessage`                       | "Nog niemand gekozen. Kies minimaal 4 spelers."                                                    |
+| `selectionMessage`                            | "{0} gekozen"                                                                                      |
+| `searchMessage`                               | "{0} gevonden"                                                                                     |
+| Search field in a list (placeholder and name) | "Zoek op naam"                                                                                     |
+| `close` (top level and `aria`)                | "Sluiten"                                                                                          |
+| `clear`, `today`                              | "Wissen", "Vandaag"                                                                                |
+| `chooseDate`, `chooseMonth`, `chooseYear`     | "Kies een datum", "Kies een maand", "Kies een jaar"                                                |
+| `prevMonth`, `nextMonth`                      | "Vorige maand", "Volgende maand"                                                                   |
+| `prevYear`, `nextYear`                        | "Vorig jaar", "Volgend jaar"                                                                       |
+| `prevDecade`, `nextDecade`                    | "Vorige tien jaar", "Volgende tien jaar"                                                           |
+| `prevHour`, `nextHour`                        | "Een uur eerder", "Een uur later"                                                                  |
+| `prevMinute`, `nextMinute`                    | "Een minuut eerder", "Een minuut later"                                                            |
+| `monthNames`                                  | januari, februari, maart, april, mei, juni, juli, augustus, september, oktober, november, december |
+| `monthNamesShort`                             | jan, feb, mrt, apr, mei, jun, jul, aug, sep, okt, nov, dec                                         |
+| `dayNames`                                    | zondag, maandag, dinsdag, woensdag, donderdag, vrijdag, zaterdag                                   |
+| `dayNamesShort`, `dayNamesMin`                | zo, ma, di, wo, do, vr, za                                                                         |
+| `firstDayOfWeek`, `weekHeader`                | 1, "Wk"                                                                                            |
+
+### Error messages
+
+**From the browser (client side):**
+
+| When                                                  | Text                                                                                                                          |
+| ----------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------- |
+| No connection, on every form                          | "Dat is niet gelukt: er is geen verbinding. Controleer je internet en probeer het opnieuw."                                   |
+| Failed request without a message                      | "Dat is niet gelukt. Probeer het opnieuw."                                                                                    |
+| Match card: total wrong                               | "Het totaal moet {points} punten zijn. Pas de punten aan." (for example "Het totaal moet 16 punten zijn. Pas de punten aan.") |
+| Match card: one side empty                            | "Vul bij beide kanten punten in. Het totaal moet {points} punten zijn."                                                       |
+| Ladder match: no challenger                           | "Kies een uitdager."                                                                                                          |
+| Ladder match: date empty, unreadable or in the future | "Vul een datum en tijd in die niet in de toekomst ligt, bijvoorbeeld 23-12-2026 16:30."                                       |
+| Ladder match: no defender                             | "Kies een uitgedaagde."                                                                                                       |
+| Ladder match: a points field empty                    | "Vul bij beide spelers de punten in."                                                                                         |
+
+The ladder match form sets `noValidate`, so these show instead of the browser's own bubble in the browser's language.
+
+**From the server** (`src/services`, `src/utils/api.ts`). The page shows the message as it arrives, without a prefix or a second message. Only the ones in the second table change, in wording only.
+
+| Stays as it is                                       | Note                              |
+| ---------------------------------------------------- | --------------------------------- |
+| "Kies een uitdager."                                 |                                   |
+| "Vul in wanneer de wedstrijd is gespeeld."           |                                   |
+| "Vul een naam in."                                   |                                   |
+| "Kies de spelers die meedoen."                       | the form prevents it              |
+| "Kies een aantal rondes van 1 tot 40."               |                                   |
+| "Kies een aantal punten per wedstrijd van 4 tot 99." | the form offers fixed values      |
+| "Dit toernooi bestaat niet."                         | never shown: the 404 page appears |
+
+| Today                                                                  | New wording                                                                                       |
+| ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
+| "De uitdager mag alleen iemand van de trede erboven uitdagen."         | "De uitdager mag alleen iemand van de trede erboven uitdagen. Herlaad de pagina en kies opnieuw." |
+| "Een wedstrijd is klaar als één speler 10 punten heeft."               | "Een wedstrijd is klaar bij 10 punten. Geef de winnaar 10 punten en de ander minder."             |
+| "Er is al een speler met deze naam."                                   | "Er is al een speler met deze naam. Zet er bijvoorbeeld een achternaam bij."                      |
+| "De scores moeten hele getallen zijn en samen {points} punten tellen." | "Vul hele getallen in. Samen moeten ze {points} zijn."                                            |
+| "Er ging iets mis." (also the fallback in `sendJson`)                  | "Dat is niet gelukt. Probeer het opnieuw."                                                        |
+| "Een van de gekozen spelers bestaat niet."                             | "Een van de gekozen spelers bestaat niet meer. Herlaad de pagina en kies opnieuw."                |
+| "Deze wedstrijd bestaat niet."                                         | "Deze wedstrijd bestaat niet meer. Herlaad de pagina."                                            |
+| "Een naam is maximaal 255 tekens lang." (player)                       | "De naam is maximaal 255 tekens lang. Maak de naam korter."                                       |
+| "De naam is maximaal 255 tekens lang." (tournament)                    | "De naam is maximaal 255 tekens lang. Maak de naam korter."                                       |
+| "Geef het toernooi een naam."                                          | "Vul een naam in."                                                                                |
+| "Een speler kan maar één keer meedoen."                                | "Een speler kan maar één keer meedoen. Kies elke speler één keer."                                |
+| "Een Americano heeft minimaal 4 spelers nodig."                        | "Een toernooi heeft minimaal 4 spelers nodig. Kies er minimaal 4."                                |
+| "Een Americano heeft maximaal 40 spelers."                             | "Een toernooi heeft maximaal 40 spelers. Kies er maximaal 40."                                    |
+| "Met {players} spelers speel je op 1 baan."                            | "Met {players} spelers speel je op 1 baan. Pas het aantal banen aan."                             |
+| "Met {players} spelers speel je op 1 tot {courts} banen."              | "Met {players} spelers speel je op 1 tot {courts} banen. Pas het aantal banen aan."               |
+
+These English messages do not reach the user and stay as they are:
+
+- "Method … is not allowed." (`src/utils/api.ts`): the app only sends allowed methods.
+- The `RangeError` messages in `src/domain/americano.ts` ("A player can only take part once.", "An Americano needs at least 4 players.", "An Americano has at most 40 players.", "The number of courts does not fit the players.", "Rounds must be between 1 and 40."): `TournamentService` checks the same limits first.
 
 ### Fit assumptions
 
@@ -153,7 +304,7 @@ The code order is the same at every width: `h1`, meta, links.
 One list pattern for tournaments, players and ladder matches.
 
 - A `ul`; each item is one card with the same outline, radius and padding.
-- One column. `/players` uses two or more columns from 640px.
+- One column. `/players` uses two or more columns from 768px.
 - A card that is a link is one target as a whole and shows a chevron at the right. A card that is not a link has no chevron.
 - Names follow the name rule: in full, no ellipsis.
 
@@ -163,11 +314,13 @@ One table pattern (`StandingsTable`) for the ranking and a tournament.
 
 - Rank is always a readable number. A medal sits next to the number for ranks 1 to 3, **only for players with at least one played match**. Tied players share rank and medal, so there can be more than three medals. The medal has a text alternative or is decorative next to the number.
 - Points are the heaviest text in the row. All numbers use tabular figures.
-- Names take at most two lines, then an ellipsis; long words break inside those lines. With a 40-character name without spaces this cuts only at 640px, where all columns leave the name about 140px.
+- Names take at most two lines, then an ellipsis; long words break inside those lines. With a 40-character name without spaces this can cut at 768px on the ranking, where all columns leave the name about 90px for the name.
 
-**At 640px and up:** all columns: #, Speler (with avatar), Toernooien (ranking only), Gespeeld, Gewonnen, Saldo, Gemiddeld, Punten.
+**Wide view (768px and up):** every column, none hidden: #, Speler (with avatar), Toernooien (ranking only), Gespeeld, Gewonnen, Saldo, Gemiddeld, Punten.
 
-**Below 640px:** three columns: #, Speler, Punten. No avatar. A second line under the name holds the counts, so the name gets 212px at 360px (172px at 320px), with the cell padding and column widths from DESIGN.md.
+**Compact view (below 768px):** three columns: #, Speler, Punten. No avatar. A second line under the name holds the counts, so the name gets 212px at 360px (172px at 320px), with the cell padding and column widths from DESIGN.md.
+
+The table below is about the compact view only. "Hidden" means hidden below 768px; the wide view shows all these columns.
 
 | Column     | Ranking `/`           | Tournament page       | Why                                                                                                                          |
 | ---------- | --------------------- | --------------------- | ---------------------------------------------------------------------------------------------------------------------------- |
@@ -177,7 +330,7 @@ One table pattern (`StandingsTable`) for the ranking and a tournament.
 | Saldo      | hidden                | adapted (second line) | Second tie-breaker: it decides places inside one tournament; over all tournaments ties that far are rare (assumption)        |
 | Toernooien | hidden                | not shown             | Gespeeld already shows how active a player is                                                                                |
 
-Example second line: `1 gespeeld · 1 gewonnen · saldo +6`. It may wrap to two lines. It wraps between items, never inside one, and no line starts or ends with a dot.
+Second line on the tournament page: `{played} gespeeld · {wins} gewonnen · saldo {difference}`, for example `1 gespeeld · 1 gewonnen · saldo +6`. On the ranking: `{played} gespeeld · {wins} gewonnen · gemiddeld {average}`, for example `3 gespeeld · 2 gewonnen · gemiddeld 13,7`. It may wrap to two lines. It wraps between items, never inside one, and no line starts or ends with a dot.
 
 ### Status tag
 
@@ -189,7 +342,7 @@ Example second line: `1 gespeeld · 1 gewonnen · saldo +6`. It may wrap to two 
 
 ### Match card
 
-One `form` per match, named "Baan … : … tegen …" (keep the existing accessible name). Inputs keep the names "Punten van …".
+One `form` per match, named "Baan {court}: {names} tegen {names}" (keep the existing accessible name). Inputs keep the names "Punten van {names}".
 
 Code order: court and save state, side A names, score A, side B names, score B, hint, button, error.
 
@@ -210,22 +363,22 @@ Code order: court and save state, side A names, score A, side B names, score B, 
 - Names follow the name rule: always in full, never cut off.
 - The button is full width.
 
-**At 640px and up:** one row, `names A | score A – score B | names B`, side B right-aligned, button at the right.
+**At 768px and up:** one row, `names A | score A – score B | names B`, side B right-aligned, button at the right.
 
 **Save state.** Text plus icon, next to the court number, announced politely (`aria-live="polite"`):
 
-| State                | Label                                             | Button                                      |
-| -------------------- | ------------------------------------------------- | ------------------------------------------- |
-| No score stored      | Nog geen uitslag                                  | none                                        |
-| Stored score         | Opgeslagen                                        | none                                        |
-| Typed, not saved     | Niet opgeslagen                                   | Opslaan                                     |
-| Both cleared         | Niet opgeslagen                                   | Score wissen                                |
-| Wrong total          | Niet opgeslagen                                   | Opslaan, disabled, hint "Samen 24 punten"   |
-| Saving               | Niet opgeslagen                                   | loading                                     |
-| Saved, page updating | Opgeslagen (or "Nog geen uitslag" after clearing) | none                                        |
-| Save failed          | Niet opgeslagen                                   | enabled again, error below (`role="alert"`) |
+| State                         | Label                                             | Button                                      |
+| ----------------------------- | ------------------------------------------------- | ------------------------------------------- |
+| No score stored               | Nog geen uitslag                                  | none                                        |
+| Stored score                  | Opgeslagen                                        | none                                        |
+| Typed, not saved              | Niet opgeslagen                                   | Opslaan                                     |
+| Both cleared                  | Niet opgeslagen                                   | Uitslag wissen                              |
+| Wrong total or one side empty | Niet opgeslagen                                   | Opslaan, disabled, hint (see below)         |
+| Saving                        | Niet opgeslagen                                   | loading                                     |
+| Saved, page updating          | Opgeslagen (or "Nog geen uitslag" after clearing) | none                                        |
+| Save failed                   | Niet opgeslagen                                   | enabled again, error below (`role="alert"`) |
 
-(All state labels are concept copy.)
+The hint for a wrong total is "Het totaal moet {points} punten zijn. Pas de punten aan.", for example with 24. When one side is empty the hint is "Vul bij beide kanten punten in. Het totaal moet {points} punten zijn." A side can be empty in two cases: someone clears one side (the other keeps its number), or someone types a number above {points} on an empty card (the other side is then not filled in). With both sides empty there is no hint.
 
 - Score entry behaviour stays: typing one score fills in the other, and the button appears only after a change.
 - Inputs stay editable after saving; typing a new score is how you correct one. No separate edit button.
@@ -236,7 +389,7 @@ Code order: court and save state, side A names, score A, side B names, score B, 
 ### Forms
 
 - Visible label above each field, linked to it, and equal to its accessible name.
-- One column on a phone. Primary button last, "Annuleren" before it.
+- One column below 768px, columns from 768px on both create forms. Primary button last, "Annuleren" before it.
 - Errors appear above the buttons with `role="alert"`; typed values are kept.
 - While saving, the primary button shows loading and cannot be pressed again.
 - Overlays (dropdown, multiselect, calendar) fit a 360px screen.
@@ -245,7 +398,7 @@ Code order: court and save state, side A names, score A, side B names, score B, 
 
 - Pages are rendered on the server. There is no page skeleton; the previous page stays until the next one is ready.
 - If the database fails, Next.js shows its own error page. No custom page.
-- Without a connection, saving shows the browser's English message (for example "Failed to fetch"). Replace it with one Dutch message that says the score is not saved and to try again.
+- Without a connection, saving shows the browser's English message today (for example "Failed to fetch"). Replace it with the Dutch message in "Error messages".
 - Data does not refresh by itself. A shared screen or second phone needs a reload to see new scores.
 
 ## Flows
@@ -286,15 +439,24 @@ Known limit: all rounds are listed in order, so later rounds need more scrolling
 
 **Entry points:** App name, "Ranglijst" in the header, opening the app.
 
+**Copy:**
+
+| Text        | Final copy                                                                                        |
+| ----------- | ------------------------------------------------------------------------------------------------- |
+| Title       | "Ranglijst \| Brainstud Padel"                                                                    |
+| Heading     | "Ranglijst"                                                                                       |
+| Intro       | "De punten van alle toernooien bij elkaar. Wie bovenaan staat, mag opscheppen."                   |
+| Empty state | "Nog geen uitslagen. Start een toernooi of vul een uitslag in, dan verschijnt hier de ranglijst." |
+
 **Content blocks (in order):**
 
-1. Page header: `h1` "Ranglijst", intro "De punten van alle toernooien bij elkaar.", page links "Bekijk de toernooien" and "Spelregels".
+1. Page header: `h1`, intro, page links "Bekijk de toernooien" and "Spelregels".
 2. Ranked table with everyone who played at least one match.
 
 **States:**
 
 - Default: ranked rows, medals for ranks 1 to 3.
-- Empty: "Nog geen wedstrijden gespeeld. Start een toernooi om de ranglijst te vullen." inside the table area.
+- Empty: the empty state text, inside the table area.
 - Loading and error: see the shared rules.
 - Success: not applicable.
 
@@ -312,15 +474,24 @@ Known limit: all rounds are listed in order, so later rounds need more scrolling
 
 **Entry points:** "Toernooien" in the header, the link on the ranking, "Annuleren" on the create form.
 
+**Copy:**
+
+| Text        | Final copy                                                          |
+| ----------- | ------------------------------------------------------------------- |
+| Title       | "Toernooien \| Brainstud Padel"                                     |
+| Heading     | "Toernooien"                                                        |
+| Intro       | none                                                                |
+| Empty state | "De banen zijn nog leeg." with the link "Start het eerste toernooi" |
+
 **Content blocks (in order):**
 
 1. Page header: `h1` "Toernooien", page link "Spelregels".
-2. Card list, newest first. Each card: name; status tag and date; "9 spelers · 1 van 18 wedstrijden gespeeld"; chevron.
+2. Card list, newest first. Each card: name; status tag and date; "{players} spelers · {played} van {total} wedstrijden gespeeld", for example "9 spelers · 1 van 18 wedstrijden gespeeld" (singular forms in "Shared texts"); chevron.
 
 **States:**
 
 - Default: list.
-- Empty: "Er is nog geen toernooi." with the link "Start het eerste toernooi" as a 44px target.
+- Empty: the empty state text; its link is a 44px target.
 - Long name: wraps inside the card.
 - Loading and error: see the shared rules.
 
@@ -338,20 +509,34 @@ Known limit: all rounds are listed in order, so later rounds need more scrolling
 
 **Entry points:** A card in the tournament list; after creating a tournament.
 
+**Copy:**
+
+| Text              | Final copy                                                                                               |
+| ----------------- | -------------------------------------------------------------------------------------------------------- |
+| Title             | "{name} \| Brainstud Padel"                                                                              |
+| Heading           | "{name}", the tournament name                                                                            |
+| Intro (meta line) | "{date} · {players} spelers · {points} punten per wedstrijd · {played} van {total} wedstrijden gespeeld" |
+| Section headings  | "Rondes", "Ronde {round}", "Stand"                                                                       |
+| Resting line      | "Rust: {names}", names separated by commas                                                               |
+| Round mark        | "Nu"                                                                                                     |
+| Empty state       | none: the page always has rounds and players                                                             |
+
+Example meta line: "18 december 2026 · 9 spelers · 24 punten per wedstrijd · 1 van 18 wedstrijden gespeeld". Example resting line: "Rust: Anna, Bram, Chris".
+
 **Content blocks (in order), phone:**
 
-1. Page header: `h1` tournament name; status tag and "date · 9 spelers · wedstrijden tot 24 punten · 1 van 18 gespeeld"; page link "Spelregels".
-2. `h2` "Rondes". All rounds, expanded, in order. Per round: `h3` "Ronde 1", a match card per court, then "Rust: …" when players rest.
+1. Page header: `h1` tournament name; status tag and meta line; page link "Spelregels".
+2. `h2` "Rondes". All rounds, expanded, in order. Per round: `h3` "Ronde {round}", a match card per court, then the resting line when players rest.
 3. `h2` "Stand" with the ranked table.
 
-**Content blocks (in order), 640px and up:** header, "Stand", "Rondes" (user decision: standings on top on desktop).
+**Content blocks (in order), 768px and up:** header, "Stand", "Rondes" (user decision: standings on top on desktop).
 
 The phone order applies in every tournament state (user decision). Render the standings block twice with different heading ids and hide one.
 
 **States:**
 
 - Planned (no score): every card "Nog geen uitslag". Standings list all players at rank 1 with 0 points; no medals.
-- Bezig: the first round with a match without a score is marked "Nu" (concept) next to its heading, in text.
+- Bezig: the first round with a match without a score is marked "Nu" next to its heading, in text.
 - Afgerond: no "Nu" mark; medals on the top three.
 - Odd numbers: "Rust:" lists every resting name and wraps.
 - Match card states: see "Match card".
@@ -372,25 +557,39 @@ The phone order applies in every tournament state (user decision). Render the st
 
 **Entry points:** "Nieuw toernooi" in the header, "Start het eerste toernooi" on the empty list.
 
+**Copy:**
+
+| Text         | Final copy                                                                                                  |
+| ------------ | ----------------------------------------------------------------------------------------------------------- |
+| Title        | "Nieuw toernooi \| Brainstud Padel"                                                                         |
+| Heading      | "Nieuw toernooi"                                                                                            |
+| Intro        | "Een Americano: elke ronde speel je met een andere partner en de punten die je scoort, tellen voor jezelf." |
+| Labels       | "Naam", "Spelers", "Banen", "Rondes", "Punten per wedstrijd" (choices "{points} punten")                    |
+| Placeholders | "Vrijdagmiddagpadel", "Kies minimaal 4 spelers"                                                             |
+| Buttons      | "Annuleren", "Toernooi starten"                                                                             |
+| Empty state  | "Een toernooi heeft minimaal 4 spelers nodig." with the link "Voeg eerst spelers toe"                       |
+
 **Content blocks (in order):**
 
 1. Page header: `h1` "Nieuw toernooi", intro about the Americano format, page link "Spelregels".
 2. Naam (text).
 3. Spelers (multiselect with chips, search from 9 players), help line with the count, courts and how many rest.
-4. Banen, Rondes (number with step buttons), Punten per wedstrijd (choice of 16, 21, 24, 32). Three columns from 640px, one on a phone.
+4. Banen, Rondes (number with step buttons), Punten per wedstrijd (choice of 16, 21, 24, 32). Three columns from 768px, one below.
 5. Error.
 6. "Annuleren", "Toernooi starten".
 
 **States:**
 
-- Fewer than four players in the app: no form; "Een toernooi heeft minimaal 4 spelers nodig." with the link "Voeg eerst spelers toe".
-- Fewer than four chosen: help "2 van minimaal 4 spelers gekozen."; submit disabled.
+- Fewer than four players in the app: no form; the empty state.
+- Fewer than four chosen: help "{count} van minimaal 4 spelers gekozen.", for example "2 van minimaal 4 spelers gekozen."; submit disabled.
 - No name: submit disabled; the field is marked required.
 - One court possible: Banen disabled.
-- Resting: help "9 spelers op 2 banen: elke ronde rust 1 speler." or "…: iedereen speelt elke ronde."
+- Resting: help "{players} spelers op {courts} baan/banen: " followed by "iedereen speelt elke ronde.", "elke ronde rust 1 speler." or "elke ronde rusten {resting} spelers."
+- Resting, one court, for example: "4 spelers op 1 baan: iedereen speelt elke ronde.", "5 spelers op 1 baan: elke ronde rust 1 speler." or "6 spelers op 1 baan: elke ronde rusten 2 spelers."
+- Resting, more courts, for example: "8 spelers op 2 banen: iedereen speelt elke ronde.", "9 spelers op 2 banen: elke ronde rust 1 speler." or "11 spelers op 2 banen: elke ronde rusten 3 spelers."
 - Long names: chips wrap inside the field, and a single long name wraps inside its chip.
 - Saving: submit loading.
-- Error: server message above the buttons.
+- Error: message above the buttons (see "Error messages").
 - Success: go to the new tournament.
 
 **Primary action:** "Toernooi starten" → `/tournaments/[id]`.
@@ -406,6 +605,15 @@ The phone order applies in every tournament state (user decision). Render the st
 **Purpose:** Explain how an Americano works.
 
 **Entry points:** "Spelregels" on padel pages.
+
+**Copy:**
+
+| Text        | Final copy                            |
+| ----------- | ------------------------------------- |
+| Title       | "Spelregels padel \| Brainstud Padel" |
+| Heading     | "Padel Americano" (from the MDX file) |
+| Intro       | none                                  |
+| Empty state | none: static text                     |
 
 **Content blocks (in order):**
 
@@ -430,19 +638,29 @@ The phone order applies in every tournament state (user decision). Render the st
 
 **Entry points:** "Spelers" in the header, "Voeg eerst spelers toe" on the create form, the empty ladder.
 
+**Copy:**
+
+| Text        | Final copy                                                    |
+| ----------- | ------------------------------------------------------------- |
+| Title       | "Spelers \| Brainstud Padel"                                  |
+| Heading     | "Spelers"                                                     |
+| Intro       | none                                                          |
+| Form        | label "Nieuwe speler", placeholder "Naam", button "Toevoegen" |
+| Empty state | "Nog niemand op de lijst. Voeg jezelf als eerste toe."        |
+
 **Content blocks (in order):**
 
 1. Page header: `h1` "Spelers". No rules link.
-2. Form: label "Nieuwe speler", input (placeholder "Naam") with "Toevoegen" beside it, error below.
+2. Form: label, input with the button beside it, error below.
 3. Card list, by name. Each card: avatar and full name.
 
 **States:**
 
 - Default: list.
-- Empty: "Er zijn nog geen spelers. Voeg de eerste toe."
+- Empty: the empty state text.
 - Empty input: button disabled.
 - Saving: button loading.
-- Error: message linked to the field (for example "Er is al een speler met deze naam."); the field is marked invalid.
+- Error: message linked to the field (for example "Er is al een speler met deze naam. Zet er bijvoorbeeld een achternaam bij."); the field is marked invalid.
 - Success: input cleared, the player appears in its place by name.
 
 **Primary action:** "Toevoegen".
@@ -459,9 +677,20 @@ The phone order applies in every tournament state (user decision). Render the st
 
 **Entry points:** "Ladder" in the header; after registering a match; "Annuleren" on the match form.
 
+**Copy:**
+
+| Text              | Final copy                                                                                                     |
+| ----------------- | -------------------------------------------------------------------------------------------------------------- |
+| Title             | "Ladder \| Brainstud Padel"                                                                                    |
+| Heading           | "Ladder"                                                                                                       |
+| Intro             | "Wie is de baas van de voetbaltafel? Daag iemand van de trede boven je uit. Als je wint, is die plek van jou." |
+| Intro, new ladder | "Wie is de baas van de voetbaltafel? Iedereen staat nog onderaan, dus daag uit wie je wilt."                   |
+| Intro, empty      | "Wie is de baas van de voetbaltafel?"                                                                          |
+| Empty state       | "Er staat nog niemand op de ladder." with the link "Voeg spelers toe"                                          |
+
 **Content blocks (in order):**
 
-1. Page header: `h1` "Ladder" (left-aligned), intro "De laddercompetitie tafelvoetbal.", page links "Gespeelde wedstrijden" and "Spelregels".
+1. Page header: `h1` (left-aligned), intro, page links "Gespeelde wedstrijden" and "Spelregels".
 2. Levels 1 to 10, top to bottom; empty levels are skipped. Each level is a centred, wrapping row of players: avatar, level number, full name. Level 1 is larger and has the crown.
 
 Each player is a column of fixed width: **96px** for levels 2 to 10 with a **75px** avatar, **128px** for level 1 with a **100px** avatar. The name sits under the avatar, centred, at 16px, and follows the name rule. Columns are 8px apart, rows 16px.
@@ -471,8 +700,8 @@ So a row holds **3 players at 360px** (3 × 96 + 16 = 304 of 328px) and **2 at 3
 **States:**
 
 - Default: levels.
-- Empty (no players; today the page is blank): "Er staat nog niemand op de ladder." with the link "Voeg spelers toe" to `/players` (concept).
-- Everyone on level 10 (new ladder): one wide row, no crown.
+- Empty (no players; today the page is blank): the empty state text and its link to `/players`.
+- Everyone on level 10 (new ladder): one wide row, no crown, and the "new ladder" intro.
 - Loading and error: see the shared rules.
 
 **Primary action:** none on the page; "Wedstrijd registreren" in the header.
@@ -483,21 +712,30 @@ So a row holds **3 players at 360px** (3 × 96 + 16 = 304 of 328px) and **2 at 3
 
 **Section:** foosball
 
-**Pattern:** card list (cards without link). Replaces the table with the hidden header.
+**Pattern:** card list (cards without link). Today this page is a table whose only header is its title, without column headings. The card list replaces that table, and the title moves to the `h1`.
 
 **Purpose:** Look back at played ladder matches.
 
 **Entry points:** "Gespeelde wedstrijden" on the ladder.
 
+**Copy:**
+
+| Text        | Final copy                                                                     |
+| ----------- | ------------------------------------------------------------------------------ |
+| Title       | "Gespeelde wedstrijden \| Brainstud Padel"                                     |
+| Heading     | "Gespeelde wedstrijden"                                                        |
+| Intro       | none                                                                           |
+| Empty state | "Het wachten is op de eerste wedstrijd." with the link "Wedstrijd registreren" |
+
 **Content blocks (in order):**
 
-1. Page header: `h1` "Gespeelde wedstrijden" (replaces the table header), page link "Spelregels".
+1. Page header: `h1`, page link "Spelregels".
 2. Card list, newest first. Each card: date and time; challenger row (avatar, name, score); defender row (avatar, name, score). The winner has a winner icon (text alternative "Winnaar") and a heavier name and score.
 
 **States:**
 
 - Default: list.
-- Empty: "Nog geen wedstrijden gespeeld" with the link "Wedstrijd registreren" (concept).
+- Empty: the empty state text and its link.
 - Long names: wrap; the score stays at the right.
 - Loading and error: see the shared rules.
 
@@ -515,24 +753,44 @@ So a row holds **3 players at 360px** (3 × 96 + 16 = 304 of 328px) and **2 at 3
 
 **Entry points:** "Wedstrijd registreren" in the header, the empty match list.
 
+**Copy:**
+
+| Text           | Final copy                                                                             |
+| -------------- | -------------------------------------------------------------------------------------- |
+| Title          | "Wedstrijd registreren \| Brainstud Padel"                                             |
+| Heading        | "Wedstrijd registreren"                                                                |
+| Intro          | none                                                                                   |
+| Group headings | "Uitdager", "Uitgedaagde"                                                              |
+| Labels         | "Uitdager", "Uitgedaagde", "Punten" (twice), "Gespeeld op"                             |
+| Placeholder    | "Kies een speler" in both dropdowns                                                    |
+| Hint           | "Kies eerst een uitdager."                                                             |
+| Buttons        | "Annuleren", "Opslaan"                                                                 |
+| Empty state    | "Voor een wedstrijd heb je twee spelers nodig." with the link "Voeg eerst spelers toe" |
+
 **Content blocks (in order):**
 
-1. Page header: `h1` "Wedstrijd registreren" (new), page link "Spelregels".
-2. Group "Uitdager": Uitdager (dropdown, search from 6), Score (0 to 10).
-3. Group "Uitgedaagde": Uitgedaagde (dropdown), Score (0 to 10).
-4. Gespeeld op (date and time, now by default, not in the future).
+1. Page header: `h1` (new), page link "Spelregels".
+2. Group "Uitdager": Uitdager (dropdown, search from 6), Punten (0 to 10).
+3. Group "Uitgedaagde": Uitgedaagde (dropdown), Punten (0 to 10).
+4. Gespeeld op (date and time, now by default, not in the future; see "Date field").
 5. Error.
 6. "Annuleren", "Opslaan".
 
-Two columns from 768px (groups side by side), one on a phone. Each label is linked to its field (today it is not). Each group has its accessible name, so the two "Score" fields can be told apart.
+Two columns from 768px (groups side by side), one below. Each label is linked to its field (today it is not). Each group has its accessible name, so the two "Punten" fields can be told apart.
+
+**Date field:**
+
+- The format is `dd-mm-yy` with a 24-hour time, for example "23-12-2026 16:30". Today it is `dd MM yy`. PrimeReact splits typed text on spaces, so with that format no typed date can be read and the page silently puts in the current time.
+- The calendar offers no future dates (`maxDate`).
+- An empty, unreadable or future date is never replaced silently. The form keeps what is typed where the field allows it, does not submit, and shows the message in "Error messages". This check is in the form; the server stays as it is.
 
 **States:**
 
-- No challenger: Uitgedaagde disabled, with the hint "Kies eerst een uitdager" (concept).
-- Challenger with nobody to challenge (for example the player on level 1): the open list says so in Dutch (concept: "Er is niemand om uit te dagen"); today it shows PrimeReact's English default.
-- Fewer than two players in the app: the form shows; the dropdowns have nothing to choose. Add the link "Voeg eerst spelers toe" above the form (concept).
+- No challenger: Uitgedaagde disabled, with the hint "Kies eerst een uitdager."
+- Challenger with nobody to challenge (for example the player on level 1): the open list says "Er staat niemand boven de uitdager. Kies een andere uitdager." Today it shows PrimeReact's English default.
+- Fewer than two players in the app: the form shows, with the empty state above it. With one player the defender list says "Voeg eerst nog een speler toe bij Spelers."
 - Saving: "Opslaan" loading, not pressable (today it can be pressed twice).
-- Error: server message above the buttons, values kept (for example "Een wedstrijd is klaar als één speler 10 punten heeft.").
+- Error: message above the buttons, values kept (see "Error messages").
 - Success: go to `/ladder`, which shows the new positions.
 
 **Primary action:** "Opslaan" → `/ladder`.
@@ -548,6 +806,15 @@ Two columns from 768px (groups side by side), one on a phone. Each label is link
 **Purpose:** Explain how the ladder competition works.
 
 **Entry points:** "Spelregels" on foosball pages.
+
+**Copy:**
+
+| Text        | Final copy                                |
+| ----------- | ----------------------------------------- |
+| Title       | "Spelregels ladder \| Brainstud Padel"    |
+| Heading     | "De laddercompetitie" (from the MDX file) |
+| Intro       | none                                      |
+| Empty state | none: static text                         |
 
 **Content blocks (in order):**
 

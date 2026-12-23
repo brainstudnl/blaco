@@ -360,12 +360,12 @@ Steps of 4px: `--space-1` 4, `-2` 8, `-3` 12, `-4` 16, `-5` 24, `-6` 32, `-7` 48
 
 - Inside a group: 8 or 12px. Between cards: 12px. Between a round and the next: 24px. Above an `h2`: 32px.
 - Page padding 16px at the sides; content at most 768px wide.
-- Card padding 12px on a phone, 16px from 640px.
+- Card padding 12px on a phone, 16px from 768px.
 - Controls are 48px high; the header button, links and the app name are 44px; tabs are 48px below 768px and 60px from 768px.
 
 **Ranked table.** These values set the name widths that `JOURNEY.md` left open:
 
-| Part                         | Phone (below 640px) | From 640px        |
+| Part                         | Phone (below 768px) | From 768px        |
 | ---------------------------- | ------------------- | ----------------- |
 | Cell padding, top and bottom | 10px                | 10px              |
 | Cell padding, left and right | 8px                 | 12px              |
@@ -459,7 +459,7 @@ The three differ in icon and word, so they can be told apart without colour (che
 
 **"Nu" mark:** a pill in the section fill with a 2px outline, small capitals. No shadow.
 
-**Avatar:** a circle with initials on `--accent-subtle` and a 2px outline. 25px in a match card on a phone, 28px from 640px, 75px and 100px on the ladder (3px outline). The player on level 1 has the section fill and the crown.
+**Avatar:** a circle with initials on `--accent-subtle` and a 2px outline. 25px in a match card on a phone, 28px from 768px, 75px and 100px on the ladder (3px outline). The player on level 1 has the section fill and the crown.
 
 **Ranked table:** see "Shape" and "Spacing". Rank number weight 800; a medal (18 by 22px) next to ranks 1 to 3 with a text alternative. Points weight 900.
 
