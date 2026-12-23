@@ -4,7 +4,7 @@ import Head from 'next/head';
 import { useRouter } from 'next/router';
 import { Button } from 'primereact/button';
 import { InputText } from 'primereact/inputtext';
-import { FormEvent, useState } from 'react';
+import { FormEvent, useRef, useState } from 'react';
 import { Card, CardList } from '@blaco/components/CardList';
 import { EmptyState } from '@blaco/components/EmptyState';
 import { ErrorMessage } from '@blaco/components/ErrorMessage';
@@ -12,6 +12,7 @@ import { PageHeader } from '@blaco/components/PageHeader';
 import { PlayerChip } from '@blaco/components/PlayerChip';
 import { IPlayer, listPlayers } from '@blaco/services/PlayerService';
 import { sendJson } from '@blaco/utils/sendJson';
+import { useRetryFocus } from '@blaco/utils/useRetryFocus';
 import styles from './Players.module.css';
 
 const cx = classNames.bind(styles);
@@ -20,9 +21,13 @@ export default function PlayersPage({
   players,
 }: InferGetServerSidePropsType<typeof getServerSideProps>) {
   const router = useRouter();
+  const formRef = useRef<HTMLFormElement>(null);
+  const nameRef = useRef<HTMLInputElement>(null);
   const [name, setName] = useState('');
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  useRetryFocus(formRef, !!error);
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -32,6 +37,8 @@ export default function PlayersPage({
     try {
       await sendJson('/api/players', 'POST', { name });
       setName('');
+      // The button is off now, and the next name goes here.
+      nameRef.current?.focus({ preventScroll: true });
       await router.replace(router.asPath, undefined, { scroll: false });
     } catch (caught) {
       setError((caught as Error).message);
@@ -47,10 +54,11 @@ export default function PlayersPage({
       </Head>
       <PageHeader title="Spelers" />
 
-      <form className={cx(styles.form)} onSubmit={handleSubmit}>
+      <form ref={formRef} className={cx(styles.form)} onSubmit={handleSubmit}>
         <label htmlFor="player-name">Nieuwe speler</label>
         <div className={cx(styles.row)}>
           <InputText
+            ref={nameRef}
             id="player-name"
             value={name}
             onChange={(event) => {

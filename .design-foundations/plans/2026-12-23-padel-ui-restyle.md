@@ -5,7 +5,7 @@
 **Started:** 2026-12-23 16:39
 **Track:** Standard
 **Entry stage:** Discover (no DESIGN.md or JOURNEY.md existed)
-**Current Phase:** 6
+**Current Phase:** 7
 **Source:** `.design-foundations/research/2026-12-23-padel-ui-restyle.md`
 **Branch:** `padel-ui`
 
@@ -466,3 +466,20 @@ Findings carried over or accepted:
 - Fixed after the review: Escape closes the player list, focus returns to "Opslaan" after a failed save, weight 600 has a token, and two paddings use tokens.
 - Accepted: the open player list can cover the lower chips. Moving it while someone ticks players would make them miss.
 - Accepted: the remove icon in a chip has no keyboard focus (PrimeReact). Unticking the player in the list does the same.
+
+### Phase 6: Foosball pages, in code (Gate: Standard)
+
+- [x] BUILD: discovery, design and production complete
+- [x] REVIEW: PASS on the first attempt, no Critical or Major findings
+- [x] Committed
+
+Commit: 7453b65
+
+Summary: All ten pages now use the shared layer; the ladder form checks its fields with Dutch messages and never guesses a date.
+
+Findings carried over or accepted:
+
+- Fixed after the review: "Annuleren" is off while saving (both forms), every empty points field is marked, the gap between ladder levels is wider than inside a level, and DESIGN.md names the level badges as a use of the medal colours.
+- Changed after the build: the group names on the match form are for screen readers only, because the first label says the same.
+- Accepted: on a low screen the calendar can cover its own field. Placing it inside the field made a phone page scroll sideways. The calendar shows the chosen date itself.
+- Accepted: a points value above 10 becomes 10 in the field, as before the restyle.

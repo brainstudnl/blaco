@@ -1,25 +1,3 @@
-/*
- * Lara variables that page styles still read, mapped to the tokens of
- * DESIGN.md. Phase 7 of the restyle removes this block.
- */
-:root,
-[data-section] {
-  --border-radius: var(--radius-sm);
-  --page-background-color: var(--background);
-  --primary-500: var(--accent-solid);
-  --primary-color: var(--accent-text);
-  --primary-color-text: var(--accent-on-solid);
-  --red-400: var(--error-11);
-  --surface-0: var(--text);
-  --surface-900: var(--neutral-5);
-  --surface-a: var(--surface);
-  --surface-border: var(--rule);
-  --surface-card: var(--surface);
-  --text-color: var(--text);
-  --text-color-secondary: var(--text-secondary);
-}
-/* End of the Lara mapping. */
-
 :root {
   color-scheme: light;
   /* The desktop header: a 60px row and its line. */
@@ -128,6 +106,20 @@ h2::before {
   background: var(--accent-solid);
   border: var(--outline-width) solid var(--outline);
   border-radius: var(--radius-full);
+}
+
+/* The default 404 page keeps its number and text on one line. */
+html .next-error-h1 {
+  line-height: inherit;
+}
+
+.next-error-h1 + * h2 {
+  display: block;
+  margin: 0;
+}
+
+.next-error-h1 + * h2::before {
+  display: none;
 }
 
 h3 {

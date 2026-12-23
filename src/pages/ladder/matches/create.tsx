@@ -9,14 +9,7 @@ import { Button } from 'primereact/button';
 import { Calendar } from 'primereact/calendar';
 import { Dropdown } from 'primereact/dropdown';
 import { InputNumber } from 'primereact/inputnumber';
-import {
-  FormEvent,
-  KeyboardEvent,
-  RefObject,
-  useEffect,
-  useRef,
-  useState,
-} from 'react';
+import { FormEvent, KeyboardEvent, RefObject, useRef, useState } from 'react';
 import { EmptyState } from '@blaco/components/EmptyState';
 import { ErrorMessage } from '@blaco/components/ErrorMessage';
 import { PageHeader } from '@blaco/components/PageHeader';
@@ -27,6 +20,7 @@ import {
 } from '@blaco/services/LadderService';
 import { parseDateTime } from '@blaco/utils/parseDateTime';
 import { sendJson } from '@blaco/utils/sendJson';
+import { useRetryFocus } from '@blaco/utils/useRetryFocus';
 import styles from './MatchCreate.module.css';
 
 const cx = classNames.bind(styles);
@@ -68,17 +62,7 @@ export default function CreateMatch({
 
   const defenders = getDefenders(challengerId, users);
 
-  // The button is disabled while saving and loses focus, so a failed save gives
-  // it back: the next Enter tries again.
-  useEffect(() => {
-    if (!error || error.fields || document.activeElement !== document.body) {
-      return;
-    }
-
-    formRef.current
-      ?.querySelector<HTMLButtonElement>('button[type="submit"]')
-      ?.focus({ preventScroll: true });
-  }, [error]);
+  useRetryFocus(formRef, !!error && !error.fields);
 
   function findProblem(): IError | null {
     if (challengerId === null) {
