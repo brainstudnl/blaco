@@ -1,6 +1,7 @@
 import classNames from 'classnames/bind';
 import { GetServerSidePropsResult, InferGetServerSidePropsType } from 'next';
 import Head from 'next/head';
+import { EmptyState } from '@blaco/components/EmptyState';
 import { Level } from '@blaco/components/Level';
 import { PageHeader } from '@blaco/components/PageHeader';
 import { BOTTOM_LEVEL } from '@blaco/domain/ladder';
@@ -32,11 +33,17 @@ export default function LadderPage({
         <p>{describeLadder(playersPerLevel)}</p>
       </PageHeader>
 
-      <div className={cx(styles.levels)}>
-        {levels.map((level) => (
-          <Level key={level} level={level} players={playersPerLevel[level]} />
-        ))}
-      </div>
+      {Object.keys(playersPerLevel).length ? (
+        <div className={cx(styles.levels)}>
+          {levels.map((level) => (
+            <Level key={level} level={level} players={playersPerLevel[level]} />
+          ))}
+        </div>
+      ) : (
+        <EmptyState link={{ href: '/players', label: 'Voeg spelers toe' }}>
+          Er staat nog niemand op de ladder.
+        </EmptyState>
+      )}
     </>
   );
 }

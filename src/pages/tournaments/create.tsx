@@ -199,6 +199,7 @@ export default function CreateTournament({
               type="button"
               label="Annuleren"
               link
+              disabled={saving}
               onClick={() => router.push('/tournaments')}
             />
             <Button

@@ -5,7 +5,7 @@
 **Started:** 2026-12-23 16:39
 **Track:** Standard
 **Entry stage:** Discover (no DESIGN.md or JOURNEY.md existed)
-**Current Phase:** 5
+**Current Phase:** 6
 **Source:** `.design-foundations/research/2026-12-23-padel-ui-restyle.md`
 **Branch:** `padel-ui`
 
@@ -450,3 +450,19 @@ Findings carried over or accepted:
 - Contrast measured in the browser: lowest text 5.46:1, lowest control outline 3.49:1. No focused control ends up under the fixed header.
 - Phase 7: the default 404 page shows the `h2` dot loose next to its text.
 - The Lara variable mapping in `globals.css` stays until Phase 7.
+
+### Phase 5: Padel and players pages, in code (Gate: Standard)
+
+- [x] BUILD: discovery, design and production complete
+- [x] REVIEW: PASS on the first attempt, no Critical or Major findings
+- [x] Committed
+
+Commit: 02ab4e1
+
+Summary: The six padel and players pages use the shared layer, with match cards, medals, empty states and Dutch messages; the foosball pages still have their old layout.
+
+Findings carried over or accepted:
+
+- Fixed after the review: Escape closes the player list, focus returns to "Opslaan" after a failed save, weight 600 has a token, and two paddings use tokens.
+- Accepted: the open player list can cover the lower chips. Moving it while someone ticks players would make them miss.
+- Accepted: the remove icon in a chip has no keyboard focus (PrimeReact). Unticking the player in the list does the same.

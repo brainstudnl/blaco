@@ -22,25 +22,25 @@ Every element you can press (a button, a link that looks like a button, a linked
 ## Expressive moments
 
 - **The score.** Score inputs hold the largest numerals on the page (24px, weight 900, tabular). The winning stored score gets the section fill.
-- **Medals and crown.** A small medal next to ranks 1 to 3; the crown above the player on ladder level 1. Gold, silver and bronze mean nothing else. The unsaved mark uses the amber of `--warning-9`, which has the same value as gold, so it is a diamond and not a disc.
+- **Medals and crown.** A small medal next to ranks 1 to 3; the crown above the player on ladder level 1, with gold, silver and bronze number badges on levels 1 to 3. Gold, silver and bronze mean nothing else. The unsaved mark uses the amber of `--warning-9`, which has the same value as gold, so it is a diamond and not a disc.
 - **The press.** The button lands on its shadow in 80ms.
 
 Everything else stays calm: no decoration in forms, tables or running text.
 
 ## Colour roles
 
-| Role           | Token                                 | Use                                                                    |
-| -------------- | ------------------------------------- | ---------------------------------------------------------------------- |
-| Page           | `--background`                        | The paper behind everything                                            |
-| Card and input | `--surface`                           | Cards, inputs, default buttons, the header                             |
-| Ink            | `--ink`, `--text`, `--outline`        | All main text, all outlines, the shadow                                |
-| Quiet text     | `--text-secondary`                    | Meta lines, counts, captions, placeholders                             |
-| Section fill   | `--accent-solid`, `--accent-on-solid` | Primary button, winning score, the "Nu" mark, the dot before a heading |
-| Section pale   | `--accent-subtle`                     | Avatars, input hover. On a neutral page this is `--neutral-4`          |
-| Section text   | `--accent-text`                       | Reserved. Not used in the sample; links are ink with an underline      |
-| Table lines    | `--rule`                              | Lines between rows and after a round heading                           |
-| Functional     | `--error-*` and the other three       | Step 3 as pale fill, step 11 as text, step 9 only for icons and lines  |
-| Medals         | `--medal-gold`, `-silver`, `-bronze`  | Medal discs, the winner star, the crown                                |
+| Role           | Token                                 | Use                                                                        |
+| -------------- | ------------------------------------- | -------------------------------------------------------------------------- |
+| Page           | `--background`                        | The paper behind everything                                                |
+| Card and input | `--surface`                           | Cards, inputs, default buttons, the header                                 |
+| Ink            | `--ink`, `--text`, `--outline`        | All main text, all outlines, the shadow                                    |
+| Quiet text     | `--text-secondary`                    | Meta lines, counts, captions, placeholders                                 |
+| Section fill   | `--accent-solid`, `--accent-on-solid` | Primary button, winning score, the "Nu" mark, the dot before a heading     |
+| Section pale   | `--accent-subtle`                     | Avatars, input hover. On a neutral page this is `--neutral-4`              |
+| Section text   | `--accent-text`                       | Reserved. Not used in the sample; links are ink with an underline          |
+| Table lines    | `--rule`                              | Lines between rows and after a round heading                               |
+| Functional     | `--error-*` and the other three       | Step 3 as pale fill, step 11 as text, step 9 only for icons and lines      |
+| Medals         | `--medal-gold`, `-silver`, `-bronze`  | Medal discs, the winner star, the crown, the number badge of levels 1 to 3 |
 
 Rules:
 

@@ -1,12 +1,13 @@
 import classNames from 'classnames/bind';
 import { GetServerSidePropsResult, InferGetServerSidePropsType } from 'next';
 import Head from 'next/head';
-import { Column } from 'primereact/column';
-import { DataTable } from 'primereact/datatable';
-import { Fragment } from 'react';
+import { Card, CardList } from '@blaco/components/CardList';
+import { DotRow } from '@blaco/components/DotRow';
+import { EmptyState } from '@blaco/components/EmptyState';
 import { PageHeader } from '@blaco/components/PageHeader';
-import { UserAvatar } from '@blaco/components/UserAvatar';
+import { PlayerChip } from '@blaco/components/PlayerChip';
 import { ILadderMatch, listLadderMatches } from '@blaco/services/LadderService';
+import { formatDate, formatTime } from '@blaco/utils/formatDate';
 import styles from './MatchPage.module.css';
 
 const cx = classNames.bind(styles);
@@ -23,84 +24,62 @@ export default function MatchesPage({
         title="Gespeelde wedstrijden"
         links={[{ href: '/ladder/rules', label: 'Spelregels' }]}
       />
-      <DataTable
-        value={matches}
-        stripedRows
-        className={cx(styles.table)}
-        emptyMessage="Nog geen wedstrijden gespeeld"
-      >
-        <Column
-          field="challenger_id"
-          body={(match: ILadderMatch) => (
-            <div className={cx(styles.flexEnd)}>
-              <div className={cx(styles.user)}>
-                <UserAvatar name={match.challenger.name} size="medium" />
-                <span>{match.challenger.name}</span>
-              </div>
-            </div>
-          )}
-        />
-        <Column
-          className={cx(styles.column)}
-          body={(match: ILadderMatch) => (
-            <Fragment>
-              <div className={cx(styles.scoreContainer)}>
-                <div
-                  className={cx(
-                    styles.scoreBox,
-                    match.scoreChallenger > match.scoreDefender
-                      ? styles.scoreBoxPrimary
-                      : styles.scoreBoxWhite,
-                  )}
-                >
-                  {match.scoreChallenger}
-                </div>
-                -
-                <div
-                  className={cx(
-                    styles.scoreBox,
-                    match.scoreChallenger > match.scoreDefender
-                      ? styles.scoreBoxWhite
-                      : styles.scoreBoxPrimary,
-                  )}
-                >
-                  {match.scoreDefender}
-                </div>
-              </div>
-              {match.playedAt ? (
-                <div className={cx(styles.date)}>
-                  <span>
-                    {new Date(match.playedAt).toLocaleDateString('nl', {
-                      timeZone: 'Europe/Amsterdam',
-                      year: 'numeric',
-                      month: 'long',
-                      day: 'numeric',
-                    })}
-                  </span>
-                  <span>
-                    {new Date(match.playedAt).toLocaleTimeString('nl', {
-                      timeStyle: 'short',
-                      timeZone: 'Europe/Amsterdam',
-                    })}
-                  </span>
-                </div>
-              ) : null}
-            </Fragment>
-          )}
-        />
-        <Column
-          field="defender_id"
-          body={(match: ILadderMatch) => (
-            <div className={cx(styles.flexStart)}>
-              <div className={cx(styles.user)}>
-                <UserAvatar name={match.defender.name} size="medium" />
-                <span>{match.defender.name}</span>
-              </div>
-            </div>
-          )}
-        />
-      </DataTable>
+
+      {matches.length ? (
+        <CardList>
+          {matches.map((match) => (
+            <Card key={match.id}>
+              <MatchResult match={match} />
+            </Card>
+          ))}
+        </CardList>
+      ) : (
+        <EmptyState
+          link={{
+            href: '/ladder/matches/create',
+            label: 'Wedstrijd registreren',
+          }}
+        >
+          Het wachten is op de eerste wedstrijd.
+        </EmptyState>
+      )}
     </>
+  );
+}
+
+function MatchResult({ match }: { match: ILadderMatch }) {
+  const { challenger, defender, scoreChallenger, scoreDefender } = match;
+  const sides = [
+    {
+      role: 'Uitdager',
+      name: challenger.name,
+      score: scoreChallenger,
+      won: scoreChallenger > scoreDefender,
+    },
+    {
+      role: 'Uitgedaagde',
+      name: defender.name,
+      score: scoreDefender,
+      won: scoreDefender > scoreChallenger,
+    },
+  ];
+
+  return (
+    <div className={cx(styles.base)}>
+      <DotRow
+        className={cx(styles.date)}
+        items={[formatDate(match.playedAt), formatTime(match.playedAt)]}
+      />
+      {sides.map(({ role, name, score, won }) => (
+        <div key={role} className={cx(styles.side, { won })}>
+          <span className={cx(styles.player)}>
+            <span className="p-hidden-accessible">{role}: </span>
+            <PlayerChip name={name} winner={won} />
+          </span>
+          <span className={cx(styles.score)}>{score}</span>
+        </div>
+      ))}
+    </div>
   );
 }
 
