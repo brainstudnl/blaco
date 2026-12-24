@@ -20,3 +20,8 @@
     flex-direction: column;
   }
 }
+
+.error {
+  color: var(--red-400);
+  margin-top: 1.2rem;
+}

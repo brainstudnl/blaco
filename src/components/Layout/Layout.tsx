@@ -9,6 +9,18 @@ import styles from './Layout.module.css';
 
 const cx = classNames.bind(styles);
 
+const LINKS = [
+  { href: '/', label: 'Ranglijst' },
+  { href: '/tournaments', label: 'Toernooien' },
+  { href: '/ladder', label: 'Ladder' },
+  { href: '/players', label: 'Spelers' },
+];
+
+function isActive(currentPath: string | null, href: string) {
+  if (!currentPath) return false;
+  return href === '/' ? currentPath === '/' : currentPath.startsWith(href);
+}
+
 interface IProps extends PropsWithChildren<{}> {}
 
 export function Layout({ children }: IProps) {
@@ -16,6 +28,8 @@ export function Layout({ children }: IProps) {
   const [theme, setTheme] = useState('dark');
   const router = useRouter();
   const currentPath = usePathname();
+  // The ladder is its own section, with its own action and rules.
+  const inLadder = isActive(currentPath, '/ladder');
 
   function handleChangeTheme() {
     const newTheme = theme === 'dark' ? 'light' : 'dark';
@@ -34,21 +48,30 @@ export function Layout({ children }: IProps) {
       <nav className={cx(styles.nav)}>
         <div className={cx(styles.navInner)}>
           <div className={cx(styles.links)}>
-            <Link href="/" className={currentPath === '/' ? 'active' : ''}>
-              Leaderboard
-            </Link>
-            <Link
-              href="/matches"
-              className={currentPath === '/matches' ? 'active' : ''}
-            >
-              Gespeeld
-            </Link>
+            {LINKS.map(({ href, label }) => (
+              <Link
+                key={href}
+                href={href}
+                className={isActive(currentPath, href) ? 'active' : ''}
+                aria-current={isActive(currentPath, href) ? 'page' : undefined}
+              >
+                {label}
+              </Link>
+            ))}
           </div>
-          <Button
-            label="Wedstrijd registreren"
-            size="small"
-            onClick={() => router.push('/match/create')}
-          />
+          {inLadder ? (
+            <Button
+              label="Wedstrijd registreren"
+              size="small"
+              onClick={() => router.push('/ladder/matches/create')}
+            />
+          ) : (
+            <Button
+              label="Nieuw toernooi"
+              size="small"
+              onClick={() => router.push('/tournaments/create')}
+            />
+          )}
         </div>
       </nav>
       <main className={cx(styles.main)}>
@@ -56,8 +79,13 @@ export function Layout({ children }: IProps) {
           className={cx(styles.theme)}
           onClick={handleChangeTheme}
           icon={cx('pi', theme === 'dark' ? 'pi-sun' : 'pi-moon')}
+          aria-label={theme === 'dark' ? 'Licht thema' : 'Donker thema'}
         />
-        <Link href="/rules" className={cx(styles.rules)}>
+        <Link
+          href={inLadder ? '/ladder/rules' : '/rules'}
+          className={cx(styles.rules)}
+          aria-label="Spelregels"
+        >
           <i className="pi pi-question-circle" />
         </Link>
 

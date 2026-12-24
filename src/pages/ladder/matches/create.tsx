@@ -1,4 +1,3 @@
-import { User } from '@prisma/client';
 import classNames from 'classnames/bind';
 import type {
   GetServerSidePropsResult,
@@ -11,8 +10,12 @@ import { Calendar } from 'primereact/calendar';
 import { Dropdown, DropdownChangeEvent } from 'primereact/dropdown';
 import { InputNumber } from 'primereact/inputnumber';
 import { FormEvent, useState } from 'react';
-import { getDefenders } from '@blaco/utils/getDefenders';
-import { getUrl } from '@blaco/utils/getUrl';
+import { WINNING_SCORE, getDefenders } from '@blaco/domain/ladder';
+import {
+  ILadderPlayer,
+  listLadderPlayers,
+} from '@blaco/services/LadderService';
+import { sendJson } from '@blaco/utils/sendJson';
 import styles from './MatchCreate.module.css';
 
 const cx = classNames.bind(styles);
@@ -23,6 +26,7 @@ export default function CreateMatch({
   const [challengerId, setChallengerId] = useState<number | null>(null);
   const [defenderId, setDefenderId] = useState<number | null>(null);
   const [playedAt, setPlayedAt] = useState(new Date());
+  const [error, setError] = useState<string | null>(null);
   const router = useRouter();
   const defenders = getDefenders(challengerId, users);
   const userOptions = users.map((user) => ({
@@ -32,31 +36,22 @@ export default function CreateMatch({
 
   async function handleStartMatch(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const { score_challenger, score_defender, played_at } = Object.fromEntries(
+    const { score_challenger, score_defender } = Object.fromEntries(
       new FormData(e.currentTarget),
     );
 
-    const body = JSON.stringify({
-      played_at,
-      score_challenger: parseInt(score_challenger as string, 10),
-      score_defender: parseInt(score_defender as string, 10),
-      challenger_id: challengerId,
-      defender_id: defenderId,
-    });
-
     try {
-      const response = await fetch(getUrl('/api/matches'), {
-        method: 'POST',
-        body,
+      await sendJson('/api/ladder/matches', 'POST', {
+        played_at: playedAt.toISOString(),
+        score_challenger: parseInt(score_challenger as string, 10),
+        score_defender: parseInt(score_defender as string, 10),
+        challenger_id: challengerId,
+        defender_id: defenderId,
       });
 
-      if (response.status !== 201) {
-        throw new Error(response.statusText);
-      }
-
-      router.push('/');
-    } catch (error) {
-      alert((error as Error).message);
+      router.push('/ladder');
+    } catch (caught) {
+      setError((caught as Error).message);
     }
   }
 
@@ -96,7 +91,7 @@ export default function CreateMatch({
               name="score_challenger"
               placeholder=""
               min={0}
-              max={10}
+              max={WINNING_SCORE}
               required
             />
           </div>
@@ -118,7 +113,12 @@ export default function CreateMatch({
             />
 
             <label htmlFor="score_defender">Score</label>
-            <InputNumber name="score_defender" min={0} max={10} required />
+            <InputNumber
+              name="score_defender"
+              min={0}
+              max={WINNING_SCORE}
+              required
+            />
           </div>
 
           <div className={cx(styles.group)}>
@@ -141,12 +141,18 @@ export default function CreateMatch({
           </div>
         </div>
 
+        {error ? (
+          <p role="alert" className={cx(styles.error)}>
+            {error}
+          </p>
+        ) : null}
+
         <div className={cx(styles.button)}>
           <Button
             type="button"
             label="Annuleren"
             link
-            onClick={() => router.push('/')}
+            onClick={() => router.push('/ladder')}
           />
           <Button type="submit" label="Opslaan" />
         </div>
@@ -156,9 +162,7 @@ export default function CreateMatch({
 }
 
 export async function getServerSideProps(): Promise<
-  GetServerSidePropsResult<{ users: User[] }>
+  GetServerSidePropsResult<{ users: ILadderPlayer[] }>
 > {
-  const res = await fetch(getUrl('/api/users'));
-  const users = await res.json();
-  return { props: { users } };
+  return { props: { users: await listLadderPlayers() } };
 }

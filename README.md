@@ -1,6 +1,10 @@
 # Blaco
 
-Brainstud's Ladder Competition Software.
+Brainstud's competition tracker, with two modes.
+
+**Padel** runs Americano tournaments: every round you play with a different partner, and the points your side scores count for you. The app makes the schedule, takes the scores and keeps a ranking over all tournaments.
+
+**Ladder** is the foosball ladder competition: you challenge someone on the level above, and take their place when you win.
 
 ## Setup
 
@@ -24,6 +28,12 @@ Before you start the server, make sure you've run the migrations:
 $ bunx prisma migrate dev
 ```
 
+Optionally add a set of example players:
+
+```bash
+$ bunx prisma db seed
+```
+
 Once migrated, run the development server:
 
 ```bash
@@ -31,6 +41,14 @@ $ bun dev
 ```
 
 Open http://localhost:3000 with your browser to see the result.
+
+## Testing
+
+The schedule, standings and ladder rules live in `src/domain` and have unit tests:
+
+```bash
+$ bun test
+```
 
 ## Contributing
 

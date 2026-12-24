@@ -1,8 +1,12 @@
 .header {
   display: flex;
-  justify-content: center;
+  flex-direction: column;
   align-items: center;
-  position: sticky;
+  text-align: center;
+}
+
+.header h1 {
+  margin-bottom: 0.4rem;
 }
 
 .levels {

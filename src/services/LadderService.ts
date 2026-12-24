@@ -1,0 +1,93 @@
+import {
+  getLadderMatches,
+  insertLadderMatch,
+} from '@blaco/database/LadderMatchRepository';
+import { getPlayers } from '@blaco/database/PlayerRepository';
+import {
+  WINNING_SCORE,
+  getDefenders,
+  isFinishedScore,
+} from '@blaco/domain/ladder';
+import { IPlayer } from './PlayerService';
+import { ValidationError } from './errors';
+
+export interface ILadderPlayer extends IPlayer {
+  level: number;
+}
+
+export interface ILadderMatch {
+  id: number;
+  challenger: IPlayer;
+  defender: IPlayer;
+  scoreChallenger: number;
+  scoreDefender: number;
+  playedAt: string;
+}
+
+export async function listLadderPlayers(): Promise<ILadderPlayer[]> {
+  const players = await getPlayers();
+  return players.map(({ id, name, level }) => ({ id, name, level }));
+}
+
+export async function listLadderMatches(): Promise<ILadderMatch[]> {
+  const matches = await getLadderMatches();
+
+  return matches.map((match) => ({
+    id: match.id,
+    challenger: { id: match.challenger.id, name: match.challenger.name },
+    defender: { id: match.defender.id, name: match.defender.name },
+    scoreChallenger: match.score_challenger,
+    scoreDefender: match.score_defender,
+    playedAt: match.played_at.toISOString(),
+  }));
+}
+
+/** Records a ladder match. A challenger who wins swaps level with the defender. */
+export async function createLadderMatch(
+  input: unknown,
+): Promise<{ id: number }> {
+  const { challenger_id, defender_id, score_challenger, score_defender } =
+    (input ?? {}) as Record<string, unknown>;
+  const playedAt = new Date((input as { played_at?: string })?.played_at ?? '');
+
+  const players = await listLadderPlayers();
+  const challenger = players.find(({ id }) => id === challenger_id);
+  const defender = getDefenders(challenger?.id ?? null, players).find(
+    ({ id }) => id === defender_id,
+  );
+
+  if (!challenger) throw new ValidationError('Kies een uitdager.');
+  if (!defender) {
+    throw new ValidationError(
+      'De uitdager mag alleen iemand van de trede erboven uitdagen.',
+    );
+  }
+  if (
+    typeof score_challenger !== 'number' ||
+    typeof score_defender !== 'number' ||
+    !isFinishedScore(score_challenger, score_defender)
+  ) {
+    throw new ValidationError(
+      `Een wedstrijd is klaar als één speler ${WINNING_SCORE} punten heeft.`,
+    );
+  }
+  if (Number.isNaN(playedAt.getTime())) {
+    throw new ValidationError('Vul in wanneer de wedstrijd is gespeeld.');
+  }
+
+  const challengerWon = score_challenger > score_defender;
+  const match = await insertLadderMatch(
+    {
+      challenger_id: challenger.id,
+      defender_id: defender.id,
+      score_challenger,
+      score_defender,
+      played_at: playedAt,
+    },
+    challengerWon
+      ? { challenger: defender.level, defender: challenger.level }
+      : undefined,
+  );
+
+  return { id: match.id };
+}

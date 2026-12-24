@@ -1,4 +1,3 @@
-import { User } from '@prisma/client';
 import classNames from 'classnames/bind';
 import Image from 'next/image';
 import crownSvg from '../../../public/images/crown.svg';
@@ -9,7 +8,7 @@ const cx = classNames.bind(styles);
 
 interface IProps {
   level: number;
-  players?: User[];
+  players?: { id: number; name: string }[];
 }
 
 export function Level({ players, level }: IProps) {

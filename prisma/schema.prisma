@@ -1,9 +1,3 @@
-// This is your Prisma schema file,
-// learn more about it in the docs: https://pris.ly/d/prisma-schema
-
-// Looking for ways to speed up your queries, or scale easily with your serverless or edge functions?
-// Try Prisma Accelerate: https://pris.ly/cli/accelerate-init
-
 generator client {
   provider = "prisma-client-js"
 }
@@ -13,21 +7,80 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-model User {
-  id                 Int     @id @default(autoincrement())
-  name               String  @db.VarChar(255)
-  level              Int
-  challenger_matches Match[] @relation("challenger")
-  defender_matches   Match[] @relation("defender")
+model Player {
+  id          Int                @id @default(autoincrement())
+  name        String             @unique @db.VarChar(255)
+  created_at  DateTime           @default(now())
+  tournaments TournamentPlayer[]
+  matches     MatchPlayer[]
+
+  // The foosball ladder: 1 is the top rung, new players start at the bottom.
+  level              Int           @default(10)
+  challenger_matches LadderMatch[] @relation("challenger")
+  defender_matches   LadderMatch[] @relation("defender")
 }
 
-model Match {
+model LadderMatch {
   id               Int      @id @default(autoincrement())
-  challenger       User     @relation("challenger", fields: [challenger_id], references: [id])
-  defender         User     @relation("defender", fields: [defender_id], references: [id])
+  challenger       Player   @relation("challenger", fields: [challenger_id], references: [id])
+  defender         Player   @relation("defender", fields: [defender_id], references: [id])
   challenger_id    Int
   defender_id      Int
   score_challenger Int
   score_defender   Int
   played_at        DateTime
+}
+
+model Tournament {
+  id               Int                @id @default(autoincrement())
+  name             String             @db.VarChar(255)
+  points_per_match Int
+  courts           Int
+  created_at       DateTime           @default(now())
+  players          TournamentPlayer[]
+  rounds           Round[]
+}
+
+model TournamentPlayer {
+  tournament    Tournament @relation(fields: [tournament_id], references: [id], onDelete: Cascade)
+  tournament_id Int
+  player        Player     @relation(fields: [player_id], references: [id])
+  player_id     Int
+
+  @@id([tournament_id, player_id])
+}
+
+model Round {
+  id            Int        @id @default(autoincrement())
+  tournament    Tournament @relation(fields: [tournament_id], references: [id], onDelete: Cascade)
+  tournament_id Int
+  number        Int
+  matches       Match[]
+
+  @@unique([tournament_id, number])
+}
+
+model Match {
+  id       Int           @id @default(autoincrement())
+  round    Round         @relation(fields: [round_id], references: [id], onDelete: Cascade)
+  round_id Int
+  court    Int
+  score_a  Int?
+  score_b  Int?
+  players  MatchPlayer[]
+}
+
+model MatchPlayer {
+  match     Match  @relation(fields: [match_id], references: [id], onDelete: Cascade)
+  match_id  Int
+  player    Player @relation(fields: [player_id], references: [id])
+  player_id Int
+  side      Side
+
+  @@id([match_id, player_id])
+}
+
+enum Side {
+  A
+  B
 }

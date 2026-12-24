@@ -47,3 +47,8 @@ ul {
   line-height: 1.6rem;
   margin: 0;
 }
+
+.intro {
+  color: var(--text-color-secondary);
+  margin-bottom: 1.6rem;
+}
