@@ -15,13 +15,13 @@ The sample is `mocks/colour-punch-styled.html`. Open it with `#ranking`, `#tourn
 
 A scoreboard that looks like a book of sticker sheets. Every tab has its own flat, bright page colour, so you can tell where you are from the background. Cards, tables and controls are white stickers with a thick ink outline on that page. Solid black marks what counts: the winning score, the main button, the current round and the leader of the ladder. It serves colleagues who enter scores on a phone at the court, so names, scores and ranks are ink on white or on a bright fill, except where solid black marks them.
 
-| Tab        | Pages                                                                   | Page colour |
-| ---------- | ----------------------------------------------------------------------- | ----------- |
-| Ranglijst  | `/`                                                                     | Mint        |
-| Toernooien | `/tournaments`, `/tournaments/[id]`, `/tournaments/create`, `/rules`    | Sky blue    |
-| Ladder     | `/ladder`, `/ladder/matches`, `/ladder/matches/create`, `/ladder/rules` | Pink        |
-| Spelers    | `/players`                                                              | Yellow      |
-| none       | 404                                                                     | Neutral     |
+| Tab        | Pages                                                                                       | Page colour |
+| ---------- | ------------------------------------------------------------------------------------------- | ----------- |
+| Ranglijst  | `/`                                                                                         | Mint        |
+| Toernooien | `/tournaments`, `/tournaments/[id]`, `/tournaments/create`, `/rules`                        | Sky blue    |
+| Ladder     | `/ladder`, `/ladder/matches`, `/ladder/matches/create`, `/ladder/rules`, `/ladder/settings` | Pink        |
+| Spelers    | `/players`                                                                                  | Yellow      |
+| none       | 404                                                                                         | Neutral     |
 
 Colour says which page you are on. It does not say which format: the ranking and a tournament both belong to the tournaments and have different colours.
 
@@ -35,7 +35,7 @@ The main button is black, and an ink shadow would merge with it. So its shadow s
 
 - **The page colour.** Switching tabs changes the whole background.
 - **The score.** Score inputs hold the largest numerals on the page (24px, weight 900, tabular). The winning stored score is black with light numerals.
-- **The court sticker.** "Baan 1" is a pill in the colour of its court (blue, pink, green or violet), tilted 4 degrees. A court keeps its colour in every round.
+- **The court sticker.** "Baan 1", or the word of the tournament's venue such as "Tafel 1", is a pill in the colour of its court (blue, pink, green or violet), tilted 4 degrees. A court keeps its colour in every round.
 - **Medals and crown.** The rows of ranks 1 to 3 in a ranked table are gold, silver and bronze. On the ladder, the leader has a black circle and a gold crown, and the number badges of levels 1 to 3 are gold, silver and bronze.
 - **The press.** The button lands on its shadow in 80ms.
 

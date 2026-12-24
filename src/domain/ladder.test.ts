@@ -1,5 +1,5 @@
 import { describe, expect, test } from 'bun:test';
-import { getDefenders, isFinishedScore } from './ladder';
+import { getDefenders, isFinishedScore, isWinningScore } from './ladder';
 
 const player = (id: number, level: number) => ({ id, level });
 const ids = (players: { id: number }[]) => players.map(({ id }) => id);
@@ -50,7 +50,7 @@ describe('isFinishedScore', () => {
     [10, 9],
     [3, 10],
   ])('accepts %i-%i', (challenger, defender) => {
-    expect(isFinishedScore(challenger, defender)).toBe(true);
+    expect(isFinishedScore(challenger, defender, 10)).toBe(true);
   });
 
   test.each([
@@ -61,6 +61,25 @@ describe('isFinishedScore', () => {
     [10, 4.5],
     [Number.NaN, 10],
   ])('rejects %p-%p', (challenger, defender) => {
-    expect(isFinishedScore(challenger, defender)).toBe(false);
+    expect(isFinishedScore(challenger, defender, 10)).toBe(false);
   });
+
+  test('follows the winning score of the ladder', () => {
+    expect(isFinishedScore(21, 19, 21)).toBe(true);
+    expect(isFinishedScore(10, 4, 21)).toBe(false);
+    expect(isFinishedScore(3, 1, 3)).toBe(true);
+  });
+});
+
+describe('isWinningScore', () => {
+  test.each([[1], [10], [99]])('accepts %i', (value) => {
+    expect(isWinningScore(value)).toBe(true);
+  });
+
+  test.each([[0], [100], [2.5], ['10'], [null], [Number.NaN]])(
+    'rejects %p',
+    (value) => {
+      expect(isWinningScore(value)).toBe(false);
+    },
+  );
 });

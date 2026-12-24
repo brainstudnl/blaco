@@ -29,23 +29,25 @@ Blaco
 ├── Ladder               /ladder                  pink
 │   ├── Matches          /ladder/matches          pink
 │   │   └── Register     /ladder/matches/create   pink
-│   └── Spelregels       /ladder/rules            pink
+│   ├── Spelregels       /ladder/rules            pink
+│   └── Instellingen     /ladder/settings         pink
 └── Spelers              /players                 yellow
 ```
 
-| Route                    | Page colour | Active header link | Header action         | Pattern                      | Page links in the page header       |
-| ------------------------ | ----------- | ------------------ | --------------------- | ---------------------------- | ----------------------------------- |
-| `/`                      | mint        | Ranglijst          | Nieuw toernooi        | ranked table                 | Bekijk de toernooien, Spelregels    |
-| `/tournaments`           | blue        | Toernooien         | Nieuw toernooi        | card list                    | Spelregels                          |
-| `/tournaments/[id]`      | blue        | Toernooien         | Nieuw toernooi        | ranked table and match cards | Spelregels                          |
-| `/tournaments/create`    | blue        | Toernooien         | Nieuw toernooi        | none (form)                  | Spelregels                          |
-| `/rules`                 | blue        | none               | Nieuw toernooi        | none (text)                  | none                                |
-| `/players`               | yellow      | Spelers            | Nieuw toernooi        | card list                    | none                                |
-| `/ladder`                | pink        | Ladder             | Wedstrijd registreren | ladder levels (exception)    | Gespeelde wedstrijden, Spelregels   |
-| `/ladder/matches`        | pink        | Ladder             | Wedstrijd registreren | card list                    | Spelregels                          |
-| `/ladder/matches/create` | pink        | Ladder             | Wedstrijd registreren | none (form)                  | Spelregels                          |
-| `/ladder/rules`          | pink        | Ladder             | Wedstrijd registreren | none (text)                  | none                                |
-| 404                      | neutral     | none               | Nieuw toernooi        | none                         | none (the default page has no slot) |
+| Route                    | Page colour | Active header link | Header action         | Pattern                      | Page links in the page header                   |
+| ------------------------ | ----------- | ------------------ | --------------------- | ---------------------------- | ----------------------------------------------- |
+| `/`                      | mint        | Ranglijst          | Nieuw toernooi        | ranked table                 | Bekijk de toernooien, Spelregels                |
+| `/tournaments`           | blue        | Toernooien         | Nieuw toernooi        | card list                    | Spelregels                                      |
+| `/tournaments/[id]`      | blue        | Toernooien         | Nieuw toernooi        | ranked table and match cards | Spelregels                                      |
+| `/tournaments/create`    | blue        | Toernooien         | Nieuw toernooi        | none (form)                  | Spelregels                                      |
+| `/rules`                 | blue        | none               | Nieuw toernooi        | none (text)                  | none                                            |
+| `/players`               | yellow      | Spelers            | Nieuw toernooi        | card list                    | none                                            |
+| `/ladder`                | pink        | Ladder             | Wedstrijd registreren | ladder levels (exception)    | Gespeelde wedstrijden, Spelregels, Instellingen |
+| `/ladder/matches`        | pink        | Ladder             | Wedstrijd registreren | card list                    | Spelregels                                      |
+| `/ladder/matches/create` | pink        | Ladder             | Wedstrijd registreren | none (form)                  | Spelregels                                      |
+| `/ladder/rules`          | pink        | Ladder             | Wedstrijd registreren | none (text)                  | none                                            |
+| `/ladder/settings`       | pink        | Ladder             | Wedstrijd registreren | none (form)                  | Spelregels                                      |
+| 404                      | neutral     | none               | Nieuw toernooi        | none                         | none (the default page has no slot)             |
 
 ## Shared rules
 
@@ -73,34 +75,40 @@ The app talks like a colleague at the court: Dutch, "je", short, and words you w
 
 One word per concept, in both formats. No text names a sport.
 
-| Concept                                    | Word                  | Not               |
-| ------------------------------------------ | --------------------- | ----------------- |
-| An event with a schedule                   | toernooi              |                   |
-| The tournament format, when explaining it  | Americano             |                   |
-| One game between two sides                 | wedstrijd             | match, potje      |
-| The result of one match, both numbers      | uitslag               | score             |
-| What one side or player gets               | punten                | score, doelpunten |
-| Order within one tournament                | stand                 |                   |
-| Order over all tournaments                 | ranglijst             |                   |
-| The order of the ladder competition        | ladder                |                   |
-| One row of the ladder                      | trede                 | level, niveau     |
-| Someone who takes part                     | speler                | deelnemer         |
-| Part of a tournament                       | ronde, baan           |                   |
-| Not playing this round                     | rust                  |                   |
-| The two roles in a ladder match            | uitdager, uitgedaagde |                   |
-| Keep a score or a ladder match ("Opslaan") | opslaan               | bewaren           |
-| Put a new player on the list ("Toevoegen") | toevoegen             |                   |
-| Make a new tournament ("Toernooi starten") | starten               |                   |
+| Concept                                    | Word                    | Not                               |
+| ------------------------------------------ | ----------------------- | --------------------------------- |
+| An event with a schedule                   | toernooi                |                                   |
+| The tournament format, when explaining it  | Americano               |                                   |
+| One game between two sides                 | wedstrijd               | match, potje                      |
+| The result of one match, both numbers      | uitslag                 | score                             |
+| What one side or player gets               | punten                  | score, doelpunten                 |
+| Order within one tournament                | stand                   |                                   |
+| Order over all tournaments                 | ranglijst               |                                   |
+| The order of the ladder competition        | ladder                  |                                   |
+| One row of the ladder                      | trede                   | level, niveau                     |
+| Someone who takes part                     | speler                  | deelnemer                         |
+| Part of a tournament                       | ronde, baan             |                                   |
+| What a tournament is played on (its venue) | baan, tafel, veld, bord | the word the tournament is set to |
+| Not playing this round                     | rust                    |                                   |
+| The two roles in a ladder match            | uitdager, uitgedaagde   |                                   |
+| Keep a score or a ladder match ("Opslaan") | opslaan                 | bewaren                           |
+| Put a new player on the list ("Toevoegen") | toevoegen               |                                   |
+| Make a new tournament ("Toernooi starten") | starten                 |                                   |
 
 The two rules pages keep their own text, including "deelnemers" and "scores".
+
+**The sport is a setting.** Two values follow what is played, and every text below that shows "baan", "banen" or "10 punten" is an example of them:
+
+- A tournament has a **venue**, chosen when it starts: "Banen" (the default), "Tafels", "Velden" or "Borden". Its singular and plural replace "baan" and "banen" in the form, the match cards and the error messages of that tournament, for example "Tafel 2" and "8 spelers op 2 tafels".
+- The ladder has a **winning score** from 1 to 99, 10 by default, set on `/ladder/settings`. It replaces the 10 in the ladder texts and is the highest value of the "Punten" fields.
 
 ### Shared texts
 
 Texts that appear on more than one page or belong to no single page. Page texts are in "Page specs".
 
-**Page titles:** `<page> | Blaco` on all ten pages. A tournament uses its own name as `<page>`.
+**Page titles:** `<page> | Blaco` on all eleven pages. A tournament uses its own name as `<page>`.
 
-**Header:** "Blaco", "Ranglijst", "Toernooien", "Ladder", "Spelers", "Nieuw toernooi", "Wedstrijd registreren". Navigation name: "Hoofdmenu". Page links: "Bekijk de toernooien", "Gespeelde wedstrijden", "Spelregels".
+**Header:** "Blaco", "Ranglijst", "Toernooien", "Ladder", "Spelers", "Nieuw toernooi", "Wedstrijd registreren". Navigation name: "Hoofdmenu". Page links: "Bekijk de toernooien", "Gespeelde wedstrijden", "Spelregels", "Instellingen".
 
 **Status tags:** "Gepland", "Bezig", "Afgerond". **Round mark:** "Nu".
 
@@ -177,15 +185,17 @@ The ladder match form sets `noValidate`, so these show instead of the browser's 
 
 **From the server** (`src/services`, `src/utils/api.ts`). The page shows the message as it arrives, without a prefix or a second message. Only the ones in the second table change, in wording only.
 
-| Stays as it is                                       | Note                              |
-| ---------------------------------------------------- | --------------------------------- |
-| "Kies een uitdager."                                 |                                   |
-| "Vul in wanneer de wedstrijd is gespeeld."           |                                   |
-| "Vul een naam in."                                   |                                   |
-| "Kies de spelers die meedoen."                       | the form prevents it              |
-| "Kies een aantal rondes van 1 tot 40."               |                                   |
-| "Kies een aantal punten per wedstrijd van 4 tot 99." | the form offers fixed values      |
-| "Dit toernooi bestaat niet."                         | never shown: the 404 page appears |
+| Stays as it is                                       | Note                                  |
+| ---------------------------------------------------- | ------------------------------------- |
+| "Kies een uitdager."                                 |                                       |
+| "Vul in wanneer de wedstrijd is gespeeld."           |                                       |
+| "Vul een naam in."                                   |                                       |
+| "Kies de spelers die meedoen."                       | the form prevents it                  |
+| "Kies een aantal rondes van 1 tot 40."               |                                       |
+| "Kies een aantal punten per wedstrijd van 4 tot 99." | the form offers fixed values          |
+| "Kies waarop jullie spelen."                         | the form always sends a venue         |
+| "Kies een aantal punten van 1 tot 99."               | ladder settings; the form prevents it |
+| "Dit toernooi bestaat niet."                         | never shown: the 404 page appears     |
 
 | Today                                                                  | New wording                                                                                       |
 | ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
@@ -562,22 +572,22 @@ The phone order applies in every tournament state (user decision). Render the st
 
 **Copy:**
 
-| Text         | Final copy                                                                                                  |
-| ------------ | ----------------------------------------------------------------------------------------------------------- |
-| Title        | "Nieuw toernooi \| Blaco"                                                                                   |
-| Heading      | "Nieuw toernooi"                                                                                            |
-| Intro        | "Een Americano: elke ronde speel je met een andere partner en de punten die je scoort, tellen voor jezelf." |
-| Labels       | "Naam", "Spelers", "Banen", "Rondes", "Punten per wedstrijd" (choices "{points} punten")                    |
-| Placeholders | "Vrijdagmiddagtoernooi", "Kies minimaal 4 spelers"                                                          |
-| Buttons      | "Annuleren", "Toernooi starten"                                                                             |
-| Empty state  | "Een toernooi heeft minimaal 4 spelers nodig." with the link "Voeg eerst spelers toe"                       |
+| Text         | Final copy                                                                                                                                                                      |
+| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Title        | "Nieuw toernooi \| Blaco"                                                                                                                                                       |
+| Heading      | "Nieuw toernooi"                                                                                                                                                                |
+| Intro        | "Een Americano: elke ronde speel je met een andere partner en de punten die je scoort, tellen voor jezelf."                                                                     |
+| Labels       | "Naam", "Spelers", "Jullie spelen op" (choices "Banen", "Tafels", "Velden", "Borden"), the chosen venue ("Banen"), "Rondes", "Punten per wedstrijd" (choices "{points} punten") |
+| Placeholders | "Vrijdagmiddagtoernooi", "Kies minimaal 4 spelers"                                                                                                                              |
+| Buttons      | "Annuleren", "Toernooi starten"                                                                                                                                                 |
+| Empty state  | "Een toernooi heeft minimaal 4 spelers nodig." with the link "Voeg eerst spelers toe"                                                                                           |
 
 **Content blocks (in order):**
 
 1. Page header: `h1` "Nieuw toernooi", intro about the Americano format, page link "Spelregels".
 2. Naam (text).
 3. Spelers (multiselect with chips, search from 9 players), help line with the count, courts and how many rest.
-4. Banen, Rondes (number with step buttons), Punten per wedstrijd (choice of 16, 21, 24, 32). Three columns from 768px, one below.
+4. Jullie spelen op (choice of the four venues, "Banen" by default), Banen (number with step buttons, labelled with the chosen venue), Rondes (number with step buttons), Punten per wedstrijd (choice of 16, 21, 24, 32). Two columns from 768px, one below.
 5. Error.
 6. "Annuleren", "Toernooi starten".
 
@@ -693,7 +703,7 @@ The phone order applies in every tournament state (user decision). Render the st
 
 **Content blocks (in order):**
 
-1. Page header: `h1` (left-aligned), intro, page links "Gespeelde wedstrijden" and "Spelregels".
+1. Page header: `h1` (left-aligned), intro, page links "Gespeelde wedstrijden", "Spelregels" and "Instellingen".
 2. Levels 1 to 10, top to bottom; empty levels are skipped. Each level is a centred, wrapping row of players: white circle, level number, full name. Level 1 is larger, has a black circle and the crown. The number badges of levels 1 to 3 are gold, silver and bronze.
 
 Each player is a column of fixed width: **96px** for levels 2 to 10 with a **75px** avatar, **128px** for level 1 with a **100px** avatar. The name sits under the avatar, centred, at 14px (16px on level 1), without automatic hyphenation, and follows the name rule. Columns are 8px apart, the rows of one level 16px and two levels 32px.
@@ -709,7 +719,7 @@ So a row holds **3 players at 360px** (3 × 96 + 16 = 304 of 328px) and **2 at 3
 
 **Primary action:** none on the page; "Wedstrijd registreren" in the header.
 
-**Exit:** `/ladder/matches`, `/ladder/rules`, register a match.
+**Exit:** `/ladder/matches`, `/ladder/rules`, `/ladder/settings`, register a match.
 
 ### `/ladder/matches` Played matches
 
@@ -773,8 +783,8 @@ So a row holds **3 players at 360px** (3 × 96 + 16 = 304 of 328px) and **2 at 3
 **Content blocks (in order):**
 
 1. Page header: `h1` (new), page link "Spelregels".
-2. Group "Uitdager": Uitdager (dropdown, search from 6), Punten (0 to 10).
-3. Group "Uitgedaagde": Uitgedaagde (dropdown), Punten (0 to 10).
+2. Group "Uitdager": Uitdager (dropdown, search from 6), Punten (0 to the winning score).
+3. Group "Uitgedaagde": Uitgedaagde (dropdown), Punten (0 to the winning score).
 4. Gespeeld op (date and time, now by default, not in the future; see "Date field").
 5. Error.
 6. "Annuleren", "Opslaan".
@@ -800,6 +810,46 @@ Two columns from 768px (groups side by side), one below. Each label is linked to
 
 **Exit:** `/ladder` (saved or "Annuleren").
 
+### `/ladder/settings` Ladder settings
+
+**Page colour:** pink
+
+**Pattern:** none (form)
+
+**Purpose:** Set the ladder to what is played.
+
+**Entry points:** "Instellingen" on the ladder.
+
+**Copy:**
+
+| Text    | Final copy                                                                                             |
+| ------- | ------------------------------------------------------------------------------------------------------ |
+| Title   | "Instellingen ladder \| Blaco"                                                                         |
+| Heading | "Instellingen"                                                                                         |
+| Intro   | "Stel de ladder in op wat jullie spelen."                                                              |
+| Label   | "Punten om te winnen"                                                                                  |
+| Help    | "Wie als eerste dit aantal punten heeft, wint de wedstrijd. Gespeelde wedstrijden houden hun uitslag." |
+| Buttons | "Annuleren", "Opslaan"                                                                                 |
+
+**Content blocks (in order):**
+
+1. Page header: `h1`, intro, page link "Spelregels".
+2. Punten om te winnen (number from 1 to 99 with step buttons), with the help line.
+3. Error.
+4. "Annuleren", "Opslaan".
+
+**States:**
+
+- Default: the current winning score.
+- Empty field: "Opslaan" disabled.
+- Saving: "Opslaan" loading.
+- Error: message above the buttons, value kept (see "Error messages").
+- Success: go to `/ladder`.
+
+**Primary action:** "Opslaan" → `/ladder`.
+
+**Exit:** `/ladder` (saved or "Annuleren"), `/ladder/rules`.
+
 ### `/ladder/rules` Ladder rules
 
 **Page colour:** pink
@@ -822,17 +872,17 @@ Two columns from 768px (groups side by side), one below. Each label is linked to
 **Content blocks (in order):**
 
 1. `h1` "De laddercompetitie" on the page colour as the page header, without page links.
-2. The MDX text, unchanged, on a white sheet.
+2. The MDX text on a white sheet. The rule "Degene die als eerste {winning} punten heeft, wint." shows the winning score of the ladder.
 
 **States:**
 
-- Default only. The text is static.
+- Default only.
 
 **Primary action:** none on the page (reading); header as usual.
 
 **Exit:** header ("Ladder" goes back); the external link to Wikipedia.
 
-### 404 (not one of the ten pages)
+### 404 (not one of the eleven pages)
 
 The default Next.js 404 page stays, under the shared header with "Nieuw toernooi" and no rules link, on the neutral page colour. Its text is English. No custom page is added.
 

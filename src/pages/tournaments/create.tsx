@@ -21,6 +21,7 @@ import {
   defaultRoundCount,
   maxCourts,
 } from '@blaco/domain/americano';
+import { DEFAULT_VENUE, TVenue, VENUES, capitalize } from '@blaco/domain/venue';
 import { IPlayer, listPlayers } from '@blaco/services/PlayerService';
 import { formatCount, pluralize } from '@blaco/utils/formatCount';
 import { sendJson } from '@blaco/utils/sendJson';
@@ -34,6 +35,11 @@ const POINTS_OPTIONS = [16, 21, 24, 32].map((points) => ({
   value: points,
 }));
 
+const VENUE_OPTIONS = (Object.keys(VENUES) as TVenue[]).map((venue) => ({
+  label: capitalize(VENUES[venue].plural),
+  value: venue,
+}));
+
 export default function CreateTournament({
   players,
 }: InferGetServerSidePropsType<typeof getServerSideProps>) {
@@ -43,6 +49,7 @@ export default function CreateTournament({
   const [name, setName] = useState('');
   const [playerIds, setPlayerIds] = useState<number[]>([]);
   const [pointsPerMatch, setPointsPerMatch] = useState(24);
+  const [venue, setVenue] = useState<TVenue>(DEFAULT_VENUE);
   // Courts and rounds follow the number of players until the user sets them.
   const [chosenCourts, setChosenCourts] = useState<number | null>(null);
   const [chosenRounds, setChosenRounds] = useState<number | null>(null);
@@ -79,7 +86,7 @@ export default function CreateTournament({
       const { id } = await sendJson<{ id: number }>(
         '/api/tournaments',
         'POST',
-        { name, playerIds, courts, rounds, pointsPerMatch },
+        { name, playerIds, courts, venue, rounds, pointsPerMatch },
       );
       await router.push(`/tournaments/${id}`);
     } catch (caught) {
@@ -157,12 +164,23 @@ export default function CreateTournament({
               aria-describedby="players-help"
             />
             <small id="players-help" className={cx(styles.help)}>
-              {describePlayers(playerIds.length, courts, resting)}
+              {describePlayers(playerIds.length, courts, resting, venue)}
             </small>
           </div>
 
           <div className={cx(styles.group)}>
-            <label htmlFor="courts">Banen</label>
+            <label htmlFor="venue">Jullie spelen op</label>
+            <Dropdown
+              inputId="venue"
+              value={venue}
+              onChange={(event) => setVenue(event.value)}
+              options={VENUE_OPTIONS}
+              checkmark
+            />
+          </div>
+
+          <div className={cx(styles.group)}>
+            <label htmlFor="courts">{capitalize(VENUES[venue].plural)}</label>
             <InputNumber
               inputId="courts"
               value={courts}
@@ -257,12 +275,18 @@ function syncCheckboxes(event: MouseEvent<HTMLElement>) {
   });
 }
 
-function describePlayers(count: number, courts: number, resting: number) {
+function describePlayers(
+  count: number,
+  courts: number,
+  resting: number,
+  venue: TVenue,
+) {
   if (count < PLAYERS_PER_COURT) {
     return `${count} van minimaal ${PLAYERS_PER_COURT} spelers gekozen.`;
   }
 
-  const onCourts = `${formatCount(count, 'speler', 'spelers')} op ${formatCount(courts, 'baan', 'banen')}`;
+  const { singular, plural } = VENUES[venue];
+  const onCourts = `${formatCount(count, 'speler', 'spelers')} op ${formatCount(courts, singular, plural)}`;
   if (resting === 0) return `${onCourts}: iedereen speelt elke ronde.`;
 
   return `${onCourts}: elke ronde ${pluralize(resting, 'rust', 'rusten')} ${formatCount(resting, 'speler', 'spelers')}.`;

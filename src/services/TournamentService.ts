@@ -18,6 +18,7 @@ import {
   computeStandings,
   isValidScore,
 } from '@blaco/domain/standings';
+import { TVenue, VENUES, isVenue } from '@blaco/domain/venue';
 import { IPlayer } from './PlayerService';
 import { NotFoundError, ValidationError } from './errors';
 
@@ -58,6 +59,7 @@ export interface IPlayerStanding extends IStanding {
 export interface ITournamentDetail extends ITournamentSummary {
   pointsPerMatch: number;
   courts: number;
+  venue: TVenue;
   rounds: IRound[];
   standings: IPlayerStanding[];
 }
@@ -95,7 +97,7 @@ export async function getTournamentDetail(
 export async function createTournament(
   input: unknown,
 ): Promise<{ id: number }> {
-  const { name, playerIds, courts, rounds, pointsPerMatch } =
+  const { name, playerIds, courts, venue, rounds, pointsPerMatch } =
     parseTournamentInput(input);
 
   const players = await getPlayersById(playerIds);
@@ -107,7 +109,7 @@ export async function createTournament(
 
   const schedule = generateSchedule(playerIds, courts, rounds);
   const tournament = await insertTournament(
-    { name, courts, points_per_match: pointsPerMatch },
+    { name, courts, venue, points_per_match: pointsPerMatch },
     playerIds,
     schedule,
   );
@@ -145,7 +147,7 @@ export async function recordScore(matchId: number, input: unknown) {
 }
 
 function parseTournamentInput(input: unknown) {
-  const { name, playerIds, courts, rounds, pointsPerMatch } = (input ??
+  const { name, playerIds, courts, venue, rounds, pointsPerMatch } = (input ??
     {}) as Record<string, unknown>;
 
   const trimmedName = typeof name === 'string' ? name.trim() : '';
@@ -178,12 +180,17 @@ function parseTournamentInput(input: unknown) {
     );
   }
 
+  if (!isVenue(venue)) {
+    throw new ValidationError('Kies waarop jullie spelen.');
+  }
+
   const courtLimit = maxCourts(playerIds.length);
   if (!isIntegerBetween(courts, 1, courtLimit)) {
+    const { singular, plural } = VENUES[venue];
     throw new ValidationError(
       courtLimit === 1
-        ? `Met ${playerIds.length} spelers speel je op 1 baan. Pas het aantal banen aan.`
-        : `Met ${playerIds.length} spelers speel je op 1 tot ${courtLimit} banen. Pas het aantal banen aan.`,
+        ? `Met ${playerIds.length} spelers speel je op 1 ${singular}. Pas het aantal ${plural} aan.`
+        : `Met ${playerIds.length} spelers speel je op 1 tot ${courtLimit} ${plural}. Pas het aantal ${plural} aan.`,
     );
   }
   if (!isIntegerBetween(rounds, 1, MAX_ROUNDS)) {
@@ -203,7 +210,14 @@ function parseTournamentInput(input: unknown) {
     );
   }
 
-  return { name: trimmedName, playerIds, courts, rounds, pointsPerMatch };
+  return {
+    name: trimmedName,
+    playerIds,
+    courts,
+    venue,
+    rounds,
+    pointsPerMatch,
+  };
 }
 
 function isIntegerBetween(
@@ -287,6 +301,7 @@ function toTournamentDetail(
     status: getStatus(matchesPlayed, matches.length),
     pointsPerMatch: tournament.points_per_match,
     courts: tournament.courts,
+    venue: tournament.venue,
     rounds,
     standings,
   };

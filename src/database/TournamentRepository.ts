@@ -1,4 +1,4 @@
-import { Prisma } from '@prisma/client';
+import { Prisma, Venue } from '@prisma/client';
 import prisma from '@blaco/database/db';
 import { IScheduledRound } from '@blaco/domain/americano';
 
@@ -42,7 +42,12 @@ export async function getTournament(
 
 /** Stores the tournament with its players, rounds and matches in one go. */
 export async function insertTournament(
-  data: { name: string; points_per_match: number; courts: number },
+  data: {
+    name: string;
+    points_per_match: number;
+    courts: number;
+    venue: Venue;
+  },
   playerIds: number[],
   rounds: IScheduledRound[],
 ) {

@@ -80,6 +80,7 @@ export default function TournamentPage({
             round={round}
             isCurrent={round === currentRound}
             pointsPerMatch={tournament.pointsPerMatch}
+            venue={tournament.venue}
             onSaved={refresh}
           />
         ))}

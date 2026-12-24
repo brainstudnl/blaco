@@ -2,11 +2,15 @@ import {
   getLadderMatches,
   insertLadderMatch,
 } from '@blaco/database/LadderMatchRepository';
+import { getLadder, saveLadder } from '@blaco/database/LadderRepository';
 import { getPlayers } from '@blaco/database/PlayerRepository';
 import {
-  WINNING_SCORE,
+  DEFAULT_WINNING_SCORE,
+  MAX_WINNING_SCORE,
+  MIN_WINNING_SCORE,
   getDefenders,
   isFinishedScore,
+  isWinningScore,
 } from '@blaco/domain/ladder';
 import { IPlayer } from './PlayerService';
 import { ValidationError } from './errors';
@@ -22,6 +26,31 @@ export interface ILadderMatch {
   scoreChallenger: number;
   scoreDefender: number;
   playedAt: string;
+}
+
+export interface ILadderSettings {
+  /** The number of points a ladder match is played to. */
+  winningScore: number;
+}
+
+export async function getLadderSettings(): Promise<ILadderSettings> {
+  const ladder = await getLadder();
+  return { winningScore: ladder?.winning_score ?? DEFAULT_WINNING_SCORE };
+}
+
+export async function updateLadderSettings(
+  input: unknown,
+): Promise<ILadderSettings> {
+  const { winningScore } = (input ?? {}) as Record<string, unknown>;
+
+  if (!isWinningScore(winningScore)) {
+    throw new ValidationError(
+      `Kies een aantal punten van ${MIN_WINNING_SCORE} tot ${MAX_WINNING_SCORE}.`,
+    );
+  }
+
+  const ladder = await saveLadder({ winning_score: winningScore });
+  return { winningScore: ladder.winning_score };
 }
 
 export async function listLadderPlayers(): Promise<ILadderPlayer[]> {
@@ -50,7 +79,10 @@ export async function createLadderMatch(
     (input ?? {}) as Record<string, unknown>;
   const playedAt = new Date((input as { played_at?: string })?.played_at ?? '');
 
-  const players = await listLadderPlayers();
+  const [players, { winningScore }] = await Promise.all([
+    listLadderPlayers(),
+    getLadderSettings(),
+  ]);
   const challenger = players.find(({ id }) => id === challenger_id);
   const defender = getDefenders(challenger?.id ?? null, players).find(
     ({ id }) => id === defender_id,
@@ -65,10 +97,10 @@ export async function createLadderMatch(
   if (
     typeof score_challenger !== 'number' ||
     typeof score_defender !== 'number' ||
-    !isFinishedScore(score_challenger, score_defender)
+    !isFinishedScore(score_challenger, score_defender, winningScore)
   ) {
     throw new ValidationError(
-      `Een wedstrijd is klaar bij ${WINNING_SCORE} punten. Geef de winnaar ${WINNING_SCORE} punten en de ander minder.`,
+      `Een wedstrijd is klaar bij ${winningScore} punten. Geef de winnaar ${winningScore} punten en de ander minder.`,
     );
   }
   if (Number.isNaN(playedAt.getTime())) {
