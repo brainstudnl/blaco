@@ -1,0 +1,68 @@
+.medal,
+.star,
+.crown,
+.unsaved,
+.line {
+  flex: none;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.medal,
+.star,
+.crown,
+.unsaved {
+  stroke: var(--ink);
+}
+
+.medal {
+  width: 18px;
+  height: 22px;
+  stroke-width: 2;
+}
+
+.medal .ribbon {
+  fill: var(--accent-solid);
+}
+
+.rank1 circle,
+.star path,
+.crown path {
+  fill: var(--medal-gold);
+}
+
+.rank2 circle {
+  fill: var(--medal-silver);
+}
+
+.rank3 circle {
+  fill: var(--medal-bronze);
+}
+
+.star {
+  width: 1.125em;
+  height: 1.125em;
+  stroke-width: 2;
+  vertical-align: -0.2em;
+}
+
+.crown {
+  width: 44px;
+  height: 37px;
+  stroke-width: 1.25;
+}
+
+.unsaved {
+  width: 1em;
+  height: 1em;
+  fill: var(--warning-9);
+  stroke-width: 2;
+}
+
+.line {
+  width: 1em;
+  height: 1em;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.75;
+}
