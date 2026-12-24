@@ -3,6 +3,10 @@
  * each match. Unplayed matches (no score yet) do not count.
  */
 
+/** The limits of the total a match is played to. */
+export const MIN_POINTS_PER_MATCH = 4;
+export const MAX_POINTS_PER_MATCH = 99;
+
 export interface IMatchResult {
   sideA: number[];
   sideB: number[];
@@ -24,14 +28,21 @@ export interface IStanding {
   average: number;
 }
 
+/** What decides the order first: the points scored or the matches won. */
+export type TStandingsOrder = 'POINTS' | 'WINS';
+
 /**
- * Ranks by points scored, then wins, then point difference. Players who are
- * equal on all three share a rank and keep the order of `playerIds`.
+ * Ranks by points scored, then wins, then point difference. With the order
+ * 'WINS' it ranks by wins, then point difference, then points scored. Players
+ * who are equal on all three share a rank and keep the order of `playerIds`.
  */
 export function computeStandings(
   playerIds: number[],
   matches: IMatchResult[],
+  order: TStandingsOrder = 'POINTS',
 ): IStanding[] {
+  const compareStandings = order === 'WINS' ? compareByWins : compareByPoints;
+
   const rows = new Map<number, IStanding>(
     playerIds.map((playerId) => [
       playerId,
@@ -92,9 +103,15 @@ export function computeStandings(
   return standings;
 }
 
-function compareStandings(a: IStanding, b: IStanding): number {
+function compareByPoints(a: IStanding, b: IStanding): number {
   return (
     b.pointsFor - a.pointsFor || b.wins - a.wins || b.difference - a.difference
+  );
+}
+
+function compareByWins(a: IStanding, b: IStanding): number {
+  return (
+    b.wins - a.wins || b.difference - a.difference || b.pointsFor - a.pointsFor
   );
 }
 

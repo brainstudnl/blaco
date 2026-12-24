@@ -11,6 +11,7 @@ import { PageHeader } from '@blaco/components/PageHeader';
 import { Round } from '@blaco/components/Round';
 import { StandingsTable } from '@blaco/components/StandingsTable';
 import { StatusTag } from '@blaco/components/StatusTag';
+import type { IScoring } from '@blaco/domain/scoring';
 import {
   ITournamentDetail,
   getTournamentDetail,
@@ -39,10 +40,18 @@ export default function TournamentPage({
         )
       : undefined;
 
+  const scoring: IScoring = {
+    scoring: tournament.scoring,
+    points: tournament.pointsPerMatch,
+  };
+
   const standings = (headingId: string, className: string) => (
     <section className={className} aria-labelledby={headingId}>
       <h2 id={headingId}>Stand</h2>
-      <StandingsTable standings={tournament.standings} />
+      <StandingsTable
+        standings={tournament.standings}
+        teams={tournament.format === 'FIXED_TEAMS'}
+      />
     </section>
   );
 
@@ -62,7 +71,10 @@ export default function TournamentPage({
             items={[
               formatDate(tournament.createdAt),
               formatCount(tournament.playerCount, 'speler', 'spelers'),
-              `${tournament.pointsPerMatch} punten per wedstrijd`,
+              tournament.format === 'FIXED_TEAMS'
+                ? 'vaste teams'
+                : 'wisselende partners',
+              describeMatch(scoring),
               `${tournament.matchesPlayed} van ${formatCount(tournament.matchesTotal, 'wedstrijd', 'wedstrijden')} gespeeld`,
             ]}
           />
@@ -79,7 +91,7 @@ export default function TournamentPage({
             key={round.number}
             round={round}
             isCurrent={round === currentRound}
-            pointsPerMatch={tournament.pointsPerMatch}
+            scoring={scoring}
             venue={tournament.venue}
             onSaved={refresh}
           />
@@ -89,6 +101,15 @@ export default function TournamentPage({
       {standings('standings-phone', styles.phoneOnly)}
     </>
   );
+}
+
+/** The way of scoring in the line under the name of the tournament. */
+function describeMatch({ scoring, points }: IScoring) {
+  if (scoring === 'TOTAL') return `${points} punten per wedstrijd`;
+  if (scoring === 'FIRST_TO')
+    return `eerste tot ${formatCount(points, 'punt', 'punten')}`;
+
+  return 'vrije uitslag';
 }
 
 export async function getServerSideProps({

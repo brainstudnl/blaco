@@ -75,25 +75,27 @@ The app talks like a colleague at the court: Dutch, "je", short, and words you w
 
 One word per concept, in both formats. No text names a sport.
 
-| Concept                                    | Word                    | Not                               |
-| ------------------------------------------ | ----------------------- | --------------------------------- |
-| An event with a schedule                   | toernooi                |                                   |
-| The tournament format, when explaining it  | Americano               |                                   |
-| One game between two sides                 | wedstrijd               | match, potje                      |
-| The result of one match, both numbers      | uitslag                 | score                             |
-| What one side or player gets               | punten                  | score, doelpunten                 |
-| Order within one tournament                | stand                   |                                   |
-| Order over all tournaments                 | ranglijst               |                                   |
-| The order of the ladder competition        | ladder                  |                                   |
-| One row of the ladder                      | trede                   | level, niveau                     |
-| Someone who takes part                     | speler                  | deelnemer                         |
-| Part of a tournament                       | ronde, baan             |                                   |
-| What a tournament is played on (its venue) | baan, tafel, veld, bord | the word the tournament is set to |
-| Not playing this round                     | rust                    |                                   |
-| The two roles in a ladder match            | uitdager, uitgedaagde   |                                   |
-| Keep a score or a ladder match ("Opslaan") | opslaan                 | bewaren                           |
-| Put a new player on the list ("Toevoegen") | toevoegen               |                                   |
-| Make a new tournament ("Toernooi starten") | starten                 |                                   |
+| Concept                                                         | Word                                                | Not                               |
+| --------------------------------------------------------------- | --------------------------------------------------- | --------------------------------- |
+| An event with a schedule                                        | toernooi                                            |                                   |
+| The tournament with new partners each round, when explaining it | Americano, wisselende partners                      |                                   |
+| Two players who stay together for a whole tournament            | team, vaste teams                                   | koppel, duo                       |
+| One game between two sides                                      | wedstrijd                                           | match, potje                      |
+| The result of one match, both numbers                           | uitslag                                             | score                             |
+| What one side or player gets                                    | punten                                              | score, doelpunten                 |
+| Order within one tournament                                     | stand                                               |                                   |
+| Order over all tournaments                                      | ranglijst                                           |                                   |
+| The order of the ladder competition                             | ladder                                              |                                   |
+| One row of the ladder                                           | trede                                               | level, niveau                     |
+| Someone who takes part                                          | speler                                              | deelnemer                         |
+| Part of a tournament                                            | ronde, baan                                         |                                   |
+| How a tournament match is scored                                | telling: punten verdelen, eerste tot, vrije uitslag | score, puntentelling              |
+| What a tournament is played on (its venue)                      | baan, tafel, veld, bord                             | the word the tournament is set to |
+| Not playing this round                                          | rust                                                |                                   |
+| The two roles in a ladder match                                 | uitdager, uitgedaagde                               |                                   |
+| Keep a score or a ladder match ("Opslaan")                      | opslaan                                             | bewaren                           |
+| Put a new player on the list ("Toevoegen")                      | toevoegen                                           |                                   |
+| Make a new tournament ("Toernooi starten")                      | starten                                             |                                   |
 
 The two rules pages keep their own text, including "deelnemers" and "scores".
 
@@ -112,7 +114,7 @@ Texts that appear on more than one page or belong to no single page. Page texts 
 
 **Status tags:** "Gepland", "Bezig", "Afgerond". **Round mark:** "Nu".
 
-**Table headers:** "#", "Speler", "Toernooien", "Gespeeld", "Gewonnen", "Saldo", "Gemiddeld", "Punten".
+**Table headers:** "#", "Speler" ("Team" in a tournament with fixed teams), "Toernooien", "Gespeeld", "Gewonnen", "Saldo", "Gemiddeld", "Punten".
 
 **Counts.** One number decides singular or plural: singular when it is exactly 1, plural for every other value, also 0.
 
@@ -125,7 +127,7 @@ Texts that appear on more than one page or belong to no single page. Page texts 
 
 "`{count}` van minimaal 4 spelers gekozen" is always "spelers", because the noun belongs to the 4. "`{0}`" in the overlay texts is PrimeReact's own placeholder.
 
-"gespeeld", "gewonnen" and "punten" do not change; the app never shows "1 punten", because a match has at least 16.
+"gespeeld", "gewonnen" and "punten" do not change, with one exception: a match that is played to one point says "1 punt".
 
 **Text for screen readers only:**
 
@@ -175,6 +177,9 @@ Texts that appear on more than one page or belong to no single page. Page texts 
 | No connection, on every form                          | "Dat is niet gelukt: er is geen verbinding. Controleer je internet en probeer het opnieuw."                                   |
 | Failed request without a message                      | "Dat is niet gelukt. Probeer het opnieuw."                                                                                    |
 | Match card: total wrong                               | "Het totaal moet {points} punten zijn. Pas de punten aan." (for example "Het totaal moet 16 punten zijn. Pas de punten aan.") |
+| Match card, "eerste tot": wrong result                | "De winnaar heeft {points} punten en de ander minder. Pas de punten aan."                                                     |
+| Match card, "eerste tot": one side empty              | "Vul bij beide kanten punten in. De winnaar heeft {points} punten."                                                           |
+| Match card, free result: one side empty               | "Vul bij beide kanten punten in."                                                                                             |
 | Match card: one side empty                            | "Vul bij beide kanten punten in. Het totaal moet {points} punten zijn."                                                       |
 | Ladder match: no challenger                           | "Kies een uitdager."                                                                                                          |
 | Ladder match: date empty, unreadable or in the future | "Vul een datum en tijd in die niet in de toekomst ligt, bijvoorbeeld 23-12-2026 16:30."                                       |
@@ -185,17 +190,23 @@ The ladder match form sets `noValidate`, so these show instead of the browser's 
 
 **From the server** (`src/services`, `src/utils/api.ts`). The page shows the message as it arrives, without a prefix or a second message. Only the ones in the second table change, in wording only.
 
-| Stays as it is                                       | Note                                  |
-| ---------------------------------------------------- | ------------------------------------- |
-| "Kies een uitdager."                                 |                                       |
-| "Vul in wanneer de wedstrijd is gespeeld."           |                                       |
-| "Vul een naam in."                                   |                                       |
-| "Kies de spelers die meedoen."                       | the form prevents it                  |
-| "Kies een aantal rondes van 1 tot 40."               |                                       |
-| "Kies een aantal punten per wedstrijd van 4 tot 99." | the form offers fixed values          |
-| "Kies waarop jullie spelen."                         | the form always sends a venue         |
-| "Kies een aantal punten van 1 tot 99."               | ladder settings; the form prevents it |
-| "Dit toernooi bestaat niet."                         | never shown: the 404 page appears     |
+| Stays as it is                                                                                    | Note                                                                                                        |
+| ------------------------------------------------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------- |
+| "Kies een uitdager."                                                                              |                                                                                                             |
+| "Vul in wanneer de wedstrijd is gespeeld."                                                        |                                                                                                             |
+| "Vul een naam in."                                                                                |                                                                                                             |
+| "Kies de spelers die meedoen."                                                                    | the form prevents it                                                                                        |
+| "Kies een aantal rondes van 1 tot 40."                                                            |                                                                                                             |
+| "Kies een aantal punten per wedstrijd van {min} tot {max}."                                       | 4 to 99 when the points are shared, 1 to 99 for "eerste tot"; the form keeps the number within these limits |
+| "Kies hoe jullie de punten tellen."                                                               | the form always sends a way of scoring                                                                      |
+| "Een wedstrijd is klaar bij {points} punten. Geef de winnaar {points} punten en de ander minder." | a tournament match with "eerste tot"                                                                        |
+| "Vul hele getallen van 0 tot 99 in."                                                              | a tournament match with a free result                                                                       |
+| "Kies waarop jullie spelen."                                                                      | the form always sends a venue                                                                               |
+| "Kies hoe de teams worden gemaakt."                                                               | the form always sends a format                                                                              |
+| "Vaste teams zijn met een even aantal spelers. Kies een speler erbij of haal er een weg."         | the form prevents it                                                                                        |
+| "De teams kloppen niet met de gekozen spelers. Herlaad de pagina en kies opnieuw."                | the form prevents it                                                                                        |
+| "Kies een aantal punten van 1 tot 99."                                                            | ladder settings; the form prevents it                                                                       |
+| "Dit toernooi bestaat niet."                                                                      | never shown: the 404 page appears                                                                           |
 
 | Today                                                                  | New wording                                                                                       |
 | ---------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------- |
@@ -421,7 +432,7 @@ The hint for a wrong total is "Het totaal moet {points} punten zijn. Pas de punt
 ```
 Open the app → Toernooien → tap the tournament (newest first)
   → the current round is marked "Nu"; scroll to it
-  → type one score (the other fills in) → Opslaan
+  → type one score (the other fills in when the points are shared) → Opslaan
     ◇ saved?  yes → "Opgeslagen", standings follow → next court
               no  → error on the card, values kept → Opslaan again
     ◇ wrong score later? → type the right one → Opslaan
@@ -524,23 +535,23 @@ Known limit: all rounds are listed in order, so later rounds need more scrolling
 
 **Copy:**
 
-| Text              | Final copy                                                                                               |
-| ----------------- | -------------------------------------------------------------------------------------------------------- |
-| Title             | "{name} \| Blaco"                                                                                        |
-| Heading           | "{name}", the tournament name                                                                            |
-| Intro (meta line) | "{date} · {players} spelers · {points} punten per wedstrijd · {played} van {total} wedstrijden gespeeld" |
-| Section headings  | "Rondes", "Ronde {round}", "Stand"                                                                       |
-| Resting line      | "Rust: {names}", names separated by commas                                                               |
-| Round mark        | "Nu"                                                                                                     |
-| Empty state       | none: the page always has rounds and players                                                             |
+| Text              | Final copy                                                                                                                                                                                                                                                                              |
+| ----------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Title             | "{name} \| Blaco"                                                                                                                                                                                                                                                                       |
+| Heading           | "{name}", the tournament name                                                                                                                                                                                                                                                           |
+| Intro (meta line) | "{date} · {players} spelers · {teams} · {points} punten per wedstrijd · {played} van {total} wedstrijden gespeeld", where `{teams}` is "wisselende partners" or "vaste teams". With "eerste tot" the points part is "eerste tot {points} punten" and with a free result "vrije uitslag" |
+| Section headings  | "Rondes", "Ronde {round}", "Stand"                                                                                                                                                                                                                                                      |
+| Resting line      | "Rust: {names}", names separated by commas                                                                                                                                                                                                                                              |
+| Round mark        | "Nu"                                                                                                                                                                                                                                                                                    |
+| Empty state       | none: the page always has rounds and players                                                                                                                                                                                                                                            |
 
-Example meta line: "18 december 2026 · 9 spelers · 24 punten per wedstrijd · 1 van 18 wedstrijden gespeeld". Example resting line: "Rust: Anna, Bram, Chris".
+Example meta line: "18 december 2026 · 9 spelers · wisselende partners · 24 punten per wedstrijd · 1 van 18 wedstrijden gespeeld". Example resting line: "Rust: Anna, Bram, Chris".
 
 **Content blocks (in order), phone:**
 
 1. Page header: `h1` tournament name; status tag and meta line; page link "Spelregels".
 2. `h2` "Rondes". All rounds, expanded, in order. Per round: `h3` "Ronde {round}", a match card per court, then the resting line when players rest.
-3. `h2` "Stand" with the ranked table.
+3. `h2` "Stand" with the ranked table. With fixed teams it has one row per team, with both players one under the other and the column header "Team".
 
 **Content blocks (in order), 768px and up:** header, "Stand", "Rondes" (user decision: standings on top on desktop).
 
@@ -566,36 +577,44 @@ The phone order applies in every tournament state (user decision). Render the st
 
 **Pattern:** none (form)
 
-**Purpose:** Set up an Americano and make its schedule.
+**Purpose:** Set up a tournament, choose how its teams are made and make its schedule.
 
 **Entry points:** "Nieuw toernooi" in the header, "Start het eerste toernooi" on the empty list.
 
 **Copy:**
 
-| Text         | Final copy                                                                                                                                                                      |
-| ------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| Title        | "Nieuw toernooi \| Blaco"                                                                                                                                                       |
-| Heading      | "Nieuw toernooi"                                                                                                                                                                |
-| Intro        | "Een Americano: elke ronde speel je met een andere partner en de punten die je scoort, tellen voor jezelf."                                                                     |
-| Labels       | "Naam", "Spelers", "Jullie spelen op" (choices "Banen", "Tafels", "Velden", "Borden"), the chosen venue ("Banen"), "Rondes", "Punten per wedstrijd" (choices "{points} punten") |
-| Placeholders | "Vrijdagmiddagtoernooi", "Kies minimaal 4 spelers"                                                                                                                              |
-| Buttons      | "Annuleren", "Toernooi starten"                                                                                                                                                 |
-| Empty state  | "Een toernooi heeft minimaal 4 spelers nodig." with the link "Voeg eerst spelers toe"                                                                                           |
+| Text           | Final copy                                                                                                                                                                                                                                                                                                                                                                                                                                   |
+| -------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Title          | "Nieuw toernooi \| Blaco"                                                                                                                                                                                                                                                                                                                                                                                                                    |
+| Heading        | "Nieuw toernooi"                                                                                                                                                                                                                                                                                                                                                                                                                             |
+| Intro          | "Kies wie er meedoen en hoe de teams worden gemaakt. De app maakt het speelschema."                                                                                                                                                                                                                                                                                                                                                          |
+| Teams, choices | "Wisselende partners", "Vaste teams, geloot", "Vaste teams, zelf gekozen"                                                                                                                                                                                                                                                                                                                                                                    |
+| Teams, help    | "Een Americano: elke ronde speel je met een andere partner en de punten die je scoort, tellen voor jezelf.", "De app loot teams van twee. Elk team speelt tegen alle andere teams." or "Je stelt zelf teams van twee samen. Elk team speelt tegen alle andere teams."                                                                                                                                                                        |
+| Team picker    | group names "Team {team}"; fields named "Team {team}, speler 1" and "Team {team}, speler 2" for screen readers                                                                                                                                                                                                                                                                                                                               |
+| Labels         | "Naam", "Spelers", "Teams", "Jullie spelen op" (choices "Banen", "Tafels", "Velden", "Borden"), the chosen venue ("Banen"), "Rondes", "Telling" (choices "16 punten verdelen", "24 punten verdelen", "32 punten verdelen", "Eerste tot 6", "Eerste tot 10", "Eerste tot 11", "Eerste tot 21", "Vrije uitslag", "Zelf instellen"), and with "Zelf instellen": "Regel" (choices "Punten verdelen", "Eerste tot", "Vrije uitslag") and "Punten" |
+| Placeholders   | "Vrijdagmiddagtoernooi", "Kies minimaal 4 spelers"                                                                                                                                                                                                                                                                                                                                                                                           |
+| Buttons        | "Annuleren", "Toernooi starten"                                                                                                                                                                                                                                                                                                                                                                                                              |
+| Empty state    | "Een toernooi heeft minimaal 4 spelers nodig." with the link "Voeg eerst spelers toe"                                                                                                                                                                                                                                                                                                                                                        |
 
 **Content blocks (in order):**
 
-1. Page header: `h1` "Nieuw toernooi", intro about the Americano format, page link "Spelregels".
+1. Page header: `h1` "Nieuw toernooi", intro, page link "Spelregels".
 2. Naam (text).
 3. Spelers (multiselect with chips, search from 9 players), help line with the count, courts and how many rest.
-4. Jullie spelen op (choice of the four venues, "Banen" by default), Banen (number with step buttons, labelled with the chosen venue), Rondes (number with step buttons), Punten per wedstrijd (choice of 16, 21, 24, 32). Two columns from 768px, one below.
-5. Error.
-6. "Annuleren", "Toernooi starten".
+4. Teams (choice of three ways, "Wisselende partners" by default), with a help line that explains the chosen way.
+5. Team picker, only with "Vaste teams, zelf gekozen" and an even number of at least four players: per team a group "Team {team}" with two dropdowns that list all chosen players. The players start two by two in the order they were chosen. Choosing a player in a field swaps that player with the one who was there, so every player is always in exactly one team. Two teams side by side from 768px, one below.
+6. Jullie spelen op (choice of the four venues, "Banen" by default), Banen (number with step buttons, labelled with the chosen venue), Rondes (number with step buttons), Telling (choice of the presets and "Zelf instellen", "24 punten verdelen" by default). With "Zelf instellen" two more fields follow on their own row: Regel (choice of three) and Punten (number with step buttons, 4 to 99 when the points are shared and 1 to 99 for "eerste tot"; not shown for a free result). A help line under the choice says what the chosen scoring means: "Jullie spelen tot alle {points} punten verdeeld zijn. De twee uitslagen zijn samen {points}.", "Wie als eerste {points} punten heeft, wint de wedstrijd. De stand telt eerst de gewonnen wedstrijden." or "Elke uitslag kan, ook een gelijkspel. De stand telt eerst de gewonnen wedstrijden.". Two columns from 768px, one below.
+7. Error.
+8. "Annuleren", "Toernooi starten".
 
 **States:**
 
 - Fewer than four players in the app: no form; the empty state.
 - Fewer than four chosen: help "{count} van minimaal 4 spelers gekozen.", for example "2 van minimaal 4 spelers gekozen."; submit disabled.
 - No name: submit disabled; the field is marked required.
+- "Zelf instellen" with the points empty: help "Vul een aantal punten in van {min} tot {max}."; submit disabled.
+- Fixed teams with an odd number of players: help "{players} spelers gekozen."; below Teams a warning on a white, outlined sticker with the warning icon, announced politely: "Vaste teams zijn met een even aantal spelers. Kies een speler erbij of haal er een weg."; no team picker; submit disabled.
+- Rondes follows the choice until the user sets it: with fixed teams it is the number of rounds in which every team plays every other team, at most 40.
 - One court possible: Banen disabled.
 - Resting: help "{players} spelers op {courts} baan/banen: " followed by "iedereen speelt elke ronde.", "elke ronde rust 1 speler." or "elke ronde rusten {resting} spelers."
 - Resting, one court, for example: "4 spelers op 1 baan: iedereen speelt elke ronde.", "5 spelers op 1 baan: elke ronde rust 1 speler." or "6 spelers op 1 baan: elke ronde rusten 2 spelers."
@@ -615,7 +634,7 @@ The phone order applies in every tournament state (user decision). Render the st
 
 **Pattern:** none (text)
 
-**Purpose:** Explain how an Americano works.
+**Purpose:** Explain how a tournament works, with rotating partners and with fixed teams.
 
 **Entry points:** "Spelregels" on the ranking and tournament pages.
 
@@ -624,13 +643,13 @@ The phone order applies in every tournament state (user decision). Render the st
 | Text        | Final copy                       |
 | ----------- | -------------------------------- |
 | Title       | "Spelregels toernooien \| Blaco" |
-| Heading     | "Het Americano-toernooi"         |
+| Heading     | "Zo werkt een toernooi"          |
 | Intro       | none                             |
 | Empty state | none: static text                |
 
 **Content blocks (in order):**
 
-1. `h1` "Het Americano-toernooi" on the page colour as the page header, without page links.
+1. `h1` "Zo werkt een toernooi" on the page colour as the page header, without page links.
 2. The MDX text, unchanged, on a white sheet at a readable line length.
 
 **States:**

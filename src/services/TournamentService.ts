@@ -14,16 +14,32 @@ import {
   maxCourts,
 } from '@blaco/domain/americano';
 import {
+  TEAM_SIZE,
+  TFormat,
+  drawTeams,
+  generateTeamSchedule,
+  isFormat,
+  isTeamDivision,
+} from '@blaco/domain/fixedTeams';
+import {
+  IScoring,
+  MAX_SCORE,
+  POINT_LIMITS,
+  TScoring,
+  isResult,
+  isScoring,
+  isScoringPoints,
+  ranksByWins,
+} from '@blaco/domain/scoring';
+import {
   IStanding,
+  TStandingsOrder,
   computeStandings,
-  isValidScore,
 } from '@blaco/domain/standings';
 import { TVenue, VENUES, isVenue } from '@blaco/domain/venue';
+import { formatCount } from '@blaco/utils/formatCount';
 import { IPlayer } from './PlayerService';
 import { NotFoundError, ValidationError } from './errors';
-
-export const MIN_POINTS_PER_MATCH = 4;
-export const MAX_POINTS_PER_MATCH = 99;
 
 export type TTournamentStatus = 'planned' | 'active' | 'finished';
 
@@ -54,15 +70,30 @@ export interface IRound {
 
 export interface IPlayerStanding extends IStanding {
   name: string;
+  /**
+   * With fixed teams a row is a team: these are its players, `name` joins
+   * their names and `playerId` is the number of the team.
+   */
+  members?: IPlayer[];
 }
 
 export interface ITournamentDetail extends ITournamentSummary {
+  /** How a match is scored. `pointsPerMatch` is its total or target. */
+  scoring: TScoring;
   pointsPerMatch: number;
   courts: number;
   venue: TVenue;
+  format: TFormat;
   rounds: IRound[];
   standings: IPlayerStanding[];
 }
+
+const WRONG_RESULT: Record<TScoring, (_points: number) => string> = {
+  TOTAL: (points) => `Vul hele getallen in. Samen moeten ze ${points} zijn.`,
+  FIRST_TO: (points) =>
+    `Een wedstrijd is klaar bij ${formatCount(points, 'punt', 'punten')}. Geef de winnaar ${formatCount(points, 'punt', 'punten')} en de ander minder.`,
+  FREE: () => `Vul hele getallen van 0 tot ${MAX_SCORE} in.`,
+};
 
 export async function listTournaments(): Promise<ITournamentSummary[]> {
   const tournaments = await getTournaments();
@@ -97,8 +128,17 @@ export async function getTournamentDetail(
 export async function createTournament(
   input: unknown,
 ): Promise<{ id: number }> {
-  const { name, playerIds, courts, venue, rounds, pointsPerMatch } =
+  const { name, playerIds, courts, venue, format, rounds, scoring } =
     parseTournamentInput(input);
+  const data = {
+    name,
+    courts,
+    venue,
+    format,
+    scoring: scoring.scoring,
+    points_per_match: scoring.points,
+  };
+  const chosenTeams = (input as { teams?: unknown }).teams;
 
   const players = await getPlayersById(playerIds);
   if (players.length !== playerIds.length) {
@@ -107,11 +147,29 @@ export async function createTournament(
     );
   }
 
-  const schedule = generateSchedule(playerIds, courts, rounds);
+  if (format === 'AMERICANO') {
+    const tournament = await insertTournament(
+      data,
+      playerIds,
+      generateSchedule(playerIds, courts, rounds),
+    );
+
+    return { id: tournament.id };
+  }
+
+  // Teams that the form sends were picked by hand; without them the app draws.
+  if (chosenTeams !== undefined && !isTeamDivision(playerIds, chosenTeams)) {
+    throw new ValidationError(
+      'De teams kloppen niet met de gekozen spelers. Herlaad de pagina en kies opnieuw.',
+    );
+  }
+  const teams = chosenTeams ?? drawTeams(playerIds);
+
   const tournament = await insertTournament(
-    { name, courts, venue, points_per_match: pointsPerMatch },
+    data,
     playerIds,
-    schedule,
+    generateTeamSchedule(teams, courts, rounds),
+    teams,
   );
 
   return { id: tournament.id };
@@ -132,23 +190,29 @@ export async function recordScore(matchId: number, input: unknown) {
     return;
   }
 
-  const total = match.round.tournament.points_per_match;
+  const { scoring, points_per_match: points } = match.round.tournament;
   if (
     typeof scoreA !== 'number' ||
     typeof scoreB !== 'number' ||
-    !isValidScore(scoreA, scoreB, total)
+    !isResult(scoreA, scoreB, { scoring, points })
   ) {
-    throw new ValidationError(
-      `Vul hele getallen in. Samen moeten ze ${total} zijn.`,
-    );
+    throw new ValidationError(WRONG_RESULT[scoring](points));
   }
 
   await updateMatchScore(matchId, scoreA, scoreB);
 }
 
 function parseTournamentInput(input: unknown) {
-  const { name, playerIds, courts, venue, rounds, pointsPerMatch } = (input ??
-    {}) as Record<string, unknown>;
+  const {
+    name,
+    playerIds,
+    courts,
+    venue,
+    format,
+    rounds,
+    scoring,
+    pointsPerMatch,
+  } = (input ?? {}) as Record<string, unknown>;
 
   const trimmedName = typeof name === 'string' ? name.trim() : '';
   if (!trimmedName) throw new ValidationError('Vul een naam in.');
@@ -180,6 +244,15 @@ function parseTournamentInput(input: unknown) {
     );
   }
 
+  if (!isFormat(format)) {
+    throw new ValidationError('Kies hoe de teams worden gemaakt.');
+  }
+  if (format === 'FIXED_TEAMS' && playerIds.length % TEAM_SIZE !== 0) {
+    throw new ValidationError(
+      'Vaste teams zijn met een even aantal spelers. Kies een speler erbij of haal er een weg.',
+    );
+  }
+
   if (!isVenue(venue)) {
     throw new ValidationError('Kies waarop jullie spelen.');
   }
@@ -198,26 +271,32 @@ function parseTournamentInput(input: unknown) {
       `Kies een aantal rondes van 1 tot ${MAX_ROUNDS}.`,
     );
   }
-  if (
-    !isIntegerBetween(
-      pointsPerMatch,
-      MIN_POINTS_PER_MATCH,
-      MAX_POINTS_PER_MATCH,
-    )
-  ) {
-    throw new ValidationError(
-      `Kies een aantal punten per wedstrijd van ${MIN_POINTS_PER_MATCH} tot ${MAX_POINTS_PER_MATCH}.`,
-    );
-  }
 
   return {
     name: trimmedName,
     playerIds,
     courts,
     venue,
+    format,
     rounds,
-    pointsPerMatch,
+    scoring: parseScoring(scoring, pointsPerMatch),
   };
+}
+
+function parseScoring(scoring: unknown, points: unknown): IScoring {
+  if (!isScoring(scoring)) {
+    throw new ValidationError('Kies hoe jullie de punten tellen.');
+  }
+  if (scoring === 'FREE') return { scoring, points: 0 };
+
+  if (!isScoringPoints(scoring, points)) {
+    const { min, max } = POINT_LIMITS[scoring];
+    throw new ValidationError(
+      `Kies een aantal punten per wedstrijd van ${min} tot ${max}.`,
+    );
+  }
+
+  return { scoring, points: points as number };
 }
 
 function isIntegerBetween(
@@ -281,15 +360,25 @@ function toTournamentDetail(
     (match) => match.scoreA !== null && match.scoreB !== null,
   ).length;
 
-  const standings = computeStandings(
-    players.map(({ id }) => id),
-    matches.map(({ sideA, sideB, scoreA, scoreB }) => ({
-      sideA: sideA.map(({ id }) => id),
-      sideB: sideB.map(({ id }) => id),
-      scoreA,
-      scoreB,
-    })),
-  ).map((standing) => ({ ...standing, name: names.get(standing.playerId)! }));
+  const order: TStandingsOrder = ranksByWins(tournament.scoring)
+    ? 'WINS'
+    : 'POINTS';
+  const standings =
+    tournament.format === 'FIXED_TEAMS'
+      ? toTeamStandings(tournament, players, matches, order)
+      : computeStandings(
+          players.map(({ id }) => id),
+          matches.map(({ sideA, sideB, scoreA, scoreB }) => ({
+            sideA: sideA.map(({ id }) => id),
+            sideB: sideB.map(({ id }) => id),
+            scoreA,
+            scoreB,
+          })),
+          order,
+        ).map((standing) => ({
+          ...standing,
+          name: names.get(standing.playerId)!,
+        }));
 
   return {
     id: tournament.id,
@@ -299,10 +388,51 @@ function toTournamentDetail(
     matchesPlayed,
     matchesTotal: matches.length,
     status: getStatus(matchesPlayed, matches.length),
+    scoring: tournament.scoring,
     pointsPerMatch: tournament.points_per_match,
     courts: tournament.courts,
     venue: tournament.venue,
+    format: tournament.format,
     rounds,
     standings,
   };
+}
+
+/**
+ * The standings of a tournament with fixed teams: one row per team. A side of
+ * a match is one team, so the first player of a side says which.
+ */
+function toTeamStandings(
+  tournament: TTournamentWithSchedule,
+  players: IPlayer[],
+  matches: IMatch[],
+  order: TStandingsOrder,
+): IPlayerStanding[] {
+  const teamOf = new Map(
+    tournament.players.map(({ player_id, team }) => [player_id, team ?? 0]),
+  );
+  const members = new Map<number, IPlayer[]>();
+  for (const player of players) {
+    const team = teamOf.get(player.id)!;
+    members.set(team, [...(members.get(team) ?? []), player]);
+  }
+
+  return computeStandings(
+    [...members.keys()].sort((a, b) => a - b),
+    matches.map(({ sideA, sideB, scoreA, scoreB }) => ({
+      sideA: [teamOf.get(sideA[0].id)!],
+      sideB: [teamOf.get(sideB[0].id)!],
+      scoreA,
+      scoreB,
+    })),
+    order,
+  ).map((standing) => {
+    const team = members.get(standing.playerId)!;
+
+    return {
+      ...standing,
+      name: team.map(({ name }) => name).join(' en '),
+      members: team,
+    };
+  });
 }

@@ -1,5 +1,6 @@
 import classNames from 'classnames/bind';
 import { MatchCard } from '@blaco/components/MatchCard';
+import type { IScoring } from '@blaco/domain/scoring';
 import type { TVenue } from '@blaco/domain/venue';
 import type { IRound } from '@blaco/services/TournamentService';
 import styles from './Round.module.css';
@@ -10,20 +11,14 @@ interface IProps {
   round: IRound;
   /** The round that is being played now. */
   isCurrent: boolean;
-  pointsPerMatch: number;
+  scoring: IScoring;
   /** What the matches are played on, for the word on the sticker. */
   venue: TVenue;
   onSaved: () => void;
 }
 
 /** One round of a tournament: a card per court and who rests. */
-export function Round({
-  round,
-  isCurrent,
-  pointsPerMatch,
-  venue,
-  onSaved,
-}: IProps) {
+export function Round({ round, isCurrent, scoring, venue, onSaved }: IProps) {
   return (
     <div className={cx(styles.base)}>
       <h3 className={cx(styles.heading, { current: isCurrent })}>
@@ -35,7 +30,7 @@ export function Round({
           <MatchCard
             key={match.id}
             match={match}
-            pointsPerMatch={pointsPerMatch}
+            scoring={scoring}
             venue={venue}
             onSaved={onSaved}
           />

@@ -40,10 +40,14 @@ model LadderMatch {
 model Tournament {
   id               Int                @id @default(autoincrement())
   name             String             @db.VarChar(255)
+  // The total to share or the number to reach; 0 when any result counts.
   points_per_match Int
+  scoring          Scoring            @default(TOTAL)
   courts           Int
   // What a match is played on, which names the "courts" on screen.
   venue            Venue              @default(COURT)
+  // How the sides are made: new partners each round, or fixed teams.
+  format           TournamentFormat   @default(AMERICANO)
   created_at       DateTime           @default(now())
   players          TournamentPlayer[]
   rounds           Round[]
@@ -54,6 +58,8 @@ model TournamentPlayer {
   tournament_id Int
   player        Player     @relation(fields: [player_id], references: [id])
   player_id     Int
+  // The number of the player's fixed team. An Americano has no teams.
+  team          Int?
 
   @@id([tournament_id, player_id])
 }
@@ -86,6 +92,17 @@ model MatchPlayer {
   side      Side
 
   @@id([match_id, player_id])
+}
+
+enum Scoring {
+  TOTAL
+  FIRST_TO
+  FREE
+}
+
+enum TournamentFormat {
+  AMERICANO
+  FIXED_TEAMS
 }
 
 enum Venue {
