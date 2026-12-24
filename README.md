@@ -1,10 +1,10 @@
 # Blaco
 
-Brainstud's competition tracker, with two modes.
+Brainstud's competition tracker, for any sport or game. It has two formats.
 
-**Padel** runs Americano tournaments: every round you play with a different partner, and the points your side scores count for you. The app makes the schedule, takes the scores and keeps a ranking over all tournaments.
+**Tournaments** are Americano tournaments: every round you play with a different partner, and the points your side scores count for you. The app makes the schedule, takes the scores and keeps a ranking over all tournaments.
 
-**Ladder** is the foosball ladder competition: you challenge someone on the level above, and take their place when you win.
+**Ladder** is the ladder competition: you challenge someone on the level above, and take their place when you win.
 
 ## Setup
 

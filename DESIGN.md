@@ -23,7 +23,7 @@ A scoreboard that looks like a book of sticker sheets. Every tab has its own fla
 | Spelers    | `/players`                                                              | Yellow      |
 | none       | 404                                                                     | Neutral     |
 
-Colour says which page you are on. It does not say which sport: the ranking and a tournament are both padel and have different colours.
+Colour says which page you are on. It does not say which format: the ranking and a tournament both belong to the tournaments and have different colours.
 
 ## Signature move
 

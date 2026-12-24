@@ -57,7 +57,7 @@ export default function TournamentsPage({
             label: 'Start het eerste toernooi',
           }}
         >
-          De banen zijn nog leeg.
+          Het speelschema is nog leeg.
         </EmptyState>
       )}
     </>

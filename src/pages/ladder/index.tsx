@@ -49,7 +49,7 @@ export default function LadderPage({
 }
 
 function describeLadder(playersPerLevel: Record<number, ILadderPlayer[]>) {
-  const question = 'Wie is de baas van de voetbaltafel?';
+  const question = 'Wie is de beste van kantoor?';
   const used = Object.keys(playersPerLevel).map(Number);
 
   if (used.length === 0) return question;

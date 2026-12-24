@@ -1,5 +1,5 @@
 /**
- * The foosball ladder: players stand on levels, with level 1 at the top. A
+ * The ladder: players stand on levels, with level 1 at the top. A
  * challenger plays someone higher up, and takes their place by winning.
  */
 
@@ -36,7 +36,7 @@ export function getDefenders<T extends ILadderPlayer>(
   return [];
 }
 
-/** A match ends when one side reaches 10 goals: the other side has fewer. */
+/** A match ends when one side reaches 10 points: the other side has fewer. */
 export function isFinishedScore(
   scoreChallenger: number,
   scoreDefender: number,

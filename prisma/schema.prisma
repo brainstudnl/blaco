@@ -14,7 +14,7 @@ model Player {
   tournaments TournamentPlayer[]
   matches     MatchPlayer[]
 
-  // The foosball ladder: 1 is the top rung, new players start at the bottom.
+  // The ladder: 1 is the top rung, new players start at the bottom.
   level              Int           @default(10)
   challenger_matches LadderMatch[] @relation("challenger")
   defender_matches   LadderMatch[] @relation("defender")
