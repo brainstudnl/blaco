@@ -322,6 +322,7 @@ function PlayerDropdown({
       placeholder="Kies een speler"
       filter={players.length > 5}
       resetFilterOnHide
+      checkmark
       filterPlaceholder="Zoek op naam"
       pt={{
         input: inputProps,

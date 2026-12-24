@@ -65,9 +65,14 @@
   max-width: 100%;
   /* Room for the lower half of the number. */
   margin-top: var(--space-5);
+  font-size: var(--text-sm);
   font-weight: var(--weight-strong);
   line-height: var(--leading-snug);
   text-align: center;
   overflow-wrap: anywhere;
-  hyphens: auto;
+  hyphens: manual;
+}
+
+.level-1 .name {
+  font-size: var(--text-base);
 }

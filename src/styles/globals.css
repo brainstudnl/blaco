@@ -18,8 +18,8 @@ html {
 html body {
   margin: 0;
   padding: 0;
-  color: var(--text);
-  background: var(--background);
+  color: var(--page-text);
+  background: var(--page);
   font-family: var(--font);
   font-size: var(--text-base);
   font-weight: var(--weight-body);
@@ -101,10 +101,9 @@ h2 {
 h2::before {
   content: '';
   flex: none;
-  width: 0.75em;
-  height: 0.75em;
-  background: var(--accent-solid);
-  border: var(--outline-width) solid var(--outline);
+  width: 0.625em;
+  height: 0.625em;
+  background: var(--page-text);
   border-radius: var(--radius-full);
 }
 

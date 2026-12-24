@@ -33,14 +33,23 @@ const formatAverage = (row: IRow) =>
 const formatDifference = (row: IRow) =>
   row.difference > 0 ? `+${row.difference}` : `${row.difference}`;
 
-/** A medal is for the top three, once they have played. Ties share it. */
-function renderRank({ rank, played }: IRow) {
-  const hasMedal = played > 0 && (rank === 1 || rank === 2 || rank === 3);
+/**
+ * The medal, and with it the colour of the row, is for the top three once they
+ * have played. Ties share it.
+ */
+function getMedal({ rank, played }: IRow) {
+  if (played === 0) return null;
+
+  return rank === 1 || rank === 2 || rank === 3 ? rank : null;
+}
+
+function renderRank(row: IRow) {
+  const medal = getMedal(row);
 
   return (
     <span className={cx(styles.rankValue)}>
-      <span className={cx(styles.rankNumber)}>{rank}</span>
-      {hasMedal ? <Medal rank={rank} /> : null}
+      <span className={cx(styles.rankNumber)}>{row.rank}</span>
+      {medal ? <Medal rank={medal} /> : null}
     </span>
   );
 }
@@ -73,7 +82,16 @@ export function StandingsTable({ standings, overall = false }: IProps) {
   const wide = cells(styles.number, styles.wide);
 
   return (
-    <DataTable value={standings} dataKey="playerId" className={cx(styles.base)}>
+    <DataTable
+      value={standings}
+      dataKey="playerId"
+      className={cx(styles.base)}
+      rowClassName={(row: IRow) => {
+        const medal = getMedal(row);
+
+        return medal ? cx(`medal${medal}`) : '';
+      }}
+    >
       <Column
         header={
           <>

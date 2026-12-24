@@ -22,10 +22,33 @@
 }
 
 .court {
-  font-size: var(--text-xs);
-  font-weight: var(--weight-heavy);
-  letter-spacing: var(--tracking-caps);
-  text-transform: uppercase;
+  padding: var(--space-1) var(--space-3);
+  color: var(--court-text);
+  background: var(--court-color);
+  border: var(--outline-thin) solid var(--outline);
+  border-radius: var(--radius-full);
+  font-size: var(--text-base);
+  font-variant-numeric: tabular-nums;
+  font-weight: var(--weight-black);
+  letter-spacing: var(--tracking-tight);
+  line-height: var(--leading-snug);
+  transform: rotate(-4deg);
+}
+
+.court1 {
+  --court-color: var(--court-1);
+}
+
+.court2 {
+  --court-color: var(--court-2);
+}
+
+.court3 {
+  --court-color: var(--court-3);
+}
+
+.court4 {
+  --court-color: var(--court-4);
 }
 
 /* On a phone each pair has its own row, with its score to the right. */
@@ -67,15 +90,17 @@
   font-weight: var(--weight-black);
 }
 
-.message {
+.base .message {
   margin-top: var(--space-3);
+  color: var(--text-error);
 }
 
 .actions {
   display: flex;
   margin-top: var(--space-4);
-  /* Room for the shadow of the button. */
-  padding: 0 var(--shadow-offset) var(--shadow-offset) 0;
+  /* Room for the shadow of the main button. */
+  padding: 0 calc(var(--shadow-offset) + var(--shadow-gap))
+    calc(var(--shadow-offset) + var(--shadow-gap)) 0;
 }
 
 .actions > * {

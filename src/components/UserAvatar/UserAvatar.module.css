@@ -15,7 +15,7 @@
   height: 100%;
   overflow: hidden;
   color: var(--text);
-  background: var(--accent-subtle);
+  background: var(--surface);
   border: var(--outline-thin) solid var(--outline);
   border-radius: var(--radius-full);
   font-weight: var(--weight-heavy);
@@ -66,8 +66,8 @@
 
 /* Only the player on level 1 is this large. */
 .xlarge .circle {
-  color: var(--accent-on-solid);
-  background: var(--accent-solid);
+  color: var(--on-strong);
+  background: var(--strong);
 }
 
 @media (min-width: 768px) {

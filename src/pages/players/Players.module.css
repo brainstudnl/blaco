@@ -8,8 +8,9 @@
 .row {
   display: flex;
   gap: var(--space-3);
-  /* Room for the shadow of the button. */
-  padding: 0 var(--shadow-offset) var(--shadow-offset) 0;
+  /* Room for the shadow of the main button. */
+  padding: 0 calc(var(--shadow-offset) + var(--shadow-gap))
+    calc(var(--shadow-offset) + var(--shadow-gap)) 0;
 }
 
 .row input {

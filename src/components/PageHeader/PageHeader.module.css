@@ -8,7 +8,7 @@
 
 .intro {
   margin-top: var(--space-2);
-  color: var(--text-secondary);
+  color: var(--page-text-quiet);
 }
 
 .links {

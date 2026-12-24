@@ -41,7 +41,12 @@ export function MatchCard({ match, pointsPerMatch, onSaved }: IProps) {
       aria-label={`Baan ${match.court}: ${sides[0].names} tegen ${sides[1].names}`}
     >
       <div className={cx(styles.top)}>
-        <span className={cx(styles.court)}>Baan {match.court}</span>
+        {/* Four colours that repeat, so a court keeps its colour. */}
+        <span
+          className={cx(styles.court, `court${((match.court - 1) % 4) + 1}`)}
+        >
+          Baan {match.court}
+        </span>
         <SaveState isChanged={entry.isChanged} isStored={isStored} />
       </div>
 

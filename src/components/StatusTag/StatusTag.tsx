@@ -14,9 +14,11 @@ const STATUSES: Record<TTournamentStatus, { label: string; icon: string }> = {
 
 interface IProps {
   status: TTournamentStatus;
+  /** The tag sits straight on the page colour, not in a card. */
+  onPage?: boolean;
 }
 
-export function StatusTag({ status }: IProps) {
+export function StatusTag({ status, onPage }: IProps) {
   const { label, icon } = STATUSES[status];
-  return <Tag value={label} icon={icon} className={cx(status)} />;
+  return <Tag value={label} icon={icon} className={cx(status, { onPage })} />;
 }

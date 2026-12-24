@@ -13,6 +13,18 @@
   margin-bottom: var(--space-4);
 }
 
+.sheet {
+  padding: var(--space-4);
+  color: var(--text);
+  background: var(--surface);
+  border: var(--outline-width) solid var(--outline);
+  border-radius: var(--radius-lg);
+}
+
+.sheet > :last-child {
+  margin-bottom: 0;
+}
+
 .base ul,
 .base ol {
   padding-left: var(--space-5);
@@ -20,4 +32,10 @@
 
 .base li {
   margin-bottom: var(--space-2);
+}
+
+@media (min-width: 768px) {
+  .sheet {
+    padding: var(--space-5);
+  }
 }

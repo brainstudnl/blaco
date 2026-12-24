@@ -1,6 +1,6 @@
 # JOURNEY: Blaco
 
-The structure of the app: who uses it, how it is organised and what each page contains. Colour, type, shape and the other visual values are set in DESIGN.md (locked on 2026-12-23). All Dutch interface text in this file is final. A word in braces, such as `{points}`, is filled in by the app; the examples show real values.
+The structure of the app: who uses it, how it is organised and what each page contains. Colour, type, shape and the other visual values are set in DESIGN.md, which is locked. All Dutch interface text in this file is final. A word in braces, such as `{points}`, is filled in by the app; the examples show real values.
 
 There is no user research. Everything about users and their behaviour is an **assumption** based on the research doc (`.design-foundations/research/2026-12-23-padel-ui-restyle.md`), unless it says it is a user decision.
 
@@ -17,35 +17,35 @@ The job is practical (keep score) and social (playful competition between collea
 
 ## IA
 
-One app with two sport sections and one shared page. The structure is flat: four links in the header, at most two levels below them.
+One app for two sports, with a shared list of players. Every tab has its own page colour, which says which page you are on, not which sport (see DESIGN.md). The structure is flat: four links in the header, at most two levels below them.
 
 ```
 Blaco
-├── Ranglijst            /                        padel
-│   (Spelregels          /rules                   padel)
-├── Toernooien           /tournaments             padel
-│   ├── Tournament       /tournaments/[id]        padel
-│   └── Nieuw toernooi   /tournaments/create      padel
-├── Ladder               /ladder                  foosball
-│   ├── Matches          /ladder/matches          foosball
-│   │   └── Register     /ladder/matches/create   foosball
-│   └── Spelregels       /ladder/rules            foosball
-└── Spelers              /players                 neutral
+├── Ranglijst            /                        mint
+│   (Spelregels          /rules                   blue)
+├── Toernooien           /tournaments             blue
+│   ├── Tournament       /tournaments/[id]        blue
+│   └── Nieuw toernooi   /tournaments/create      blue
+├── Ladder               /ladder                  pink
+│   ├── Matches          /ladder/matches          pink
+│   │   └── Register     /ladder/matches/create   pink
+│   └── Spelregels       /ladder/rules            pink
+└── Spelers              /players                 yellow
 ```
 
-| Route                    | Section  | Active header link | Header action         | Pattern                      | Page links in the page header       |
-| ------------------------ | -------- | ------------------ | --------------------- | ---------------------------- | ----------------------------------- |
-| `/`                      | padel    | Ranglijst          | Nieuw toernooi        | ranked table                 | Bekijk de toernooien, Spelregels    |
-| `/tournaments`           | padel    | Toernooien         | Nieuw toernooi        | card list                    | Spelregels                          |
-| `/tournaments/[id]`      | padel    | Toernooien         | Nieuw toernooi        | ranked table and match cards | Spelregels                          |
-| `/tournaments/create`    | padel    | Toernooien         | Nieuw toernooi        | none (form)                  | Spelregels                          |
-| `/rules`                 | padel    | none               | Nieuw toernooi        | none (text)                  | none                                |
-| `/players`               | neutral  | Spelers            | Nieuw toernooi        | card list                    | none                                |
-| `/ladder`                | foosball | Ladder             | Wedstrijd registreren | ladder levels (exception)    | Gespeelde wedstrijden, Spelregels   |
-| `/ladder/matches`        | foosball | Ladder             | Wedstrijd registreren | card list                    | Spelregels                          |
-| `/ladder/matches/create` | foosball | Ladder             | Wedstrijd registreren | none (form)                  | Spelregels                          |
-| `/ladder/rules`          | foosball | Ladder             | Wedstrijd registreren | none (text)                  | none                                |
-| 404                      | neutral  | none               | Nieuw toernooi        | none                         | none (the default page has no slot) |
+| Route                    | Page colour | Active header link | Header action         | Pattern                      | Page links in the page header       |
+| ------------------------ | ----------- | ------------------ | --------------------- | ---------------------------- | ----------------------------------- |
+| `/`                      | mint        | Ranglijst          | Nieuw toernooi        | ranked table                 | Bekijk de toernooien, Spelregels    |
+| `/tournaments`           | blue        | Toernooien         | Nieuw toernooi        | card list                    | Spelregels                          |
+| `/tournaments/[id]`      | blue        | Toernooien         | Nieuw toernooi        | ranked table and match cards | Spelregels                          |
+| `/tournaments/create`    | blue        | Toernooien         | Nieuw toernooi        | none (form)                  | Spelregels                          |
+| `/rules`                 | blue        | none               | Nieuw toernooi        | none (text)                  | none                                |
+| `/players`               | yellow      | Spelers            | Nieuw toernooi        | card list                    | none                                |
+| `/ladder`                | pink        | Ladder             | Wedstrijd registreren | ladder levels (exception)    | Gespeelde wedstrijden, Spelregels   |
+| `/ladder/matches`        | pink        | Ladder             | Wedstrijd registreren | card list                    | Spelregels                          |
+| `/ladder/matches/create` | pink        | Ladder             | Wedstrijd registreren | none (form)                  | Spelregels                          |
+| `/ladder/rules`          | pink        | Ladder             | Wedstrijd registreren | none (text)                  | none                                |
+| 404                      | neutral     | none               | Nieuw toernooi        | none                         | none (the default page has no slot) |
 
 ## Shared rules
 
@@ -56,7 +56,7 @@ Blaco
 | Phone   | below 768px  | Match cards stack per side, tables use the compact columns, rounds before standings, two-row header that scrolls away, forms in one column |
 | Desktop | 768px and up | One-row match cards, all table columns, standings before rounds, one-row header that stays fixed, forms in columns                         |
 
-There is one breakpoint, at 768px. Everything switches there. (The styled sample in `mocks/` still switches its table and cards at 640px; this file and DESIGN.md are leading.)
+There is one breakpoint, at 768px. Everything switches there.
 
 The phone leads (user decision). Content is at most 768px wide including 16px side padding. No page scrolls sideways at 320px.
 
@@ -243,11 +243,11 @@ Every button, input, standalone link and overlay option is at least 44px high **
 
 ### Shared header
 
-Neutral on every page. It holds, in this code order:
+White on every page. It holds, in this code order:
 
 1. **App name** "Blaco", a link to `/`. Plain text, heavy weight, never wraps.
 2. **Action button**: "Wedstrijd registreren" (to `/ladder/matches/create`) under `/ladder`, otherwise "Nieuw toernooi" (to `/tournaments/create`).
-3. **Navigation** (`nav`, name "Hoofdmenu"): Ranglijst, Toernooien, Ladder, Spelers. The current link has `aria-current="page"` and a bar under it, so colour is not the only signal. Each label stays on one line.
+3. **Navigation** (`nav`, name "Hoofdmenu"): Ranglijst, Toernooien, Ladder, Spelers. The current link has `aria-current="page"`, a heavier weight and a black bar under it, so the page colour is not the only signal. Each label stays on one line.
 
 The action goes to a page, so it is a link styled as a button.
 
@@ -278,7 +278,7 @@ Under the shared header, left-aligned, on every page. In code order:
 
 1. `h1`, one per page. It follows the name rule, so a long name cannot push the page wider.
 2. Intro or meta line, where the page has one.
-3. Page links, each a 44px target with an underline: the section link if any, then **Spelregels** (`/rules` on padel pages, `/ladder/rules` on foosball pages).
+3. Page links, each a 44px target with an underline: the link to a related page if any, then **Spelregels** (`/rules` on the ranking and tournament pages, `/ladder/rules` on the ladder pages).
 
 **At 360px** everything stacks:
 
@@ -303,9 +303,9 @@ The code order is the same at every width: `h1`, meta, links.
 
 One list pattern for tournaments, players and ladder matches.
 
-- A `ul`; each item is one card with the same outline, radius and padding.
+- A `ul`; each item is one white card with the same outline, radius and padding.
 - One column. `/players` uses two or more columns from 768px.
-- A card that is a link is one target as a whole and shows a chevron at the right. A card that is not a link has no chevron.
+- A card that is a link is one target as a whole and has a shadow and a chevron at the right. A card that is not a link has neither.
 - Names follow the name rule: in full, no ellipsis.
 
 ### Ranked table
@@ -313,12 +313,13 @@ One list pattern for tournaments, players and ladder matches.
 One table pattern (`StandingsTable`) for the ranking and a tournament.
 
 - Rank is always a readable number. A medal sits next to the number for ranks 1 to 3, **only for players with at least one played match**. Tied players share rank and medal, so there can be more than three medals. The medal has a text alternative or is decorative next to the number.
+- The table is a white box with an outline. The rows that have a medal are gold, silver or bronze, under the same rule as the medal; the medal in them is white with a black ribbon.
 - Points are the heaviest text in the row. All numbers use tabular figures.
-- Names take at most two lines, then an ellipsis; long words break inside those lines. From 768px the table is at most 736px wide. On the ranking, with all columns and 8px cell padding on the number columns, this leaves about 120px for the name next to the avatar, so a name of 40 characters or more can be cut there.
+- Names take at most two lines, then an ellipsis; long words break inside those lines. From 768px the table is at most 736px wide. With the cell padding and column widths from DESIGN.md, this leaves 139px for the name next to the avatar on the ranking and 238px on a tournament. A wide name of about 30 characters can therefore be cut on the ranking.
 
 **Wide view (768px and up):** every column, none hidden: #, Speler (with avatar), Toernooien (ranking only), Gespeeld, Gewonnen, Saldo, Gemiddeld, Punten.
 
-**Compact view (below 768px):** three columns: #, Speler, Punten. No avatar. A second line under the name holds the counts, so the name gets 212px at 360px (172px at 320px), with the cell padding and column widths from DESIGN.md.
+**Compact view (below 768px):** three columns: #, Speler, Punten. No avatar. A second line under the name holds the counts, so the name gets 190px at 360px (150px at 320px), with the cell padding and column widths from DESIGN.md.
 
 The table below is about the compact view only. "Hidden" means hidden below 768px; the wide view shows all these columns.
 
@@ -337,6 +338,7 @@ Second line on the tournament page: `{played} gespeeld · {wins} gewonnen · sal
 "Gepland", "Bezig" or "Afgerond". It is a label, not a control:
 
 - word plus a small icon of a different shape per status, so colour is not needed;
+- a pale fill inside a card, white straight on the page colour;
 - flat: no control outline, no shadow, no hover, not focusable;
 - on the line with meta text, never in a row with links or buttons.
 
@@ -345,6 +347,8 @@ Second line on the tournament page: `{played} gespeeld · {wins} gewonnen · sal
 One `form` per match, named "Baan {court}: {names} tegen {names}" (keep the existing accessible name). Inputs keep the names "Punten van {names}".
 
 Code order: court and save state, side A names, score A, side B names, score B, hint, button, error.
+
+A white card. The court is a tilted sticker, "Baan {court}", in the colour of its court: blue, pink, green and violet for courts 1 to 4, repeating from court 5. The winning stored score is black with light numerals; while someone types, the box is white.
 
 **At 360px** (user decision: each pair on its own row, score to the right):
 
@@ -359,13 +363,12 @@ Code order: court and save state, side A names, score A, side B names, score B, 
 ```
 
 - Width budget at 360px: 360 − 32 page padding = 328px card; minus 6 outline and 24 card padding (12 per side) = 298px inside. The score column takes 64 plus a 12px gap, leaving 222px; minus the 25px avatar and its 8px gap, the name text gets **189px** (149px at 320px).
-- The 3px outline and 12px padding are the values for the new card; today's card has 1px and 16px.
 - Names follow the name rule: always in full, never cut off.
 - The button is full width.
 
 **At 768px and up:** one row, `names A | score A – score B | names B`, side B right-aligned, button at the right.
 
-**Save state.** Text plus icon, next to the court number, announced politely (`aria-live="polite"`):
+**Save state.** Text plus icon, at the right of the court sticker, announced politely (`aria-live="polite"`):
 
 | State                         | Label                                             | Button                                      |
 | ----------------------------- | ------------------------------------------------- | ------------------------------------------- |
@@ -431,7 +434,7 @@ Known limit: all rounds are listed in order, so later rounds need more scrolling
 
 ### `/` Ranking
 
-**Section:** padel
+**Page colour:** mint
 
 **Pattern:** ranked table
 
@@ -451,12 +454,12 @@ Known limit: all rounds are listed in order, so later rounds need more scrolling
 **Content blocks (in order):**
 
 1. Page header: `h1`, intro, page links "Bekijk de toernooien" and "Spelregels".
-2. Ranked table with everyone who played at least one match.
+2. Ranked table with everyone who played at least one match, with gold, silver and bronze rows for the medal ranks.
 
 **States:**
 
-- Default: ranked rows, medals for ranks 1 to 3.
-- Empty: the empty state text, inside the table area.
+- Default: ranked rows, medals and medal rows for ranks 1 to 3.
+- Empty: the empty state text, straight on the page instead of the table.
 - Loading and error: see the shared rules.
 - Success: not applicable.
 
@@ -466,7 +469,7 @@ Known limit: all rounds are listed in order, so later rounds need more scrolling
 
 ### `/tournaments` Tournament list
 
-**Section:** padel
+**Page colour:** blue
 
 **Pattern:** card list (linked cards)
 
@@ -501,7 +504,7 @@ Known limit: all rounds are listed in order, so later rounds need more scrolling
 
 ### `/tournaments/[id]` Tournament
 
-**Section:** padel
+**Page colour:** blue
 
 **Pattern:** ranked table and match cards
 
@@ -535,9 +538,9 @@ The phone order applies in every tournament state (user decision). Render the st
 
 **States:**
 
-- Planned (no score): every card "Nog geen uitslag". Standings list all players at rank 1 with 0 points; no medals.
-- Bezig: the first round with a match without a score is marked "Nu" next to its heading, in text.
-- Afgerond: no "Nu" mark; medals on the top three.
+- Planned (no score): every card "Nog geen uitslag". Standings list all players at rank 1 with 0 points; no medals and no medal rows.
+- Bezig: the first round with a match without a score is marked "Nu" next to its heading: a black sticker with the word, and a thicker line after the heading.
+- Afgerond: no "Nu" mark; medals and medal rows for the top three.
 - Odd numbers: "Rust:" lists every resting name and wraps.
 - Match card states: see "Match card".
 - Unsaved input on one card survives saving another.
@@ -549,7 +552,7 @@ The phone order applies in every tournament state (user decision). Render the st
 
 ### `/tournaments/create` New tournament
 
-**Section:** padel
+**Page colour:** blue
 
 **Pattern:** none (form)
 
@@ -598,27 +601,27 @@ The phone order applies in every tournament state (user decision). Render the st
 
 ### `/rules` Padel rules
 
-**Section:** padel
+**Page colour:** blue
 
 **Pattern:** none (text)
 
 **Purpose:** Explain how an Americano works.
 
-**Entry points:** "Spelregels" on padel pages.
+**Entry points:** "Spelregels" on the ranking and tournament pages.
 
 **Copy:**
 
-| Text        | Final copy                            |
-| ----------- | ------------------------------------- |
-| Title       | "Spelregels padel \| Blaco"           |
-| Heading     | "Padel Americano" (from the MDX file) |
-| Intro       | none                                  |
-| Empty state | none: static text                     |
+| Text        | Final copy                  |
+| ----------- | --------------------------- |
+| Title       | "Spelregels padel \| Blaco" |
+| Heading     | "Padel Americano"           |
+| Intro       | none                        |
+| Empty state | none: static text           |
 
 **Content blocks (in order):**
 
-1. `h1` "Padel Americano" (from the MDX file) as the page header, without page links.
-2. The MDX text, unchanged, at a readable line length.
+1. `h1` "Padel Americano" on the page colour as the page header, without page links.
+2. The MDX text, unchanged, on a white sheet at a readable line length.
 
 **States:**
 
@@ -630,7 +633,7 @@ The phone order applies in every tournament state (user decision). Render the st
 
 ### `/players` Players
 
-**Section:** neutral
+**Page colour:** yellow
 
 **Pattern:** card list (cards without link)
 
@@ -665,11 +668,11 @@ The phone order applies in every tournament state (user decision). Render the st
 
 **Primary action:** "Toevoegen".
 
-**Exit:** header. "Nieuw toernooi" stays in neutral styling.
+**Exit:** header.
 
 ### `/ladder` Foosball ladder
 
-**Section:** foosball
+**Page colour:** pink
 
 **Pattern:** ladder levels. This is the one exception to the list and table patterns: the pyramid is the content.
 
@@ -691,9 +694,9 @@ The phone order applies in every tournament state (user decision). Render the st
 **Content blocks (in order):**
 
 1. Page header: `h1` (left-aligned), intro, page links "Gespeelde wedstrijden" and "Spelregels".
-2. Levels 1 to 10, top to bottom; empty levels are skipped. Each level is a centred, wrapping row of players: avatar, level number, full name. Level 1 is larger and has the crown.
+2. Levels 1 to 10, top to bottom; empty levels are skipped. Each level is a centred, wrapping row of players: white circle, level number, full name. Level 1 is larger, has a black circle and the crown. The number badges of levels 1 to 3 are gold, silver and bronze.
 
-Each player is a column of fixed width: **96px** for levels 2 to 10 with a **75px** avatar, **128px** for level 1 with a **100px** avatar. The name sits under the avatar, centred, at 16px, and follows the name rule. Columns are 8px apart, rows 16px.
+Each player is a column of fixed width: **96px** for levels 2 to 10 with a **75px** avatar, **128px** for level 1 with a **100px** avatar. The name sits under the avatar, centred, at 14px (16px on level 1), without automatic hyphenation, and follows the name rule. Columns are 8px apart, the rows of one level 16px and two levels 32px.
 
 So a row holds **3 players at 360px** (3 × 96 + 16 = 304 of 328px) and **2 at 320px** (needs 304 of 288px for three), 5 at 640px and 7 from 768px.
 
@@ -710,7 +713,7 @@ So a row holds **3 players at 360px** (3 × 96 + 16 = 304 of 328px) and **2 at 3
 
 ### `/ladder/matches` Played matches
 
-**Section:** foosball
+**Page colour:** pink
 
 **Pattern:** card list (cards without link). Today this page is a table whose only header is its title, without column headings. The card list replaces that table, and the title moves to the `h1`.
 
@@ -745,7 +748,7 @@ So a row holds **3 players at 360px** (3 × 96 + 16 = 304 of 328px) and **2 at 3
 
 ### `/ladder/matches/create` Register a match
 
-**Section:** foosball
+**Page colour:** pink
 
 **Pattern:** none (form)
 
@@ -799,27 +802,27 @@ Two columns from 768px (groups side by side), one below. Each label is linked to
 
 ### `/ladder/rules` Ladder rules
 
-**Section:** foosball
+**Page colour:** pink
 
 **Pattern:** none (text)
 
 **Purpose:** Explain how the ladder competition works.
 
-**Entry points:** "Spelregels" on foosball pages.
+**Entry points:** "Spelregels" on the ladder pages.
 
 **Copy:**
 
-| Text        | Final copy                                |
-| ----------- | ----------------------------------------- |
-| Title       | "Spelregels ladder \| Blaco"              |
-| Heading     | "De laddercompetitie" (from the MDX file) |
-| Intro       | none                                      |
-| Empty state | none: static text                         |
+| Text        | Final copy                   |
+| ----------- | ---------------------------- |
+| Title       | "Spelregels ladder \| Blaco" |
+| Heading     | "De laddercompetitie"        |
+| Intro       | none                         |
+| Empty state | none: static text            |
 
 **Content blocks (in order):**
 
-1. `h1` "De laddercompetitie" (from the MDX file) as the page header, without page links.
-2. The MDX text, unchanged.
+1. `h1` "De laddercompetitie" on the page colour as the page header, without page links.
+2. The MDX text, unchanged, on a white sheet.
 
 **States:**
 
@@ -831,6 +834,6 @@ Two columns from 768px (groups side by side), one below. Each label is linked to
 
 ### 404 (not one of the ten pages)
 
-The default Next.js 404 page stays, under the shared header with "Nieuw toernooi" in neutral styling and no rules link. Its text is English. No custom page is added.
+The default Next.js 404 page stays, under the shared header with "Nieuw toernooi" and no rules link, on the neutral page colour. Its text is English. No custom page is added.
 
-It prints its own inline `<style>` with `body{color:#000;background:#fff}` and, for dark mode, `body{color:#fff;background:#000}`. That style comes after the global stylesheet, so a plain `body` rule there loses. Override it in `globals.css` with the more specific selector `html body { color: …; background: … }` (the ink and base tokens), which wins in both colour schemes. Also set `html .next-error-h1` to the ink colour for its divider line. No `!important` needed.
+It prints its own inline `<style>` with `body{color:#000;background:#fff}` and, for dark mode, `body{color:#fff;background:#000}`. That style comes after the global stylesheet, so a plain `body` rule there loses. Override it in `globals.css` with the more specific selector `html body { color: …; background: … }` (`--page-text` and `--page`), which wins in both colour schemes. Also set `html .next-error-h1` to the ink colour for its divider line. No `!important` needed.

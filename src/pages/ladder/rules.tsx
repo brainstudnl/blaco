@@ -8,7 +8,7 @@ export default function LadderRulesPage() {
       <Head>
         <title>Spelregels ladder | Blaco</title>
       </Head>
-      <Prose>
+      <Prose title="De laddercompetitie">
         <Rules />
       </Prose>
     </>

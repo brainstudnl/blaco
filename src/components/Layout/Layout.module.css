@@ -69,8 +69,8 @@
   content: '';
   position: absolute;
   inset: auto 0 0;
-  height: 5px;
-  background: var(--ink);
+  /* A border, so the bar stays in forced colours. */
+  border-bottom: 5px solid var(--strong);
 }
 
 .tab:focus-visible {

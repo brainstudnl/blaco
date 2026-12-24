@@ -1,3 +1,11 @@
+/* The table is one white sticker. */
+.base {
+  overflow: hidden;
+  background: var(--surface);
+  border: var(--outline-width) solid var(--outline);
+  border-radius: var(--radius-lg);
+}
+
 .base table {
   width: 100%;
   table-layout: fixed;
@@ -6,13 +14,38 @@
 .base th.rank,
 .base td.rank {
   width: var(--table-rank-width);
-  padding-inline: 0;
+  padding-right: 0;
+  padding-left: var(--table-edge);
 }
 
 .base th.points,
 .base td.points {
   width: var(--table-points-width);
-  padding-inline: 0;
+  padding-right: var(--table-edge);
+  padding-left: 0;
+}
+
+.base tr.medal1,
+.base tr.medal2,
+.base tr.medal3 {
+  color: var(--row-text);
+  background: var(--row-color);
+}
+
+.medal1 {
+  --row-color: var(--row-gold);
+}
+
+.medal2 {
+  --row-color: var(--row-silver);
+}
+
+.medal3 {
+  --row-color: var(--row-bronze);
+}
+
+.base tr:is(.medal1, .medal2, .medal3) .counts {
+  color: var(--row-text);
 }
 
 .rankValue {
@@ -70,11 +103,6 @@
     table-layout: auto;
   }
 
-  .base th.rank,
-  .base td.rank {
-    padding-left: var(--space-1);
-  }
-
   .player :global(.avatar__base) {
     display: flex;
   }
@@ -87,7 +115,13 @@
   .base th.number,
   .base td.number {
     width: 1%;
-    padding-inline: var(--table-cell-x);
+    padding-right: var(--space-1);
+    padding-left: var(--table-cell-x);
+  }
+
+  .base th.points,
+  .base td.points {
+    padding-right: var(--table-edge);
   }
 
   .base td.points {

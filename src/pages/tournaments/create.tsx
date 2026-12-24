@@ -199,6 +199,7 @@ export default function CreateTournament({
               value={pointsPerMatch}
               onChange={(event) => setPointsPerMatch(event.value)}
               options={POINTS_OPTIONS}
+              checkmark
             />
           </div>
 

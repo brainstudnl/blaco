@@ -8,7 +8,7 @@ export default function RulesPage() {
       <Head>
         <title>Spelregels padel | Blaco</title>
       </Head>
-      <Prose>
+      <Prose title="Padel Americano">
         <Rules />
       </Prose>
     </>
