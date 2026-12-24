@@ -10,6 +10,8 @@ import { Calendar } from 'primereact/calendar';
 import { Dropdown, DropdownChangeEvent } from 'primereact/dropdown';
 import { InputNumber } from 'primereact/inputnumber';
 import { FormEvent, useState } from 'react';
+import { ErrorMessage } from '@blaco/components/ErrorMessage';
+import { PageHeader } from '@blaco/components/PageHeader';
 import { WINNING_SCORE, getDefenders } from '@blaco/domain/ladder';
 import {
   ILadderPlayer,
@@ -70,8 +72,12 @@ export default function CreateMatch({
   return (
     <>
       <Head>
-        <title>Wedstrijd registreren</title>
+        <title>Wedstrijd registreren | Blaco</title>
       </Head>
+      <PageHeader
+        title="Wedstrijd registreren"
+        links={[{ href: '/ladder/rules', label: 'Spelregels' }]}
+      />
       <form onSubmit={handleStartMatch}>
         <div className={cx(styles.base)}>
           <div className={cx(styles.group)}>
@@ -79,6 +85,8 @@ export default function CreateMatch({
 
             <Dropdown
               filter={userOptions.length > 5}
+              filterPlaceholder="Zoek op naam"
+              pt={{ filterInput: { 'aria-label': 'Zoek op naam' } }}
               options={userOptions}
               value={challengerId}
               onChange={handleSetChallengerId}
@@ -100,6 +108,8 @@ export default function CreateMatch({
 
             <Dropdown
               filter={defenders.length > 5}
+              filterPlaceholder="Zoek op naam"
+              pt={{ filterInput: { 'aria-label': 'Zoek op naam' } }}
               options={defenders.map(({ name, id }) => ({
                 label: name,
                 value: id,
@@ -142,9 +152,7 @@ export default function CreateMatch({
         </div>
 
         {error ? (
-          <p role="alert" className={cx(styles.error)}>
-            {error}
-          </p>
+          <ErrorMessage className={cx(styles.error)}>{error}</ErrorMessage>
         ) : null}
 
         <div className={cx(styles.button)}>

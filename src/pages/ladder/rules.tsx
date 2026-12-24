@@ -1,5 +1,16 @@
+import Head from 'next/head';
+import { Prose } from '@blaco/components/Prose';
 import Rules from '/public/ladder-rules.mdx';
 
 export default function LadderRulesPage() {
-  return <Rules />;
+  return (
+    <>
+      <Head>
+        <title>Spelregels ladder | Blaco</title>
+      </Head>
+      <Prose>
+        <Rules />
+      </Prose>
+    </>
+  );
 }

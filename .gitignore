@@ -39,4 +39,3 @@ next-env.d.ts
 .vscode
 
 public/images/users
-!public/images/users/unnamed.jpeg

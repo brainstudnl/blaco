@@ -1,16 +1,11 @@
-import { Head, Html, Main, NextScript } from 'next/document';
+import { DocumentProps, Head, Html, Main, NextScript } from 'next/document';
+import { getSection } from '@blaco/utils/getSection';
 
-export default function Document() {
+export default function Document({ __NEXT_DATA__ }: DocumentProps) {
   return (
-    <Html lang="nl">
-      <Head>
-        {/* eslint-disable-next-line @next/next/no-css-tags */}
-        <link
-          id="theme-link"
-          rel="stylesheet"
-          href="/themes/lara-dark-purple/theme.css"
-        />
-      </Head>
+    // On <html>, so overlays in <body> get the accent too, from the first paint.
+    <Html lang="nl" data-section={getSection(__NEXT_DATA__.page)}>
+      <Head />
       <body>
         <Main />
         <NextScript />

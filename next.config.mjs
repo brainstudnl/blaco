@@ -4,13 +4,14 @@ import createMDX from '@next/mdx';
 const nextConfig = {
   reactStrictMode: true,
   pageExtensions: ['js', 'jsx', 'mdx', 'ts', 'tsx'],
-  // A player without a photo in public/images/users gets the placeholder.
+  // A player without a photo gets a see-through image, so the initials under it
+  // show and the browser logs no failed request.
   async rewrites() {
     return {
       fallback: [
         {
           source: '/images/users/:file',
-          destination: '/images/users/Unnamed.jpeg',
+          destination: '/images/no-photo.png',
         },
       ],
     };

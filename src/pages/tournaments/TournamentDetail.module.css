@@ -1,27 +1,13 @@
-.header {
+.meta {
   display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 0.8rem;
-}
-
-.header > div {
-  min-width: 0;
-}
-
-.header > :global(.p-tag) {
-  flex-shrink: 0;
-  margin-top: 1.6rem;
-}
-
-.header h1 {
-  margin-bottom: 0.4rem;
-  overflow-wrap: anywhere;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-1) var(--space-2);
 }
 
 .meta,
 .resting {
-  font-size: 0.875rem;
+  font-size: var(--text-sm);
   color: var(--text-color-secondary);
 }
 

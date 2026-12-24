@@ -7,9 +7,14 @@
   white-space: nowrap;
 }
 
-.player {
-  max-width: 0;
-  width: 40%;
+/* A name takes at most two lines in this table. */
+.player :global(.player-name) {
+  /* The table scrolls sideways on a phone instead of squeezing the name. */
+  min-width: 6.5rem;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
 }
 
 .number {
@@ -26,7 +31,14 @@
   font-weight: 700;
 }
 
-@media screen and (max-width: 640px) {
+/* All eight columns fit from 768px. */
+@media screen and (min-width: 768px) {
+  .base .number {
+    padding-inline: var(--space-2);
+  }
+}
+
+@media screen and (max-width: 767px) {
   .wide {
     display: none;
   }

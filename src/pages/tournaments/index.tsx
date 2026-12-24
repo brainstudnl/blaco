@@ -2,6 +2,8 @@ import classNames from 'classnames/bind';
 import { GetServerSidePropsResult, InferGetServerSidePropsType } from 'next';
 import Head from 'next/head';
 import Link from 'next/link';
+import { Card, CardList } from '@blaco/components/CardList';
+import { PageHeader } from '@blaco/components/PageHeader';
 import { StatusTag } from '@blaco/components/StatusTag';
 import {
   ITournamentSummary,
@@ -20,34 +22,33 @@ export default function TournamentsPage({
       <Head>
         <title>Toernooien | Blaco</title>
       </Head>
-      <h1>Toernooien</h1>
+      <PageHeader
+        title="Toernooien"
+        links={[{ href: '/rules', label: 'Spelregels' }]}
+      />
 
       {tournaments.length ? (
-        <ul className={cx(styles.list)}>
+        <CardList>
           {tournaments.map((tournament) => (
-            <li key={tournament.id}>
-              <Link
-                href={`/tournaments/${tournament.id}`}
-                className={cx(styles.item)}
-              >
-                <span className={cx(styles.text)}>
-                  <span className={cx(styles.name)}>{tournament.name}</span>
-                  <span className={cx(styles.meta)}>
-                    {formatDate(tournament.createdAt)} ·{' '}
-                    {tournament.playerCount} spelers ·{' '}
-                    {tournament.matchesPlayed} van {tournament.matchesTotal}{' '}
-                    wedstrijden gespeeld
-                  </span>
+            <Card key={tournament.id} href={`/tournaments/${tournament.id}`}>
+              <span className={cx(styles.text)}>
+                <span className={cx(styles.name)}>{tournament.name}</span>
+                <span className={cx(styles.meta)}>
+                  {formatDate(tournament.createdAt)} · {tournament.playerCount}{' '}
+                  spelers · {tournament.matchesPlayed} van{' '}
+                  {tournament.matchesTotal} wedstrijden gespeeld
                 </span>
-                <StatusTag status={tournament.status} />
-              </Link>
-            </li>
+              </span>
+              <StatusTag status={tournament.status} />
+            </Card>
           ))}
-        </ul>
+        </CardList>
       ) : (
         <p>
           Er is nog geen toernooi.{' '}
-          <Link href="/tournaments/create">Start het eerste toernooi</Link>
+          <Link href="/tournaments/create" className="link">
+            Start het eerste toernooi
+          </Link>
         </p>
       )}
     </>
