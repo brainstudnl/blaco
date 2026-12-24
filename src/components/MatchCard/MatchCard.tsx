@@ -4,6 +4,7 @@ import { InputText } from 'primereact/inputtext';
 import { useId } from 'react';
 import { ErrorMessage } from '@blaco/components/ErrorMessage';
 import { PlayerChip } from '@blaco/components/PlayerChip';
+import { TVenue, VENUES, capitalize } from '@blaco/domain/venue';
 import type { IMatch } from '@blaco/services/TournamentService';
 import styles from './MatchCard.module.css';
 import { SaveState } from './SaveState';
@@ -14,11 +15,14 @@ const cx = classNames.bind(styles);
 interface IProps {
   match: IMatch;
   pointsPerMatch: number;
+  /** What the match is played on: the court is a "Baan", "Tafel" and so on. */
+  venue: TVenue;
   /** Called after the score is stored, so the page can load the new standings. */
   onSaved: () => void;
 }
 
-export function MatchCard({ match, pointsPerMatch, onSaved }: IProps) {
+export function MatchCard({ match, pointsPerMatch, venue, onSaved }: IProps) {
+  const court = `${capitalize(VENUES[venue].singular)} ${match.court}`;
   const entry = useScoreEntry(match, pointsPerMatch, onSaved);
   const hintId = useId();
   const [storedA, storedB] = entry.stored;
@@ -38,14 +42,14 @@ export function MatchCard({ match, pointsPerMatch, onSaved }: IProps) {
       onSubmit={entry.submit}
       onBlur={entry.blurCard}
       tabIndex={-1}
-      aria-label={`Baan ${match.court}: ${sides[0].names} tegen ${sides[1].names}`}
+      aria-label={`${court}: ${sides[0].names} tegen ${sides[1].names}`}
     >
       <div className={cx(styles.top)}>
         {/* Four colours that repeat, so a court keeps its colour. */}
         <span
           className={cx(styles.court, `court${((match.court - 1) % 4) + 1}`)}
         >
-          Baan {match.court}
+          {court}
         </span>
         <SaveState isChanged={entry.isChanged} isStored={isStored} />
       </div>

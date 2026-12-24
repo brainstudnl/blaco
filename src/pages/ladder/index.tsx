@@ -28,6 +28,7 @@ export default function LadderPage({
         links={[
           { href: '/ladder/matches', label: 'Gespeelde wedstrijden' },
           { href: '/ladder/rules', label: 'Spelregels' },
+          { href: '/ladder/settings', label: 'Instellingen' },
         ]}
       >
         <p>{describeLadder(playersPerLevel)}</p>

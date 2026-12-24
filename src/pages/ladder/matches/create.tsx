@@ -13,9 +13,10 @@ import { FormEvent, KeyboardEvent, RefObject, useRef, useState } from 'react';
 import { EmptyState } from '@blaco/components/EmptyState';
 import { ErrorMessage } from '@blaco/components/ErrorMessage';
 import { PageHeader } from '@blaco/components/PageHeader';
-import { WINNING_SCORE, getDefenders } from '@blaco/domain/ladder';
+import { getDefenders } from '@blaco/domain/ladder';
 import {
   ILadderPlayer,
+  getLadderSettings,
   listLadderPlayers,
 } from '@blaco/services/LadderService';
 import { parseDateTime } from '@blaco/utils/parseDateTime';
@@ -40,6 +41,7 @@ interface IError {
 
 export default function CreateMatch({
   users,
+  winningScore,
 }: InferGetServerSidePropsType<typeof getServerSideProps>) {
   const [challengerId, setChallengerId] = useState<number | null>(null);
   const [defenderId, setDefenderId] = useState<number | null>(null);
@@ -195,7 +197,7 @@ export default function CreateMatch({
             onChange={(event) => change(setChallengerScore)(event.value)}
             onValueChange={(event) => setChallengerScore(event.value ?? null)}
             min={0}
-            max={WINNING_SCORE}
+            max={winningScore}
             invalid={invalid('challengerScore')}
             pt={{ input: { root: inputProps('challengerScore') } }}
           />
@@ -234,7 +236,7 @@ export default function CreateMatch({
             onChange={(event) => change(setDefenderScore)(event.value)}
             onValueChange={(event) => setDefenderScore(event.value ?? null)}
             min={0}
-            max={WINNING_SCORE}
+            max={winningScore}
             invalid={invalid('defenderScore')}
             pt={{ input: { root: inputProps('defenderScore') } }}
           />
@@ -348,7 +350,12 @@ function readPlayedAt(text: string): Date {
 }
 
 export async function getServerSideProps(): Promise<
-  GetServerSidePropsResult<{ users: ILadderPlayer[] }>
+  GetServerSidePropsResult<{ users: ILadderPlayer[]; winningScore: number }>
 > {
-  return { props: { users: await listLadderPlayers() } };
+  const [users, { winningScore }] = await Promise.all([
+    listLadderPlayers(),
+    getLadderSettings(),
+  ]);
+
+  return { props: { users, winningScore } };
 }

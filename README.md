@@ -6,6 +6,8 @@ Brainstud's competition tracker, for any sport or game. It has two formats.
 
 **Ladder** is the ladder competition: you challenge someone on the level above, and take their place when you win.
 
+The app names no sport. A tournament is set to what it is played on (courts, tables, fields or boards), and the ladder to the number of points a match is played to.
+
 ## Setup
 
 We're using [Bun](https://bun.sh) as our package manager, make sure it's installed on your machine.
