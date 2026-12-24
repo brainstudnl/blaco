@@ -48,6 +48,8 @@ model Tournament {
   venue            Venue              @default(COURT)
   // How the sides are made: new partners each round, or fixed teams.
   format           TournamentFormat   @default(AMERICANO)
+  // The day the tournament is played, or its first day.
+  starts_on        DateTime           @db.Date
   created_at       DateTime           @default(now())
   players          TournamentPlayer[]
   rounds           Round[]

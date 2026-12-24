@@ -21,7 +21,7 @@ export type TTournamentWithSchedule = Prisma.TournamentGetPayload<{
 
 export async function getTournaments() {
   return await prisma.tournament.findMany({
-    orderBy: { created_at: 'desc' },
+    orderBy: [{ starts_on: 'desc' }, { created_at: 'desc' }],
     include: {
       _count: { select: { players: true } },
       rounds: {
@@ -48,6 +48,7 @@ export async function insertTournament(
   data: {
     name: string;
     points_per_match: number;
+    starts_on: Date;
     scoring: Scoring;
     courts: number;
     venue: Venue;
