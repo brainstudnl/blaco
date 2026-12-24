@@ -755,17 +755,17 @@ So a row holds **3 players at 360px** (3 × 96 + 16 = 304 of 328px) and **2 at 3
 
 **Copy:**
 
-| Text           | Final copy                                                                             |
-| -------------- | -------------------------------------------------------------------------------------- |
-| Title          | "Wedstrijd registreren \| Blaco"                                                       |
-| Heading        | "Wedstrijd registreren"                                                                |
-| Intro          | none                                                                                   |
-| Group headings | "Uitdager", "Uitgedaagde"                                                              |
-| Labels         | "Uitdager", "Uitgedaagde", "Punten" (twice), "Gespeeld op"                             |
-| Placeholder    | "Kies een speler" in both dropdowns                                                    |
-| Hint           | "Kies eerst een uitdager."                                                             |
-| Buttons        | "Annuleren", "Opslaan"                                                                 |
-| Empty state    | "Voor een wedstrijd heb je twee spelers nodig." with the link "Voeg eerst spelers toe" |
+| Text        | Final copy                                                                             |
+| ----------- | -------------------------------------------------------------------------------------- |
+| Title       | "Wedstrijd registreren \| Blaco"                                                       |
+| Heading     | "Wedstrijd registreren"                                                                |
+| Intro       | none                                                                                   |
+| Group names | "Uitdager", "Uitgedaagde", for screen readers only: the first label says the same      |
+| Labels      | "Uitdager", "Uitgedaagde", "Punten" (twice), "Gespeeld op"                             |
+| Placeholder | "Kies een speler" in both dropdowns                                                    |
+| Hint        | "Kies eerst een uitdager."                                                             |
+| Buttons     | "Annuleren", "Opslaan"                                                                 |
+| Empty state | "Voor een wedstrijd heb je twee spelers nodig." with the link "Voeg eerst spelers toe" |
 
 **Content blocks (in order):**
 

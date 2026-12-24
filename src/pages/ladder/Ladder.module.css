@@ -1,24 +1,6 @@
 .levels {
   display: grid;
-  margin-bottom: 2rem;
-  margin: 0 auto 2rem auto;
-  width: 100%;
-  gap: 1.6rem;
-}
-
-.level {
-  width: 1%;
-  white-space: nowrap;
-}
-
-.row {
-  display: flex;
-  align-items: center;
-  gap: 0.8rem;
-}
-
-@media screen and (max-width: 768px) {
-  .levels {
-    max-width: none;
-  }
+  grid-template-columns: minmax(0, 1fr);
+  /* Wider than the gap inside a level, so a level that wraps stays one group. */
+  gap: var(--space-6);
 }

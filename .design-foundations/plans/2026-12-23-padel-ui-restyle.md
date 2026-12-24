@@ -1,11 +1,12 @@
 # Design plan: Padel UI restyle
 
 **Date:** 2026-12-23
-**Status:** in-progress
+**Status:** complete
 **Started:** 2026-12-23 16:39
 **Track:** Standard
 **Entry stage:** Discover (no DESIGN.md or JOURNEY.md existed)
-**Current Phase:** 5
+**Completed:** 2026-12-23 20:09
+**Duration:** 3h 30m
 **Source:** `.design-foundations/research/2026-12-23-padel-ui-restyle.md`
 **Branch:** `padel-ui`
 
@@ -450,3 +451,54 @@ Findings carried over or accepted:
 - Contrast measured in the browser: lowest text 5.46:1, lowest control outline 3.49:1. No focused control ends up under the fixed header.
 - Phase 7: the default 404 page shows the `h2` dot loose next to its text.
 - The Lara variable mapping in `globals.css` stays until Phase 7.
+
+### Phase 5: Padel and players pages, in code (Gate: Standard)
+
+- [x] BUILD: discovery, design and production complete
+- [x] REVIEW: PASS on the first attempt, no Critical or Major findings
+- [x] Committed
+
+Commit: 02ab4e1
+
+Summary: The six padel and players pages use the shared layer, with match cards, medals, empty states and Dutch messages; the foosball pages still have their old layout.
+
+Findings carried over or accepted:
+
+- Fixed after the review: Escape closes the player list, focus returns to "Opslaan" after a failed save, weight 600 has a token, and two paddings use tokens.
+- Accepted: the open player list can cover the lower chips. Moving it while someone ticks players would make them miss.
+- Accepted: the remove icon in a chip has no keyboard focus (PrimeReact). Unticking the player in the list does the same.
+
+### Phase 6: Foosball pages, in code (Gate: Standard)
+
+- [x] BUILD: discovery, design and production complete
+- [x] REVIEW: PASS on the first attempt, no Critical or Major findings
+- [x] Committed
+
+Commit: 7453b65
+
+Summary: All ten pages now use the shared layer; the ladder form checks its fields with Dutch messages and never guesses a date.
+
+Findings carried over or accepted:
+
+- Fixed after the review: "Annuleren" is off while saving (both forms), every empty points field is marked, the gap between ladder levels is wider than inside a level, and DESIGN.md names the level badges as a use of the medal colours.
+- Changed after the build: the group names on the match form are for screen readers only, because the first label says the same.
+- Accepted: on a low screen the calendar can cover its own field. Placing it inside the field made a phone page scroll sideways. The calendar shows the chosen date itself.
+- Accepted: a points value above 10 becomes 10 in the field, as before the restyle.
+
+### Phase 7: Consistency pass (Gate: Standard)
+
+- [x] BUILD: discovery, design and production complete
+- [x] REVIEW: FAIL -> FAIL -> PASS (3 attempts)
+- [x] Committed
+
+Commit: 5a99805
+
+Summary: The ten pages read as one product without old theme styles, and both forms and score entry work by keyboard; the restyle is finished on padel-ui.
+
+Findings carried over or accepted:
+
+- Built by the orchestrator instead of a build agent, because the work was cleanup and measuring. The review was independent.
+- Fixed after the reviews: "Rust:" names are 16px on desktop, the player checkboxes have a name and report the right state, focus stays useful after saving, and the 404 text is aligned.
+- Accepted: arrow keys and Enter do not work inside the open player list (Tab and Space do); the search box in a ladder dropdown needs a click (arrow keys choose without it).
+- Accepted: names of 35 characters or more can be cut in the ranking.
+- Accepted: "Toernooi starten" stays grey without a reason when only the name is missing.

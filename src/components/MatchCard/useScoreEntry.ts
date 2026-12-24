@@ -2,6 +2,7 @@ import { FocusEvent, FormEvent, useEffect, useRef, useState } from 'react';
 import { isValidScore } from '@blaco/domain/standings';
 import type { IMatch } from '@blaco/services/TournamentService';
 import { sendJson } from '@blaco/utils/sendJson';
+import { useRetryFocus } from '@blaco/utils/useRetryFocus';
 
 type TScores = [number | null, number | null];
 type TInputs = [string, string];
@@ -37,13 +38,7 @@ export function useScoreEntry(
     setInputs([toInput(match.scoreA), toInput(match.scoreB)]);
   }, [match.scoreA, match.scoreB]);
 
-  // The button is disabled while saving and loses focus, so a failed save gives
-  // it back: the next Enter tries again.
-  useEffect(() => {
-    if (!error || document.activeElement !== document.body) return;
-
-    cardRef.current?.querySelector('button')?.focus({ preventScroll: true });
-  }, [error]);
+  useRetryFocus(cardRef, !!error);
 
   const [scoreA, scoreB] = inputs.map(toScore);
   const isEmpty = inputs[0] === '' && inputs[1] === '';

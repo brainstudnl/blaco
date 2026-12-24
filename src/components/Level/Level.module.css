@@ -1,72 +1,73 @@
 .base {
   display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 1.6rem;
-  margin-bottom: 0.8rem;
   flex-wrap: wrap;
+  /* Avatars stay on one line, however many lines a name takes. */
+  align-items: flex-start;
+  justify-content: center;
+  gap: var(--space-4) var(--space-2);
+  padding: 0;
+  list-style: none;
 }
 
+/* A fixed width, so a long name wraps instead of pushing its neighbours. */
 .player {
   display: flex;
   flex-direction: column;
   align-items: center;
+  width: 6rem;
+  min-width: 0;
 }
 
-.base :global(.avatar__image) {
+.level-1 .player {
+  width: 8rem;
+}
+
+/* In the flow, so it never reaches the text above the ladder. */
+.crown {
   position: relative;
-  border-width: var(--outline-width);
+  z-index: 1;
+  display: flex;
+  margin-bottom: calc(-1 * var(--space-2));
 }
 
 .place {
   position: absolute;
   bottom: 0;
   left: 50%;
-  transform: translate(-50%, calc(-50% + 25px));
-  background-color: var(--surface-a);
-  font-size: 0.875rem;
-  width: 25px;
-  height: 25px;
-  border-radius: 50%;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.75rem;
-  font-weight: 700;
-  border: var(--outline-thin) solid var(--ink);
-}
-
-.name {
-  font-weight: 700;
-  margin-top: 1rem;
+  width: 1.75rem;
+  height: 1.75rem;
+  transform: translate(-50%, 50%);
+  background: var(--surface);
+  border: var(--outline-thin) solid var(--outline);
+  border-radius: var(--radius-full);
+  font-size: var(--text-sm);
+  font-weight: var(--weight-heavy);
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
 }
 
 .level-1 .place {
-  background-color: var(--medal-gold);
-  color: var(--ink);
-}
-
-.level-1 .name {
-  font-size: 1.5rem;
-}
-
-.level-2 .name {
-  font-size: 1.2rem;
+  background: var(--medal-gold);
 }
 
 .level-2 .place {
-  background-color: var(--medal-silver);
-  color: var(--ink);
+  background: var(--medal-silver);
 }
 
 .level-3 .place {
-  background-color: var(--medal-bronze);
-  color: var(--ink);
+  background: var(--medal-bronze);
 }
 
-.crown {
-  position: absolute;
-  top: 0;
-  left: 50%;
-  transform: translate(-50%, -50%);
+.name {
+  max-width: 100%;
+  /* Room for the lower half of the number. */
+  margin-top: var(--space-5);
+  font-weight: var(--weight-strong);
+  line-height: var(--leading-snug);
+  text-align: center;
+  overflow-wrap: anywhere;
+  hyphens: auto;
 }

@@ -45,3 +45,10 @@
   color: var(--text);
   font-weight: var(--weight-strong);
 }
+
+/* Large enough to read on a shared screen. */
+@media (min-width: 768px) {
+  .resting {
+    font-size: var(--text-base);
+  }
+}

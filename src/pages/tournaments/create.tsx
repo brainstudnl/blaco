@@ -10,7 +10,7 @@ import { Dropdown } from 'primereact/dropdown';
 import { InputNumber } from 'primereact/inputnumber';
 import { InputText } from 'primereact/inputtext';
 import { MultiSelect } from 'primereact/multiselect';
-import { FormEvent, KeyboardEvent, useRef, useState } from 'react';
+import { FormEvent, KeyboardEvent, MouseEvent, useRef, useState } from 'react';
 import { EmptyState } from '@blaco/components/EmptyState';
 import { ErrorMessage } from '@blaco/components/ErrorMessage';
 import { PageHeader } from '@blaco/components/PageHeader';
@@ -24,6 +24,7 @@ import {
 import { IPlayer, listPlayers } from '@blaco/services/PlayerService';
 import { formatCount, pluralize } from '@blaco/utils/formatCount';
 import { sendJson } from '@blaco/utils/sendJson';
+import { useRetryFocus } from '@blaco/utils/useRetryFocus';
 import styles from './TournamentCreate.module.css';
 
 const cx = classNames.bind(styles);
@@ -37,6 +38,7 @@ export default function CreateTournament({
   players,
 }: InferGetServerSidePropsType<typeof getServerSideProps>) {
   const router = useRouter();
+  const formRef = useRef<HTMLFormElement>(null);
   const playersRef = useRef<MultiSelect>(null);
   const [name, setName] = useState('');
   const [playerIds, setPlayerIds] = useState<number[]>([]);
@@ -46,6 +48,8 @@ export default function CreateTournament({
   const [chosenRounds, setChosenRounds] = useState<number | null>(null);
   const [saving, setSaving] = useState(false);
   const [error, setError] = useState<string | null>(null);
+
+  useRetryFocus(formRef, !!error);
 
   const courtLimit = Math.max(maxCourts(playerIds.length), 1);
   const courts = Math.min(chosenCourts ?? courtLimit, courtLimit);
@@ -106,7 +110,7 @@ export default function CreateTournament({
           Een toernooi heeft minimaal {PLAYERS_PER_COURT} spelers nodig.
         </EmptyState>
       ) : (
-        <form className={cx(styles.form)} onSubmit={handleSubmit}>
+        <form ref={formRef} className={cx(styles.form)} onSubmit={handleSubmit}>
           <div className={cx(styles.group, styles.full)}>
             <label htmlFor="name">Naam</label>
             <InputText
@@ -130,11 +134,19 @@ export default function CreateTournament({
               options={players}
               optionLabel="name"
               optionValue="id"
+              itemTemplate={(player: IPlayer) => (
+                <span key={player.id} ref={nameCheckbox}>
+                  {player.name}
+                </span>
+              )}
               display="chip"
               filter={players.length > 8}
               filterPlaceholder="Zoek op naam"
               pt={{
-                panel: { onKeyDown: closePlayersOnEscape },
+                panel: {
+                  onKeyDown: closePlayersOnEscape,
+                  onClickCapture: syncCheckboxes,
+                },
                 filterInput: { root: { 'aria-label': 'Zoek op naam' } },
                 headerCheckbox: {
                   input: { 'aria-label': 'Alle spelers kiezen' },
@@ -199,6 +211,7 @@ export default function CreateTournament({
               type="button"
               label="Annuleren"
               link
+              disabled={saving}
               onClick={() => router.push('/tournaments')}
             />
             <Button
@@ -212,6 +225,35 @@ export default function CreateTournament({
       )}
     </>
   );
+}
+
+/**
+ * PrimeReact gives the checkbox in an option no name of its own. The option gets
+ * the same name, otherwise it would count the checkbox and the text as two.
+ */
+function nameCheckbox(label: HTMLElement | null) {
+  const option = label?.closest('li');
+  if (!label || !option) return;
+
+  const name = label.textContent ?? '';
+  option.setAttribute('aria-label', name);
+  option.querySelector('input')?.setAttribute('aria-label', name);
+}
+
+/**
+ * An option cancels its click, after which the browser puts back the old state
+ * of the checkbox. A screen reader would then say the opposite of the row.
+ */
+function syncCheckboxes(event: MouseEvent<HTMLElement>) {
+  const panel = event.currentTarget;
+
+  setTimeout(() => {
+    panel.querySelectorAll('li[role="option"]').forEach((option) => {
+      const checkbox = option.querySelector('input');
+      if (checkbox)
+        checkbox.checked = option.getAttribute('aria-selected') === 'true';
+    });
+  });
 }
 
 function describePlayers(count: number, courts: number, resting: number) {

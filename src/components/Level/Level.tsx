@@ -1,6 +1,5 @@
 import classNames from 'classnames/bind';
-import Image from 'next/image';
-import crownSvg from '../../../public/images/crown.svg';
+import { Crown } from '../Icons';
 import { UserAvatar } from '../UserAvatar';
 import styles from './Level.module.css';
 
@@ -12,26 +11,26 @@ interface IProps {
 }
 
 export function Level({ players, level }: IProps) {
+  const isTop = level === 1;
+
   return players?.length ? (
-    <div className={cx(styles.base, `level-${level}`)}>
+    <ul className={cx(styles.base, `level-${level}`)}>
       {players.map(({ name, id }) => (
-        <div key={id} className={cx(styles.player)}>
-          <UserAvatar name={name} size={level === 1 ? 'xlarge' : 'large'}>
-            {level === 1 ? (
-              <Image
-                src={crownSvg}
-                alt="1e plaats"
-                className={cx(styles.crown)}
-                width={50}
-              />
-            ) : null}
-            <div className={cx(styles.place)}>
-              <span>{level}</span>
-            </div>
+        <li key={id} className={cx(styles.player)}>
+          {isTop ? (
+            <span className={cx(styles.crown)}>
+              <Crown />
+            </span>
+          ) : null}
+          <UserAvatar name={name} size={isTop ? 'xlarge' : 'large'}>
+            <span className={cx(styles.place)}>
+              <span className="p-hidden-accessible">Trede </span>
+              {level}
+            </span>
           </UserAvatar>
           <span className={cx(styles.name)}>{name}</span>
-        </div>
+        </li>
       ))}
-    </div>
+    </ul>
   ) : null;
 }

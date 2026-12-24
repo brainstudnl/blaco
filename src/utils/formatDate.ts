@@ -7,3 +7,10 @@ export function formatDate(isoDate: string): string {
     timeZone: 'Europe/Amsterdam',
   });
 }
+
+export function formatTime(isoDate: string): string {
+  return new Date(isoDate).toLocaleTimeString('nl', {
+    timeStyle: 'short',
+    timeZone: 'Europe/Amsterdam',
+  });
+}
