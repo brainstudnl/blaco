@@ -17,7 +17,7 @@ export default function MatchesPage({
   return (
     <>
       <Head>
-        <title>Gespeelde wedstrijden | Brainstud Padel</title>
+        <title>Gespeelde wedstrijden | Blaco</title>
       </Head>
       <PageHeader
         title="Gespeelde wedstrijden"

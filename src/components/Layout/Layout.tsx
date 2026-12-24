@@ -54,7 +54,7 @@ export function Layout({ children }: IProps) {
       <header className={cx(styles.header)} data-section="neutral">
         <div className={cx(styles.inner)}>
           <Link href="/" className={cx(styles.brand)}>
-            Brainstud Padel
+            Blaco
           </Link>
           {actionLink(styles.phoneOnly)}
           <nav className={cx(styles.tabs)} aria-label="Hoofdmenu">

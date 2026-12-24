@@ -6,7 +6,7 @@ export default function LadderRulesPage() {
   return (
     <>
       <Head>
-        <title>Spelregels ladder | Brainstud Padel</title>
+        <title>Spelregels ladder | Blaco</title>
       </Head>
       <Prose>
         <Rules />

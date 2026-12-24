@@ -20,7 +20,7 @@ export default function LadderPage({
   return (
     <>
       <Head>
-        <title>Ladder | Brainstud Padel</title>
+        <title>Ladder | Blaco</title>
       </Head>
       <PageHeader
         title="Ladder"

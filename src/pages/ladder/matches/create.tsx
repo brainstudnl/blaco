@@ -72,7 +72,7 @@ export default function CreateMatch({
   return (
     <>
       <Head>
-        <title>Wedstrijd registreren | Brainstud Padel</title>
+        <title>Wedstrijd registreren | Blaco</title>
       </Head>
       <PageHeader
         title="Wedstrijd registreren"
