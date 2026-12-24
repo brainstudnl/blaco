@@ -1,0 +1,22 @@
+/*
+ * Every item has a dot before it. The row starts one dot to the left and clips
+ * that strip, so no line starts with a dot, also not after wrapping.
+ */
+.base {
+  display: flex;
+  flex-wrap: wrap;
+  min-width: 0;
+  margin-left: calc(-1 * var(--space-3));
+  clip-path: inset(0 0 0 var(--space-3));
+}
+
+.item {
+  white-space: nowrap;
+}
+
+.item::before {
+  content: '·';
+  display: inline-block;
+  width: var(--space-3);
+  text-align: center;
+}

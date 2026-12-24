@@ -1,19 +1,13 @@
 import classNames from 'classnames/bind';
 import { Button } from 'primereact/button';
 import { InputText } from 'primereact/inputtext';
-import {
-  Dispatch,
-  FormEvent,
-  SetStateAction,
-  useEffect,
-  useState,
-} from 'react';
+import { useId } from 'react';
 import { ErrorMessage } from '@blaco/components/ErrorMessage';
 import { PlayerChip } from '@blaco/components/PlayerChip';
-import { isValidScore } from '@blaco/domain/standings';
 import type { IMatch } from '@blaco/services/TournamentService';
-import { sendJson } from '@blaco/utils/sendJson';
 import styles from './MatchCard.module.css';
+import { SaveState } from './SaveState';
+import { useScoreEntry } from './useScoreEntry';
 
 const cx = classNames.bind(styles);
 
@@ -24,142 +18,93 @@ interface IProps {
   onSaved: () => void;
 }
 
-const toInput = (score: number | null) => (score === null ? '' : `${score}`);
-const toScore = (input: string) =>
-  /^\d+$/.test(input) ? parseInt(input, 10) : null;
-
 export function MatchCard({ match, pointsPerMatch, onSaved }: IProps) {
-  const [inputA, setInputA] = useState(toInput(match.scoreA));
-  const [inputB, setInputB] = useState(toInput(match.scoreB));
-  const [saving, setSaving] = useState(false);
-  const [error, setError] = useState<string | null>(null);
+  const entry = useScoreEntry(match, pointsPerMatch, onSaved);
+  const hintId = useId();
+  const [storedA, storedB] = entry.stored;
+  const isStored = storedA !== null && storedB !== null;
 
-  // Someone else may have entered the score: follow what the server says.
-  useEffect(() => {
-    setInputA(toInput(match.scoreA));
-    setInputB(toInput(match.scoreB));
-  }, [match.scoreA, match.scoreB]);
-
-  const scoreA = toScore(inputA);
-  const scoreB = toScore(inputB);
-  const isEmpty = inputA === '' && inputB === '';
-  const isComplete =
-    scoreA !== null &&
-    scoreB !== null &&
-    isValidScore(scoreA, scoreB, pointsPerMatch);
-  const isChanged = scoreA !== match.scoreA || scoreB !== match.scoreB;
-  const canSave = isChanged && (isComplete || isEmpty) && !saving;
-  const isPlayed = match.scoreA !== null && match.scoreB !== null;
-
-  const namesA = match.sideA.map(({ name }) => name).join(' en ');
-  const namesB = match.sideB.map(({ name }) => name).join(' en ');
-
-  /** Fills in the other side: both scores together make the match total. */
-  function handleChange(
-    value: string,
-    setOwn: Dispatch<SetStateAction<string>>,
-    setOther: Dispatch<SetStateAction<string>>,
-  ) {
-    setError(null);
-    setOwn(value);
-
-    const score = toScore(value);
-    if (score !== null && score <= pointsPerMatch) {
-      setOther(`${pointsPerMatch - score}`);
-    }
-  }
-
-  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
-    event.preventDefault();
-    if (!canSave) return;
-
-    setSaving(true);
-    try {
-      await sendJson(`/api/matches/${match.id}`, 'PUT', { scoreA, scoreB });
-      onSaved();
-    } catch (caught) {
-      setError((caught as Error).message);
-    } finally {
-      setSaving(false);
-    }
-  }
+  const sides = [match.sideA, match.sideB].map((players, side) => ({
+    players,
+    names: players.map(({ name }) => name).join(' en '),
+    // The winner comes from the stored score, never from what is being typed.
+    won: isStored && entry.stored[side]! > entry.stored[1 - side]!,
+  }));
 
   return (
     <form
+      ref={entry.cardRef}
       className={cx(styles.base)}
-      onSubmit={handleSubmit}
-      aria-label={`Baan ${match.court}: ${namesA} tegen ${namesB}`}
+      onSubmit={entry.submit}
+      onBlur={entry.blurCard}
+      tabIndex={-1}
+      aria-label={`Baan ${match.court}: ${sides[0].names} tegen ${sides[1].names}`}
     >
-      <span className={cx(styles.court)}>Baan {match.court}</span>
-
-      <div className={cx(styles.sides)}>
-        <div
-          className={cx(styles.side, {
-            [styles.winner]: isPlayed && match.scoreA! > match.scoreB!,
-          })}
-        >
-          {match.sideA.map((player) => (
-            <PlayerChip key={player.id} name={player.name} />
-          ))}
-        </div>
-
-        <div className={cx(styles.score)}>
-          <InputText
-            className={cx(styles.input)}
-            value={inputA}
-            onChange={(event) =>
-              handleChange(event.target.value, setInputA, setInputB)
-            }
-            inputMode="numeric"
-            keyfilter="pint"
-            maxLength={2}
-            aria-label={`Punten van ${namesA}`}
-            invalid={!isEmpty && !isComplete}
-          />
-          <span aria-hidden="true">–</span>
-          <InputText
-            className={cx(styles.input)}
-            value={inputB}
-            onChange={(event) =>
-              handleChange(event.target.value, setInputB, setInputA)
-            }
-            inputMode="numeric"
-            keyfilter="pint"
-            maxLength={2}
-            aria-label={`Punten van ${namesB}`}
-            invalid={!isEmpty && !isComplete}
-          />
-        </div>
-
-        <div
-          className={cx(styles.side, styles.sideB, {
-            [styles.winner]: isPlayed && match.scoreB! > match.scoreA!,
-          })}
-        >
-          {match.sideB.map((player) => (
-            <PlayerChip key={player.id} name={player.name} />
-          ))}
-        </div>
+      <div className={cx(styles.top)}>
+        <span className={cx(styles.court)}>Baan {match.court}</span>
+        <SaveState isChanged={entry.isChanged} isStored={isStored} />
       </div>
 
-      {isChanged ? (
-        <div className={cx(styles.actions)}>
-          {!isEmpty && !isComplete ? (
-            <span className={cx(styles.hint)}>
-              Samen {pointsPerMatch} punten
-            </span>
+      <div className={cx(styles.sides)}>
+        {([0, 1] as const).map((side) => (
+          <div key={side} className={cx(styles.pair, `pair${side}`)}>
+            <div className={cx(styles.names)}>
+              {sides[side].players.map((player) => (
+                <PlayerChip
+                  key={player.id}
+                  name={player.name}
+                  winner={sides[side].won}
+                />
+              ))}
+            </div>
+            <InputText
+              className={cx(styles.score)}
+              value={entry.inputs[side]}
+              onChange={(event) => entry.change(side, event.target.value)}
+              inputMode="numeric"
+              keyfilter="pint"
+              maxLength={2}
+              autoComplete="off"
+              aria-label={`Punten van ${sides[side].names}`}
+              aria-describedby={entry.isInvalid ? hintId : undefined}
+              invalid={entry.isInvalid}
+              aria-invalid={entry.isInvalid}
+              data-winner={sides[side].won && !entry.isChanged}
+            />
+          </div>
+        ))}
+        <span className={cx(styles.dash)} aria-hidden>
+          –
+        </span>
+      </div>
+
+      {entry.isChanged ? (
+        <>
+          {entry.isInvalid ? (
+            <div id={hintId}>
+              <ErrorMessage className={cx(styles.message)} polite>
+                {entry.inputs.includes('')
+                  ? `Vul bij beide kanten punten in. Het totaal moet ${pointsPerMatch} punten zijn.`
+                  : `Het totaal moet ${pointsPerMatch} punten zijn. Pas de punten aan.`}
+              </ErrorMessage>
+            </div>
           ) : null}
-          <Button
-            type="submit"
-            size="small"
-            label={isEmpty ? 'Score wissen' : 'Opslaan'}
-            disabled={!canSave}
-            loading={saving}
-          />
-        </div>
+          <div className={cx(styles.actions)}>
+            <Button
+              type="submit"
+              label={entry.isEmpty ? 'Uitslag wissen' : 'Opslaan'}
+              disabled={!entry.canSave}
+              loading={entry.saving}
+            />
+          </div>
+        </>
       ) : null}
 
-      {error ? <ErrorMessage>{error}</ErrorMessage> : null}
+      {entry.error ? (
+        <ErrorMessage className={cx(styles.message)}>
+          {entry.error}
+        </ErrorMessage>
+      ) : null}
     </form>
   );
 }

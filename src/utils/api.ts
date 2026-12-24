@@ -27,7 +27,9 @@ export function createApiHandler(handlers: Record<string, NextApiHandler>) {
       }
 
       console.error(error);
-      return res.status(500).json({ message: 'Er ging iets mis.' });
+      return res
+        .status(500)
+        .json({ message: 'Dat is niet gelukt. Probeer het opnieuw.' });
     }
   };
 }

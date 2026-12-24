@@ -1,45 +1,100 @@
-.base {
+.base table {
   width: 100%;
+  table-layout: fixed;
 }
 
-.narrow {
-  width: 1%;
-  white-space: nowrap;
+.base th.rank,
+.base td.rank {
+  width: var(--table-rank-width);
+  padding-inline: 0;
 }
 
-/* A name takes at most two lines in this table. */
+.base th.points,
+.base td.points {
+  width: var(--table-points-width);
+  padding-inline: 0;
+}
+
+.rankValue {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
+}
+
+.rankNumber {
+  min-width: 0.75em;
+  font-weight: var(--weight-heavy);
+}
+
+/* A name takes at most two lines in this table, and has no avatar on a phone. */
+.player :global(.avatar__base) {
+  display: none;
+}
+
 .player :global(.player-name) {
-  /* The table scrolls sideways on a phone instead of squeezing the name. */
-  min-width: 6.5rem;
   display: -webkit-box;
   -webkit-box-orient: vertical;
   -webkit-line-clamp: 2;
   overflow: hidden;
+  font-weight: var(--weight-medium);
 }
 
-.number {
+.counts {
+  margin-top: var(--space-1);
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+  line-height: var(--leading-snug);
+}
+
+.base .number {
   text-align: right;
   white-space: nowrap;
-  font-variant-numeric: tabular-nums;
 }
 
 .number :global(.p-column-header-content) {
   justify-content: flex-end;
 }
 
-.points {
-  font-weight: 700;
+.base td.points {
+  font-size: var(--text-lg);
+  font-weight: var(--weight-black);
+  letter-spacing: var(--tracking-tight);
 }
 
-/* All eight columns fit from 768px. */
-@media screen and (min-width: 768px) {
-  .base .number {
-    padding-inline: var(--space-2);
+.base .wide {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .base table {
+    table-layout: auto;
   }
-}
 
-@media screen and (max-width: 767px) {
-  .wide {
+  .base th.rank,
+  .base td.rank {
+    padding-left: var(--space-1);
+  }
+
+  .player :global(.avatar__base) {
+    display: flex;
+  }
+
+  .base .wide {
+    display: table-cell;
+  }
+
+  /* Narrower than the name column, so eight columns leave room for names. */
+  .base th.number,
+  .base td.number {
+    width: 1%;
+    padding-inline: var(--table-cell-x);
+  }
+
+  .base td.points {
+    font-size: var(--text-xl);
+  }
+
+  .counts {
     display: none;
   }
 }

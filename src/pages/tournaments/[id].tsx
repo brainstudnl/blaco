@@ -6,8 +6,9 @@ import type {
 } from 'next';
 import Head from 'next/head';
 import { useRouter } from 'next/router';
-import { MatchCard } from '@blaco/components/MatchCard';
+import { DotRow } from '@blaco/components/DotRow';
 import { PageHeader } from '@blaco/components/PageHeader';
+import { Round } from '@blaco/components/Round';
 import { StandingsTable } from '@blaco/components/StandingsTable';
 import { StatusTag } from '@blaco/components/StatusTag';
 import {
@@ -15,6 +16,7 @@ import {
   getTournamentDetail,
 } from '@blaco/services/TournamentService';
 import { NotFoundError } from '@blaco/services/errors';
+import { formatCount } from '@blaco/utils/formatCount';
 import { formatDate } from '@blaco/utils/formatDate';
 import styles from './TournamentDetail.module.css';
 
@@ -30,6 +32,20 @@ export default function TournamentPage({
     router.replace(router.asPath, undefined, { scroll: false });
   }
 
+  const currentRound =
+    tournament.status === 'active'
+      ? tournament.rounds.find((round) =>
+          round.matches.some((match) => match.scoreA === null),
+        )
+      : undefined;
+
+  const standings = (headingId: string, className: string) => (
+    <section className={className} aria-labelledby={headingId}>
+      <h2 id={headingId}>Stand</h2>
+      <StandingsTable standings={tournament.standings} />
+    </section>
+  );
+
   return (
     <>
       <Head>
@@ -42,42 +58,34 @@ export default function TournamentPage({
       >
         <p className={cx(styles.meta)}>
           <StatusTag status={tournament.status} />
-          <span>
-            {formatDate(tournament.createdAt)} · {tournament.playerCount}{' '}
-            spelers · wedstrijden tot {tournament.pointsPerMatch} punten ·{' '}
-            {tournament.matchesPlayed} van {tournament.matchesTotal} gespeeld
-          </span>
+          <DotRow
+            items={[
+              formatDate(tournament.createdAt),
+              formatCount(tournament.playerCount, 'speler', 'spelers'),
+              `${tournament.pointsPerMatch} punten per wedstrijd`,
+              `${tournament.matchesPlayed} van ${formatCount(tournament.matchesTotal, 'wedstrijd', 'wedstrijden')} gespeeld`,
+            ]}
+          />
         </p>
       </PageHeader>
 
-      <section aria-labelledby="standings">
-        <h2 id="standings">Stand</h2>
-        <StandingsTable standings={tournament.standings} />
-      </section>
+      {/* Twice, so reading order follows the screen: see the module CSS. */}
+      {standings('standings-wide', styles.wideOnly)}
 
       <section aria-labelledby="rounds">
         <h2 id="rounds">Rondes</h2>
         {tournament.rounds.map((round) => (
-          <div key={round.number} className={cx(styles.round)}>
-            <h3>Ronde {round.number}</h3>
-            <div className={cx(styles.matches)}>
-              {round.matches.map((match) => (
-                <MatchCard
-                  key={match.id}
-                  match={match}
-                  pointsPerMatch={tournament.pointsPerMatch}
-                  onSaved={refresh}
-                />
-              ))}
-            </div>
-            {round.resting.length ? (
-              <p className={cx(styles.resting)}>
-                Rust: {round.resting.map(({ name }) => name).join(', ')}
-              </p>
-            ) : null}
-          </div>
+          <Round
+            key={round.number}
+            round={round}
+            isCurrent={round === currentRound}
+            pointsPerMatch={tournament.pointsPerMatch}
+            onSaved={refresh}
+          />
         ))}
       </section>
+
+      {standings('standings-phone', styles.phoneOnly)}
     </>
   );
 }

@@ -58,6 +58,22 @@ export function UnsavedMark() {
   );
 }
 
+export function NoScoreIcon() {
+  return (
+    <svg className={cx(styles.line, 'dashed')} viewBox="0 0 16 16" aria-hidden>
+      <circle cx="8" cy="8" r="6" />
+    </svg>
+  );
+}
+
+export function CheckIcon() {
+  return (
+    <svg className={cx(styles.line)} viewBox="0 0 16 16" aria-hidden>
+      <path d="M3 8.5l3.5 3.5L13 4.5" />
+    </svg>
+  );
+}
+
 export function WarningIcon() {
   return (
     <svg className={cx(styles.line)} viewBox="0 0 16 16" aria-hidden>

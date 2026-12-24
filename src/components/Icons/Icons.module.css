@@ -66,3 +66,7 @@
   stroke: currentColor;
   stroke-width: 1.75;
 }
+
+.dashed {
+  stroke-dasharray: 2.5 2.6;
+}

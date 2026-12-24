@@ -314,7 +314,7 @@ One table pattern (`StandingsTable`) for the ranking and a tournament.
 
 - Rank is always a readable number. A medal sits next to the number for ranks 1 to 3, **only for players with at least one played match**. Tied players share rank and medal, so there can be more than three medals. The medal has a text alternative or is decorative next to the number.
 - Points are the heaviest text in the row. All numbers use tabular figures.
-- Names take at most two lines, then an ellipsis; long words break inside those lines. With a 40-character name without spaces this can cut at 768px on the ranking, where all columns leave the name about 90px for the name.
+- Names take at most two lines, then an ellipsis; long words break inside those lines. From 768px the table is at most 736px wide. On the ranking, with all columns and 8px cell padding on the number columns, this leaves about 120px for the name next to the avatar, so a name of 40 characters or more can be cut there.
 
 **Wide view (768px and up):** every column, none hidden: #, Speler (with avatar), Toernooien (ranking only), Gespeeld, Gewonnen, Saldo, Gemiddeld, Punten.
 

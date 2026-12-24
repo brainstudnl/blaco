@@ -389,7 +389,8 @@
   flex: none;
   width: var(--target);
   height: var(--target);
-  padding: 0.875rem;
+  /* Leaves a 16px icon in the full-size target. */
+  padding: calc((var(--target) - var(--space-4)) / 2);
   border-radius: var(--radius-sm);
 }
 
@@ -845,7 +846,7 @@
 
 .p-tag {
   gap: var(--space-1);
-  padding: 0.1875rem var(--space-2);
+  padding: var(--space-1) var(--space-2);
   color: var(--tag-text);
   background: var(--tag-bg);
   border-radius: var(--radius-sm);

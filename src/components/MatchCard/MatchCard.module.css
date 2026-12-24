@@ -1,88 +1,139 @@
 .base {
+  min-width: 0;
+  padding: var(--space-3);
+  background: var(--surface);
+  border: var(--outline-width) solid var(--outline);
+  border-radius: var(--radius-lg);
+}
+
+.base:focus-visible,
+.base[data-ring]:focus {
+  outline: var(--focus-width) solid var(--focus-ring);
+  outline-offset: var(--focus-gap);
+  box-shadow: 0 0 0 var(--focus-gap) var(--focus-gap-color);
+}
+
+.top {
   display: flex;
-  flex-direction: column;
-  gap: 0.6rem;
-  padding: 0.8rem 1rem;
-  background-color: var(--surface-card);
-  border: 1px solid var(--surface-border);
-  border-radius: var(--border-radius);
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-1) var(--space-2);
 }
 
 .court {
-  font-size: 0.75rem;
-  font-weight: 700;
+  font-size: var(--text-xs);
+  font-weight: var(--weight-heavy);
+  letter-spacing: var(--tracking-caps);
   text-transform: uppercase;
-  letter-spacing: 0.05em;
-  color: var(--text-color-secondary);
 }
 
+/* On a phone each pair has its own row, with its score to the right. */
 .sides {
   display: grid;
-  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+  grid-template-columns: minmax(0, 1fr) auto;
   align-items: center;
-  gap: 0.8rem;
+  gap: var(--space-4) var(--space-3);
+  margin-top: var(--space-3);
 }
 
-.side {
+/* The pairs take part in the grid of the card. */
+.pair {
+  display: contents;
+}
+
+.names {
   display: flex;
   flex-direction: column;
-  gap: 0.4rem;
+  align-items: flex-start;
+  gap: var(--space-2);
   min-width: 0;
 }
 
-.sideB {
-  align-items: flex-end;
-}
-
-.sideB > * {
-  flex-direction: row-reverse;
-  max-width: 100%;
-}
-
-.winner {
-  font-weight: 700;
-}
-
-.score {
-  display: flex;
-  align-items: center;
-  gap: 0.4rem;
-}
-
-.input {
-  width: 3.2rem;
+.sides .score {
+  width: 4rem;
+  height: var(--control-height);
   padding: 0;
-  text-align: center;
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-black);
   font-variant-numeric: tabular-nums;
+  letter-spacing: var(--tracking-tight);
+  text-align: center;
+}
+
+.dash {
+  display: none;
+  font-size: var(--text-xl);
+  font-weight: var(--weight-black);
+}
+
+.message {
+  margin-top: var(--space-3);
 }
 
 .actions {
   display: flex;
-  align-items: center;
-  justify-content: flex-end;
-  gap: 0.8rem;
+  margin-top: var(--space-4);
+  /* Room for the shadow of the button. */
+  padding: 0 var(--shadow-offset) var(--shadow-offset) 0;
 }
 
-.hint {
-  font-size: 0.875rem;
-  color: var(--text-color-secondary);
+.actions > * {
+  flex: 1;
 }
 
-/* Names keep the full width on a phone. Phase 5 builds the final layout. */
-@media screen and (max-width: 767px) {
+/* One row: names, score, score, names. The fields keep their focus order. */
+@media (min-width: 768px) {
+  .base {
+    padding: var(--space-4);
+  }
+
   .sides {
-    grid-template-columns: minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1fr) auto auto auto minmax(0, 1fr);
+    gap: var(--space-2);
   }
 
-  .sideB {
-    align-items: flex-start;
+  .sides > * > *,
+  .dash {
+    grid-row: 1;
   }
 
-  .sideB > * {
-    flex-direction: row;
+  .pair0 .names {
+    grid-column: 1;
+    margin-right: var(--space-2);
   }
 
-  .score {
-    justify-content: center;
+  .pair0 .score {
+    grid-column: 2;
+  }
+
+  .dash {
+    display: block;
+    grid-column: 3;
+  }
+
+  .pair1 .score {
+    grid-column: 4;
+  }
+
+  .pair1 .names {
+    grid-column: 5;
+    align-items: flex-end;
+    margin-left: var(--space-2);
+    text-align: right;
+  }
+
+  .pair1 .names > * {
+    flex-direction: row-reverse;
+    max-width: 100%;
+  }
+
+  .actions {
+    justify-content: flex-end;
+  }
+
+  .actions > * {
+    flex: none;
+    min-width: 10rem;
   }
 }

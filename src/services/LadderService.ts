@@ -59,7 +59,7 @@ export async function createLadderMatch(
   if (!challenger) throw new ValidationError('Kies een uitdager.');
   if (!defender) {
     throw new ValidationError(
-      'De uitdager mag alleen iemand van de trede erboven uitdagen.',
+      'De uitdager mag alleen iemand van de trede erboven uitdagen. Herlaad de pagina en kies opnieuw.',
     );
   }
   if (
@@ -68,7 +68,7 @@ export async function createLadderMatch(
     !isFinishedScore(score_challenger, score_defender)
   ) {
     throw new ValidationError(
-      `Een wedstrijd is klaar als één speler ${WINNING_SCORE} punten heeft.`,
+      `Een wedstrijd is klaar bij ${WINNING_SCORE} punten. Geef de winnaar ${WINNING_SCORE} punten en de ander minder.`,
     );
   }
   if (Number.isNaN(playedAt.getTime())) {
