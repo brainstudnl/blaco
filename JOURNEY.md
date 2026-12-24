@@ -17,7 +17,7 @@ The job is practical (keep score) and social (playful competition between collea
 
 ## IA
 
-One app for two sports, with a shared list of players. Every tab has its own page colour, which says which page you are on, not which sport (see DESIGN.md). The structure is flat: four links in the header, at most two levels below them.
+One app for two formats, tournaments and a ladder, with a shared list of players. The app names no sport: both formats work for any sport or game. Every tab has its own page colour, which says which page you are on, not which format (see DESIGN.md). The structure is flat: four links in the header, at most two levels below them.
 
 ```
 Blaco
@@ -71,18 +71,18 @@ The app talks like a colleague at the court: Dutch, "je", short, and words you w
 
 ### Terms
 
-One word per concept, in both sports.
+One word per concept, in both formats. No text names a sport.
 
 | Concept                                    | Word                  | Not               |
 | ------------------------------------------ | --------------------- | ----------------- |
-| A padel event with a schedule              | toernooi              |                   |
-| The padel format, only when explaining it  | Americano             |                   |
+| An event with a schedule                   | toernooi              |                   |
+| The tournament format, when explaining it  | Americano             |                   |
 | One game between two sides                 | wedstrijd             | match, potje      |
 | The result of one match, both numbers      | uitslag               | score             |
 | What one side or player gets               | punten                | score, doelpunten |
 | Order within one tournament                | stand                 |                   |
 | Order over all tournaments                 | ranglijst             |                   |
-| The foosball order                         | ladder                |                   |
+| The order of the ladder competition        | ladder                |                   |
 | One row of the ladder                      | trede                 | level, niveau     |
 | Someone who takes part                     | speler                | deelnemer         |
 | Part of a tournament                       | ronde, baan           |                   |
@@ -406,7 +406,7 @@ The hint for a wrong total is "Het totaal moet {points} punten zijn. Pas de punt
 
 ## Flows
 
-### Enter a score between rounds (padel, phone)
+### Enter a score between rounds (tournament, phone)
 
 ```
 Open the app → Toernooien → tap the tournament (newest first)
@@ -419,7 +419,7 @@ Open the app → Toernooien → tap the tournament (newest first)
 
 On a phone the same page stays open between rounds (assumption).
 
-### Look up who plays next (padel, phone or shared screen)
+### Look up who plays next (tournament, phone or shared screen)
 
 ```
 Open the tournament (reload if it was already open)
@@ -479,12 +479,12 @@ Known limit: all rounds are listed in order, so later rounds need more scrolling
 
 **Copy:**
 
-| Text        | Final copy                                                          |
-| ----------- | ------------------------------------------------------------------- |
-| Title       | "Toernooien \| Blaco"                                               |
-| Heading     | "Toernooien"                                                        |
-| Intro       | none                                                                |
-| Empty state | "De banen zijn nog leeg." with the link "Start het eerste toernooi" |
+| Text        | Final copy                                                               |
+| ----------- | ------------------------------------------------------------------------ |
+| Title       | "Toernooien \| Blaco"                                                    |
+| Heading     | "Toernooien"                                                             |
+| Intro       | none                                                                     |
+| Empty state | "Het speelschema is nog leeg." with the link "Start het eerste toernooi" |
 
 **Content blocks (in order):**
 
@@ -568,7 +568,7 @@ The phone order applies in every tournament state (user decision). Render the st
 | Heading      | "Nieuw toernooi"                                                                                            |
 | Intro        | "Een Americano: elke ronde speel je met een andere partner en de punten die je scoort, tellen voor jezelf." |
 | Labels       | "Naam", "Spelers", "Banen", "Rondes", "Punten per wedstrijd" (choices "{points} punten")                    |
-| Placeholders | "Vrijdagmiddagpadel", "Kies minimaal 4 spelers"                                                             |
+| Placeholders | "Vrijdagmiddagtoernooi", "Kies minimaal 4 spelers"                                                          |
 | Buttons      | "Annuleren", "Toernooi starten"                                                                             |
 | Empty state  | "Een toernooi heeft minimaal 4 spelers nodig." with the link "Voeg eerst spelers toe"                       |
 
@@ -599,7 +599,7 @@ The phone order applies in every tournament state (user decision). Render the st
 
 **Exit:** the new tournament; "Annuleren" → `/tournaments`; "Voeg eerst spelers toe" → `/players`.
 
-### `/rules` Padel rules
+### `/rules` Tournament rules
 
 **Page colour:** blue
 
@@ -611,16 +611,16 @@ The phone order applies in every tournament state (user decision). Render the st
 
 **Copy:**
 
-| Text        | Final copy                  |
-| ----------- | --------------------------- |
-| Title       | "Spelregels padel \| Blaco" |
-| Heading     | "Padel Americano"           |
-| Intro       | none                        |
-| Empty state | none: static text           |
+| Text        | Final copy                       |
+| ----------- | -------------------------------- |
+| Title       | "Spelregels toernooien \| Blaco" |
+| Heading     | "Het Americano-toernooi"         |
+| Intro       | none                             |
+| Empty state | none: static text                |
 
 **Content blocks (in order):**
 
-1. `h1` "Padel Americano" on the page colour as the page header, without page links.
+1. `h1` "Het Americano-toernooi" on the page colour as the page header, without page links.
 2. The MDX text, unchanged, on a white sheet at a readable line length.
 
 **States:**
@@ -670,7 +670,7 @@ The phone order applies in every tournament state (user decision). Render the st
 
 **Exit:** header.
 
-### `/ladder` Foosball ladder
+### `/ladder` Ladder
 
 **Page colour:** pink
 
@@ -682,14 +682,14 @@ The phone order applies in every tournament state (user decision). Render the st
 
 **Copy:**
 
-| Text              | Final copy                                                                                                     |
-| ----------------- | -------------------------------------------------------------------------------------------------------------- |
-| Title             | "Ladder \| Blaco"                                                                                              |
-| Heading           | "Ladder"                                                                                                       |
-| Intro             | "Wie is de baas van de voetbaltafel? Daag iemand van de trede boven je uit. Als je wint, is die plek van jou." |
-| Intro, new ladder | "Wie is de baas van de voetbaltafel? Iedereen staat nog onderaan, dus daag uit wie je wilt."                   |
-| Intro, empty      | "Wie is de baas van de voetbaltafel?"                                                                          |
-| Empty state       | "Er staat nog niemand op de ladder." with the link "Voeg spelers toe"                                          |
+| Text              | Final copy                                                                                              |
+| ----------------- | ------------------------------------------------------------------------------------------------------- |
+| Title             | "Ladder \| Blaco"                                                                                       |
+| Heading           | "Ladder"                                                                                                |
+| Intro             | "Wie is de beste van kantoor? Daag iemand van de trede boven je uit. Als je wint, is die plek van jou." |
+| Intro, new ladder | "Wie is de beste van kantoor? Iedereen staat nog onderaan, dus daag uit wie je wilt."                   |
+| Intro, empty      | "Wie is de beste van kantoor?"                                                                          |
+| Empty state       | "Er staat nog niemand op de ladder." with the link "Voeg spelers toe"                                   |
 
 **Content blocks (in order):**
 

@@ -24,7 +24,7 @@ export function Layout({ children }: IProps) {
   // The route, not the address: an unknown id shows the neutral 404 page.
   const { pathname } = useRouter();
   const page = getPageColour(pathname);
-  // The ladder is another sport, with its own action.
+  // The ladder is another competition, with its own action.
   const action =
     page === 'ladder'
       ? { href: '/ladder/matches/create', label: 'Wedstrijd registreren' }

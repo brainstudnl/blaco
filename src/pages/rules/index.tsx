@@ -6,9 +6,9 @@ export default function RulesPage() {
   return (
     <>
       <Head>
-        <title>Spelregels padel | Blaco</title>
+        <title>Spelregels toernooien | Blaco</title>
       </Head>
-      <Prose title="Padel Americano">
+      <Prose title="Het Americano-toernooi">
         <Rules />
       </Prose>
     </>

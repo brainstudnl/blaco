@@ -117,7 +117,7 @@ export default function CreateTournament({
               id="name"
               value={name}
               onChange={(event) => setName(event.target.value)}
-              placeholder="Vrijdagmiddagpadel"
+              placeholder="Vrijdagmiddagtoernooi"
               maxLength={255}
               autoComplete="off"
               required
