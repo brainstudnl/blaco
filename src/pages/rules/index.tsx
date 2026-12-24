@@ -8,7 +8,7 @@ export default function RulesPage() {
       <Head>
         <title>Spelregels toernooien | Blaco</title>
       </Head>
-      <Prose title="Het Americano-toernooi">
+      <Prose title="Zo werkt een toernooi">
         <Rules />
       </Prose>
     </>

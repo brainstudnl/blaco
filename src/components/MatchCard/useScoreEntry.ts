@@ -1,5 +1,5 @@
 import { FocusEvent, FormEvent, useEffect, useRef, useState } from 'react';
-import { isValidScore } from '@blaco/domain/standings';
+import { IScoring, isResult } from '@blaco/domain/scoring';
 import type { IMatch } from '@blaco/services/TournamentService';
 import { sendJson } from '@blaco/utils/sendJson';
 import { useRetryFocus } from '@blaco/utils/useRetryFocus';
@@ -14,7 +14,7 @@ const toScore = (input: string) =>
 /** The score fields of one match: what is typed, what is stored and saving. */
 export function useScoreEntry(
   match: IMatch,
-  pointsPerMatch: number,
+  scoring: IScoring,
   onSaved: () => void,
 ) {
   const [stored, setStored] = useState<TScores>([match.scoreA, match.scoreB]);
@@ -43,13 +43,14 @@ export function useScoreEntry(
   const [scoreA, scoreB] = inputs.map(toScore);
   const isEmpty = inputs[0] === '' && inputs[1] === '';
   const isComplete =
-    scoreA !== null &&
-    scoreB !== null &&
-    isValidScore(scoreA, scoreB, pointsPerMatch);
+    scoreA !== null && scoreB !== null && isResult(scoreA, scoreB, scoring);
   const isChanged = scoreA !== stored[0] || scoreB !== stored[1];
   const canSave = isChanged && (isComplete || isEmpty) && !saving;
 
-  /** Fills in the other side: both scores together make the match total. */
+  /**
+   * With a shared total it fills in the other side: both scores together make
+   * the match total.
+   */
   function change(side: 0 | 1, value: string) {
     setError(null);
     setInputs((current) => {
@@ -57,8 +58,12 @@ export function useScoreEntry(
       next[side] = value;
 
       const score = toScore(value);
-      if (score !== null && score <= pointsPerMatch) {
-        next[1 - side] = `${pointsPerMatch - score}`;
+      if (
+        scoring.scoring === 'TOTAL' &&
+        score !== null &&
+        score <= scoring.points
+      ) {
+        next[1 - side] = `${scoring.points - score}`;
       }
       return next;
     });

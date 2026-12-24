@@ -21,24 +21,70 @@ import {
   defaultRoundCount,
   maxCourts,
 } from '@blaco/domain/americano';
+import { TEAM_SIZE, roundsPerCycle } from '@blaco/domain/fixedTeams';
+import {
+  IScoring,
+  POINT_LIMITS,
+  SCORING_PRESETS,
+  TScoring,
+  isScoringPoints,
+} from '@blaco/domain/scoring';
 import { DEFAULT_VENUE, TVenue, VENUES, capitalize } from '@blaco/domain/venue';
 import { IPlayer, listPlayers } from '@blaco/services/PlayerService';
 import { formatCount, pluralize } from '@blaco/utils/formatCount';
+import { describeScoring, formatScoring } from '@blaco/utils/formatScoring';
 import { sendJson } from '@blaco/utils/sendJson';
 import { useRetryFocus } from '@blaco/utils/useRetryFocus';
 import styles from './TournamentCreate.module.css';
 
 const cx = classNames.bind(styles);
 
-const POINTS_OPTIONS = [16, 21, 24, 32].map((points) => ({
-  label: `${points} punten`,
-  value: points,
-}));
-
 const VENUE_OPTIONS = (Object.keys(VENUES) as TVenue[]).map((venue) => ({
   label: capitalize(VENUES[venue].plural),
   value: venue,
 }));
+
+/** How the teams are made. The two fixed ways give the same format. */
+type TTeamMaking = 'ROTATING' | 'DRAWN' | 'CHOSEN';
+
+const TEAM_MAKING: Record<TTeamMaking, { label: string; help: string }> = {
+  ROTATING: {
+    label: 'Wisselende partners',
+    help: 'Een Americano: elke ronde speel je met een andere partner en de punten die je scoort, tellen voor jezelf.',
+  },
+  DRAWN: {
+    label: 'Vaste teams, geloot',
+    help: 'De app loot teams van twee. Elk team speelt tegen alle andere teams.',
+  },
+  CHOSEN: {
+    label: 'Vaste teams, zelf gekozen',
+    help: 'Je stelt zelf teams van twee samen. Elk team speelt tegen alle andere teams.',
+  },
+};
+
+const TEAM_MAKING_OPTIONS = (Object.keys(TEAM_MAKING) as TTeamMaking[]).map(
+  (value) => ({ label: TEAM_MAKING[value].label, value }),
+);
+
+/** The choice after the presets: the user sets the rule and the points. */
+const CUSTOM = 'CUSTOM';
+const DEFAULT_PRESET = SCORING_PRESETS.findIndex(
+  ({ scoring, points }) => scoring === 'TOTAL' && points === 24,
+);
+
+const SCORING_OPTIONS: { label: string; value: number | typeof CUSTOM }[] = [
+  ...SCORING_PRESETS.map((preset, index) => ({
+    label: formatScoring(preset),
+    value: index,
+  })),
+  { label: 'Zelf instellen', value: CUSTOM },
+];
+
+const RULE_OPTIONS: { label: string; value: TScoring }[] = [
+  { label: 'Punten verdelen', value: 'TOTAL' },
+  { label: 'Eerste tot', value: 'FIRST_TO' },
+  { label: 'Vrije uitslag', value: 'FREE' },
+];
 
 export default function CreateTournament({
   players,
@@ -48,8 +94,15 @@ export default function CreateTournament({
   const playersRef = useRef<MultiSelect>(null);
   const [name, setName] = useState('');
   const [playerIds, setPlayerIds] = useState<number[]>([]);
-  const [pointsPerMatch, setPointsPerMatch] = useState(24);
+  const [scoringChoice, setScoringChoice] = useState<number | typeof CUSTOM>(
+    DEFAULT_PRESET,
+  );
+  const [customRule, setCustomRule] = useState<TScoring>('TOTAL');
+  const [customPoints, setCustomPoints] = useState<number | null>(24);
   const [venue, setVenue] = useState<TVenue>(DEFAULT_VENUE);
+  const [teamMaking, setTeamMaking] = useState<TTeamMaking>('ROTATING');
+  // The order of the hand-picked teams: two players in a row are a team.
+  const [teamOrder, setTeamOrder] = useState<number[]>([]);
   // Courts and rounds follow the number of players until the user sets them.
   const [chosenCourts, setChosenCourts] = useState<number | null>(null);
   const [chosenRounds, setChosenRounds] = useState<number | null>(null);
@@ -60,12 +113,57 @@ export default function CreateTournament({
 
   const courtLimit = Math.max(maxCourts(playerIds.length), 1);
   const courts = Math.min(chosenCourts ?? courtLimit, courtLimit);
+  const hasFixedTeams = teamMaking !== 'ROTATING';
+  const isCustom = scoringChoice === CUSTOM;
+  // No scoring while the points the user typed do not fit the rule.
+  const scoring: IScoring | null = !isCustom
+    ? SCORING_PRESETS[scoringChoice]
+    : customRule === 'FREE'
+      ? { scoring: 'FREE', points: 0 }
+      : isScoringPoints(customRule, customPoints)
+        ? { scoring: customRule, points: customPoints! }
+        : null;
   const hasEnoughPlayers = playerIds.length >= PLAYERS_PER_COURT;
-  const rounds =
-    chosenRounds ??
-    (hasEnoughPlayers ? defaultRoundCount(playerIds.length, courts) : 3);
+  const canFormTeams = !hasFixedTeams || playerIds.length % TEAM_SIZE === 0;
+  const rounds = chosenRounds ?? suggestRounds();
   const resting = Math.max(playerIds.length - courts * PLAYERS_PER_COURT, 0);
-  const canSave = !!name.trim() && hasEnoughPlayers && !saving;
+  const canSave =
+    !!name.trim() &&
+    hasEnoughPlayers &&
+    canFormTeams &&
+    scoring !== null &&
+    !saving;
+
+  // Players keep their place in a team; new ones join at the end.
+  const seats = [
+    ...teamOrder.filter((id) => playerIds.includes(id)),
+    ...playerIds.filter((id) => !teamOrder.includes(id)),
+  ];
+  const teams = Array.from(
+    { length: Math.floor(seats.length / TEAM_SIZE) },
+    (_, team) => seats.slice(team * TEAM_SIZE, (team + 1) * TEAM_SIZE),
+  );
+  const showTeams = teamMaking === 'CHOSEN' && hasEnoughPlayers && canFormTeams;
+  const playerNames = new Map(players.map(({ id, name }) => [id, name]));
+
+  /** The rounds after which everyone has met: partners, or the other teams. */
+  function suggestRounds() {
+    if (!hasEnoughPlayers || !canFormTeams) return 3;
+    if (!hasFixedTeams) return defaultRoundCount(playerIds.length, courts);
+
+    return Math.min(
+      roundsPerCycle(playerIds.length / TEAM_SIZE, courts),
+      MAX_ROUNDS,
+    );
+  }
+
+  /** Puts a player on a seat. Whoever sat there takes the player's old seat. */
+  function seatPlayer(seat: number, playerId: number) {
+    const next = [...seats];
+    const from = next.indexOf(playerId);
+    [next[seat], next[from]] = [next[from], next[seat]];
+    setTeamOrder(next);
+  }
 
   /** PrimeReact only closes the list on Escape while the field has focus. */
   function closePlayersOnEscape(event: KeyboardEvent) {
@@ -86,7 +184,17 @@ export default function CreateTournament({
       const { id } = await sendJson<{ id: number }>(
         '/api/tournaments',
         'POST',
-        { name, playerIds, courts, venue, rounds, pointsPerMatch },
+        {
+          name,
+          playerIds,
+          courts,
+          venue,
+          rounds,
+          scoring: scoring!.scoring,
+          pointsPerMatch: scoring!.points,
+          format: hasFixedTeams ? 'FIXED_TEAMS' : 'AMERICANO',
+          teams: teamMaking === 'CHOSEN' ? teams : undefined,
+        },
       );
       await router.push(`/tournaments/${id}`);
     } catch (caught) {
@@ -105,8 +213,8 @@ export default function CreateTournament({
         links={[{ href: '/rules', label: 'Spelregels' }]}
       >
         <p>
-          Een Americano: elke ronde speel je met een andere partner en de punten
-          die je scoort, tellen voor jezelf.
+          Kies wie er meedoen en hoe de teams worden gemaakt. De app maakt het
+          speelschema.
         </p>
       </PageHeader>
 
@@ -164,9 +272,58 @@ export default function CreateTournament({
               aria-describedby="players-help"
             />
             <small id="players-help" className={cx(styles.help)}>
-              {describePlayers(playerIds.length, courts, resting, venue)}
+              {canFormTeams
+                ? describePlayers(playerIds.length, courts, resting, venue)
+                : `${formatCount(playerIds.length, 'speler', 'spelers')} gekozen.`}
             </small>
           </div>
+
+          <div className={cx(styles.group, styles.full)}>
+            <label htmlFor="team-making">Teams</label>
+            <Dropdown
+              inputId="team-making"
+              value={teamMaking}
+              onChange={(event) => setTeamMaking(event.value)}
+              options={TEAM_MAKING_OPTIONS}
+              checkmark
+              aria-describedby="team-making-help"
+            />
+            <small id="team-making-help" className={cx(styles.help)}>
+              {TEAM_MAKING[teamMaking].help}
+            </small>
+          </div>
+
+          {canFormTeams ? null : (
+            <ErrorMessage className={cx(styles.notice, styles.full)} polite>
+              Vaste teams zijn met een even aantal spelers. Kies een speler
+              erbij of haal er een weg.
+            </ErrorMessage>
+          )}
+
+          {showTeams ? (
+            <div className={cx(styles.teams, styles.full)}>
+              {teams.map((team, index) => (
+                <fieldset key={index} className={cx(styles.team)}>
+                  <legend>Team {index + 1}</legend>
+                  {team.map((playerId, place) => (
+                    <Dropdown
+                      key={place}
+                      value={playerId}
+                      onChange={(event) =>
+                        seatPlayer(index * TEAM_SIZE + place, event.value)
+                      }
+                      options={seats.map((id) => ({
+                        label: playerNames.get(id),
+                        value: id,
+                      }))}
+                      checkmark
+                      aria-label={`Team ${index + 1}, speler ${place + 1}`}
+                    />
+                  ))}
+                </fieldset>
+              ))}
+            </div>
+          ) : null}
 
           <div className={cx(styles.group)}>
             <label htmlFor="venue">Jullie spelen op</label>
@@ -211,15 +368,60 @@ export default function CreateTournament({
           </div>
 
           <div className={cx(styles.group)}>
-            <label htmlFor="points">Punten per wedstrijd</label>
+            <label htmlFor="scoring">Telling</label>
             <Dropdown
-              inputId="points"
-              value={pointsPerMatch}
-              onChange={(event) => setPointsPerMatch(event.value)}
-              options={POINTS_OPTIONS}
+              inputId="scoring"
+              value={scoringChoice}
+              onChange={(event) => setScoringChoice(event.value)}
+              options={SCORING_OPTIONS}
               checkmark
+              aria-describedby="scoring-help"
             />
+            {isCustom ? null : (
+              <small id="scoring-help" className={cx(styles.help)}>
+                {describeScoring(scoring!)}
+              </small>
+            )}
           </div>
+
+          {isCustom ? (
+            <fieldset className={cx(styles.custom, styles.full)}>
+              <legend className="p-hidden-accessible">Telling instellen</legend>
+              <div className={cx(styles.group)}>
+                <label htmlFor="scoring-rule">Regel</label>
+                <Dropdown
+                  inputId="scoring-rule"
+                  value={customRule}
+                  onChange={(event) => setCustomRule(event.value)}
+                  options={RULE_OPTIONS}
+                  checkmark
+                />
+              </div>
+              {customRule === 'FREE' ? null : (
+                <div className={cx(styles.group)}>
+                  <label htmlFor="scoring-points">Punten</label>
+                  <InputNumber
+                    inputId="scoring-points"
+                    value={customPoints}
+                    onValueChange={(event) =>
+                      setCustomPoints(event.value ?? null)
+                    }
+                    min={POINT_LIMITS[customRule].min}
+                    max={POINT_LIMITS[customRule].max}
+                    showButtons
+                    buttonLayout="horizontal"
+                    incrementButtonIcon="pi pi-plus"
+                    decrementButtonIcon="pi pi-minus"
+                  />
+                </div>
+              )}
+              <small id="scoring-help" className={cx(styles.help, styles.full)}>
+                {scoring
+                  ? describeScoring(scoring)
+                  : `Vul een aantal punten in van ${POINT_LIMITS[customRule].min} tot ${POINT_LIMITS[customRule].max}.`}
+              </small>
+            </fieldset>
+          ) : null}
 
           {error ? (
             <ErrorMessage className={cx(styles.full)}>{error}</ErrorMessage>

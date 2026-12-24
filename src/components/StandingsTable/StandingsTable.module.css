@@ -72,6 +72,13 @@
   font-weight: var(--weight-medium);
 }
 
+/* The two players of a fixed team, one under the other. */
+.members {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-1);
+}
+
 .counts {
   margin-top: var(--space-1);
   color: var(--text-secondary);

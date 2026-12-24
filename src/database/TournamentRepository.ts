@@ -1,6 +1,6 @@
-import { Prisma, Venue } from '@prisma/client';
+import { Prisma, Scoring, TournamentFormat, Venue } from '@prisma/client';
 import prisma from '@blaco/database/db';
-import { IScheduledRound } from '@blaco/domain/americano';
+import { IScheduledRound, TPair } from '@blaco/domain/americano';
 
 const tournamentWithSchedule = {
   players: { include: { player: true } },
@@ -40,21 +40,36 @@ export async function getTournament(
   });
 }
 
-/** Stores the tournament with its players, rounds and matches in one go. */
+/**
+ * Stores the tournament with its players, rounds and matches in one go. With
+ * fixed teams, every player gets the number of their team.
+ */
 export async function insertTournament(
   data: {
     name: string;
     points_per_match: number;
+    scoring: Scoring;
     courts: number;
     venue: Venue;
+    format: TournamentFormat;
   },
   playerIds: number[],
   rounds: IScheduledRound[],
+  teams?: TPair[],
 ) {
+  const teamOf = new Map(
+    teams?.flatMap((team, index) => team.map((id) => [id, index + 1])),
+  );
+
   return await prisma.tournament.create({
     data: {
       ...data,
-      players: { create: playerIds.map((player_id) => ({ player_id })) },
+      players: {
+        create: playerIds.map((player_id) => ({
+          player_id,
+          team: teamOf.get(player_id) ?? null,
+        })),
+      },
       rounds: {
         create: rounds.map(({ number, matches }) => ({
           number,

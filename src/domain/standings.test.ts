@@ -117,3 +117,28 @@ describe('isValidScore', () => {
     expect(isValidScore(scoreA, scoreB, total)).toBe(false);
   });
 });
+
+describe('computeStandings by wins', () => {
+  const matches: IMatchResult[] = [
+    // Player 1 wins twice with low scores; player 2 loses twice, narrowly.
+    { sideA: [1], sideB: [2], scoreA: 6, scoreB: 5 },
+    { sideA: [1], sideB: [3], scoreA: 6, scoreB: 5 },
+    { sideA: [2], sideB: [3], scoreA: 5, scoreB: 6 },
+    { sideA: [4], sideB: [2], scoreA: 0, scoreB: 6 },
+  ];
+
+  test('puts wins before points scored', () => {
+    const byWins = computeStandings([1, 2, 3, 4], matches, 'WINS');
+    const byPoints = computeStandings([1, 2, 3, 4], matches);
+
+    expect(byWins.map(({ playerId }) => playerId)).toEqual([1, 2, 3, 4]);
+    expect(byPoints.map(({ playerId }) => playerId)).toEqual([2, 1, 3, 4]);
+  });
+
+  test('breaks equal wins on point difference', () => {
+    const standings = computeStandings([3, 2], matches, 'WINS');
+
+    // Both won once: player 2 is +4, player 3 is 0.
+    expect(standings.map(({ playerId }) => playerId)).toEqual([2, 3]);
+  });
+});

@@ -247,7 +247,7 @@ function arrangeRound(
   };
 }
 
-function shuffle<T>(items: T[], random: TRandom): T[] {
+export function shuffle<T>(items: T[], random: TRandom): T[] {
   const result = [...items];
   for (let i = result.length - 1; i > 0; i--) {
     const j = Math.floor(random() * (i + 1));

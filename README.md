@@ -2,7 +2,7 @@
 
 Brainstud's competition tracker, for any sport or game. It has two formats.
 
-**Tournaments** are Americano tournaments: every round you play with a different partner, and the points your side scores count for you. The app makes the schedule, takes the scores and keeps a ranking over all tournaments.
+**Tournaments** are played two against two. You choose how the teams are made: new partners every round (an Americano), where the points your side scores count for you, or fixed teams that all play each other. Fixed teams are drawn by the app or picked by hand. A match shares a fixed number of points, goes to the first side that reaches a number, or takes any result. The app makes the schedule, takes the scores and keeps a ranking over all tournaments.
 
 **Ladder** is the ladder competition: you challenge someone on the level above, and take their place when you win.
 

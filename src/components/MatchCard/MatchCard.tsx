@@ -4,8 +4,10 @@ import { InputText } from 'primereact/inputtext';
 import { useId } from 'react';
 import { ErrorMessage } from '@blaco/components/ErrorMessage';
 import { PlayerChip } from '@blaco/components/PlayerChip';
+import type { IScoring } from '@blaco/domain/scoring';
 import { TVenue, VENUES, capitalize } from '@blaco/domain/venue';
 import type { IMatch } from '@blaco/services/TournamentService';
+import { formatCount } from '@blaco/utils/formatCount';
 import styles from './MatchCard.module.css';
 import { SaveState } from './SaveState';
 import { useScoreEntry } from './useScoreEntry';
@@ -14,16 +16,16 @@ const cx = classNames.bind(styles);
 
 interface IProps {
   match: IMatch;
-  pointsPerMatch: number;
+  scoring: IScoring;
   /** What the match is played on: the court is a "Baan", "Tafel" and so on. */
   venue: TVenue;
   /** Called after the score is stored, so the page can load the new standings. */
   onSaved: () => void;
 }
 
-export function MatchCard({ match, pointsPerMatch, venue, onSaved }: IProps) {
+export function MatchCard({ match, scoring, venue, onSaved }: IProps) {
   const court = `${capitalize(VENUES[venue].singular)} ${match.court}`;
-  const entry = useScoreEntry(match, pointsPerMatch, onSaved);
+  const entry = useScoreEntry(match, scoring, onSaved);
   const hintId = useId();
   const [storedA, storedB] = entry.stored;
   const isStored = storedA !== null && storedB !== null;
@@ -92,9 +94,7 @@ export function MatchCard({ match, pointsPerMatch, venue, onSaved }: IProps) {
           {entry.isInvalid ? (
             <div id={hintId}>
               <ErrorMessage className={cx(styles.message)} polite>
-                {entry.inputs.includes('')
-                  ? `Vul bij beide kanten punten in. Het totaal moet ${pointsPerMatch} punten zijn.`
-                  : `Het totaal moet ${pointsPerMatch} punten zijn. Pas de punten aan.`}
+                {describeProblem(scoring, entry.inputs.includes(''))}
               </ErrorMessage>
             </div>
           ) : null}
@@ -116,4 +116,20 @@ export function MatchCard({ match, pointsPerMatch, venue, onSaved }: IProps) {
       ) : null}
     </form>
   );
+}
+
+/** What is wrong with the typed scores, and what to do about it. */
+function describeProblem({ scoring, points }: IScoring, isIncomplete: boolean) {
+  if (scoring === 'TOTAL') {
+    return isIncomplete
+      ? `Vul bij beide kanten punten in. Het totaal moet ${points} punten zijn.`
+      : `Het totaal moet ${points} punten zijn. Pas de punten aan.`;
+  }
+  if (scoring === 'FIRST_TO') {
+    return isIncomplete
+      ? `Vul bij beide kanten punten in. De winnaar heeft ${formatCount(points, 'punt', 'punten')}.`
+      : `De winnaar heeft ${formatCount(points, 'punt', 'punten')} en de ander minder. Pas de punten aan.`;
+  }
+
+  return 'Vul bij beide kanten punten in.';
 }

@@ -12,6 +12,8 @@ const cx = classNames.bind(styles);
 interface IRow extends IStanding {
   name: string;
   tournaments?: number;
+  /** The players of a fixed team: the row then stands for the team. */
+  members?: { id: number; name: string }[];
 }
 
 interface IProps {
@@ -21,6 +23,8 @@ interface IProps {
    * on a phone; a single tournament shows the point difference there.
    */
   overall?: boolean;
+  /** The rows are fixed teams, not players. */
+  teams?: boolean;
 }
 
 const average = new Intl.NumberFormat('nl', {
@@ -54,11 +58,23 @@ function renderRank(row: IRow) {
   );
 }
 
-export function StandingsTable({ standings, overall = false }: IProps) {
+export function StandingsTable({
+  standings,
+  overall = false,
+  teams = false,
+}: IProps) {
   function renderPlayer(row: IRow) {
     return (
       <>
-        <PlayerChip name={row.name} />
+        {row.members ? (
+          <span className={cx(styles.members)}>
+            {row.members.map((member) => (
+              <PlayerChip key={member.id} name={member.name} />
+            ))}
+          </span>
+        ) : (
+          <PlayerChip name={row.name} />
+        )}
         <DotRow
           className={cx(styles.counts)}
           items={[
@@ -102,7 +118,11 @@ export function StandingsTable({ standings, overall = false }: IProps) {
         {...cells(styles.rank)}
         body={renderRank}
       />
-      <Column header="Speler" {...cells(styles.player)} body={renderPlayer} />
+      <Column
+        header={teams ? 'Team' : 'Speler'}
+        {...cells(styles.player)}
+        body={renderPlayer}
+      />
       {overall ? (
         <Column field="tournaments" header="Toernooien" {...wide} />
       ) : null}
