@@ -32,7 +32,7 @@ export default function TournamentPage({
   return (
     <>
       <Head>
-        <title>{`${tournament.name} | Brainstud Padel`}</title>
+        <title>{`${tournament.name} | Blaco`}</title>
       </Head>
 
       <header className={cx(styles.header)}>

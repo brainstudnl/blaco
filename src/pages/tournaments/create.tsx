@@ -75,7 +75,7 @@ export default function CreateTournament({
   return (
     <>
       <Head>
-        <title>Nieuw toernooi | Brainstud Padel</title>
+        <title>Nieuw toernooi | Blaco</title>
       </Head>
       <h1>Nieuw toernooi</h1>
       <p className="intro">

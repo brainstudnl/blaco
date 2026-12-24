@@ -18,7 +18,7 @@ export default function TournamentsPage({
   return (
     <>
       <Head>
-        <title>Toernooien | Brainstud Padel</title>
+        <title>Toernooien | Blaco</title>
       </Head>
       <h1>Toernooien</h1>
 

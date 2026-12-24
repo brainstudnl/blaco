@@ -39,7 +39,7 @@ export default function PlayersPage({
   return (
     <>
       <Head>
-        <title>Spelers | Brainstud Padel</title>
+        <title>Spelers | Blaco</title>
       </Head>
       <h1>Spelers</h1>
 

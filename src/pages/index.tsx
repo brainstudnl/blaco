@@ -10,7 +10,7 @@ export default function Home({
   return (
     <>
       <Head>
-        <title>Ranglijst | Brainstud Padel</title>
+        <title>Ranglijst | Blaco</title>
       </Head>
       <h1>Ranglijst</h1>
       <p className="intro">
