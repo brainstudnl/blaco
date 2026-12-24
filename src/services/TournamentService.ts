@@ -37,6 +37,7 @@ import {
   computeStandings,
 } from '@blaco/domain/standings';
 import { TVenue, VENUES, isVenue } from '@blaco/domain/venue';
+import { parseDateOnly } from '@blaco/utils/dateOnly';
 import { formatCount } from '@blaco/utils/formatCount';
 import { IPlayer } from './PlayerService';
 import { NotFoundError, ValidationError } from './errors';
@@ -46,7 +47,8 @@ export type TTournamentStatus = 'planned' | 'active' | 'finished';
 export interface ITournamentSummary {
   id: number;
   name: string;
-  createdAt: string;
+  /** The day the tournament starts, as "2026-12-23". */
+  startsOn: string;
   playerCount: number;
   matchesPlayed: number;
   matchesTotal: number;
@@ -107,7 +109,7 @@ export async function listTournaments(): Promise<ITournamentSummary[]> {
     return {
       id: tournament.id,
       name: tournament.name,
-      createdAt: tournament.created_at.toISOString(),
+      startsOn: toDay(tournament.starts_on),
       playerCount: tournament._count.players,
       matchesPlayed,
       matchesTotal: matches.length,
@@ -128,10 +130,11 @@ export async function getTournamentDetail(
 export async function createTournament(
   input: unknown,
 ): Promise<{ id: number }> {
-  const { name, playerIds, courts, venue, format, rounds, scoring } =
+  const { name, playerIds, courts, venue, format, rounds, scoring, startsOn } =
     parseTournamentInput(input);
   const data = {
     name,
+    starts_on: startsOn,
     courts,
     venue,
     format,
@@ -212,6 +215,7 @@ function parseTournamentInput(input: unknown) {
     rounds,
     scoring,
     pointsPerMatch,
+    startsOn,
   } = (input ?? {}) as Record<string, unknown>;
 
   const trimmedName = typeof name === 'string' ? name.trim() : '';
@@ -219,6 +223,13 @@ function parseTournamentInput(input: unknown) {
   if (trimmedName.length > 255) {
     throw new ValidationError(
       'De naam is maximaal 255 tekens lang. Maak de naam korter.',
+    );
+  }
+
+  const startDate = parseDateOnly(startsOn);
+  if (!startDate) {
+    throw new ValidationError(
+      'Vul een startdatum in, bijvoorbeeld 23-12-2026.',
     );
   }
 
@@ -280,6 +291,7 @@ function parseTournamentInput(input: unknown) {
     format,
     rounds,
     scoring: parseScoring(scoring, pointsPerMatch),
+    startsOn: startDate,
   };
 }
 
@@ -310,6 +322,11 @@ function isIntegerBetween(
     value >= min &&
     value <= max
   );
+}
+
+/** The database keeps a day as midnight UTC. */
+function toDay(date: Date): string {
+  return date.toISOString().slice(0, 10);
 }
 
 function getStatus(played: number, total: number): TTournamentStatus {
@@ -383,7 +400,7 @@ function toTournamentDetail(
   return {
     id: tournament.id,
     name: tournament.name,
-    createdAt: tournament.created_at.toISOString(),
+    startsOn: toDay(tournament.starts_on),
     playerCount: players.length,
     matchesPlayed,
     matchesTotal: matches.length,

@@ -6,6 +6,7 @@ import type {
 import Head from 'next/head';
 import { useRouter } from 'next/router';
 import { Button } from 'primereact/button';
+import { Calendar } from 'primereact/calendar';
 import { Dropdown } from 'primereact/dropdown';
 import { InputNumber } from 'primereact/inputnumber';
 import { InputText } from 'primereact/inputtext';
@@ -31,6 +32,7 @@ import {
 } from '@blaco/domain/scoring';
 import { DEFAULT_VENUE, TVenue, VENUES, capitalize } from '@blaco/domain/venue';
 import { IPlayer, listPlayers } from '@blaco/services/PlayerService';
+import { toDateOnly } from '@blaco/utils/dateOnly';
 import { formatCount, pluralize } from '@blaco/utils/formatCount';
 import { describeScoring, formatScoring } from '@blaco/utils/formatScoring';
 import { sendJson } from '@blaco/utils/sendJson';
@@ -93,6 +95,7 @@ export default function CreateTournament({
   const formRef = useRef<HTMLFormElement>(null);
   const playersRef = useRef<MultiSelect>(null);
   const [name, setName] = useState('');
+  const [startsOn, setStartsOn] = useState<Date | null>(() => new Date());
   const [playerIds, setPlayerIds] = useState<number[]>([]);
   const [scoringChoice, setScoringChoice] = useState<number | typeof CUSTOM>(
     DEFAULT_PRESET,
@@ -132,6 +135,7 @@ export default function CreateTournament({
     hasEnoughPlayers &&
     canFormTeams &&
     scoring !== null &&
+    startsOn !== null &&
     !saving;
 
   // Players keep their place in a team; new ones join at the end.
@@ -186,6 +190,7 @@ export default function CreateTournament({
         'POST',
         {
           name,
+          startsOn: toDateOnly(startsOn!),
           playerIds,
           courts,
           venue,
@@ -226,7 +231,7 @@ export default function CreateTournament({
         </EmptyState>
       ) : (
         <form ref={formRef} className={cx(styles.form)} onSubmit={handleSubmit}>
-          <div className={cx(styles.group, styles.full)}>
+          <div className={cx(styles.group)}>
             <label htmlFor="name">Naam</label>
             <InputText
               id="name"
@@ -236,6 +241,17 @@ export default function CreateTournament({
               maxLength={255}
               autoComplete="off"
               required
+            />
+          </div>
+
+          <div className={cx(styles.group)}>
+            <label htmlFor="starts-on">Startdatum</label>
+            <Calendar
+              inputId="starts-on"
+              value={startsOn}
+              onChange={(event) => setStartsOn(event.value ?? null)}
+              dateFormat="dd-mm-yy"
+              placeholder="dd-mm-jjjj"
             />
           </div>
 

@@ -17,8 +17,8 @@ import {
   getTournamentDetail,
 } from '@blaco/services/TournamentService';
 import { NotFoundError } from '@blaco/services/errors';
+import { formatDay } from '@blaco/utils/dateOnly';
 import { formatCount } from '@blaco/utils/formatCount';
-import { formatDate } from '@blaco/utils/formatDate';
 import styles from './TournamentDetail.module.css';
 
 const cx = classNames.bind(styles);
@@ -69,7 +69,7 @@ export default function TournamentPage({
           <StatusTag status={tournament.status} onPage />
           <DotRow
             items={[
-              formatDate(tournament.createdAt),
+              formatDay(tournament.startsOn),
               formatCount(tournament.playerCount, 'speler', 'spelers'),
               tournament.format === 'FIXED_TEAMS'
                 ? 'vaste teams'

@@ -10,8 +10,8 @@ import {
   ITournamentSummary,
   listTournaments,
 } from '@blaco/services/TournamentService';
+import { formatDay } from '@blaco/utils/dateOnly';
 import { formatCount } from '@blaco/utils/formatCount';
-import { formatDate } from '@blaco/utils/formatDate';
 import styles from './Tournaments.module.css';
 
 const cx = classNames.bind(styles);
@@ -37,7 +37,7 @@ export default function TournamentsPage({
                 <span className={cx(styles.name)}>{tournament.name}</span>
                 <span className={cx(styles.status)}>
                   <StatusTag status={tournament.status} />
-                  {formatDate(tournament.createdAt)}
+                  {formatDay(tournament.startsOn)}
                 </span>
                 <DotRow
                   items={[
