@@ -1,4 +1,4 @@
-# JOURNEY: Brainstud Padel
+# JOURNEY: Blaco
 
 The structure of the app: who uses it, how it is organised and what each page contains. Colour, type, shape and the other visual values are set in DESIGN.md (locked on 2026-12-23). All Dutch interface text in this file is final. A word in braces, such as `{points}`, is filled in by the app; the examples show real values.
 
@@ -20,7 +20,7 @@ The job is practical (keep score) and social (playful competition between collea
 One app with two sport sections and one shared page. The structure is flat: four links in the header, at most two levels below them.
 
 ```
-Brainstud Padel
+Blaco
 ├── Ranglijst            /                        padel
 │   (Spelregels          /rules                   padel)
 ├── Toernooien           /tournaments             padel
@@ -98,9 +98,9 @@ The two rules pages keep their own text, including "deelnemers" and "scores".
 
 Texts that appear on more than one page or belong to no single page. Page texts are in "Page specs".
 
-**Page titles:** `<page> | Brainstud Padel` on all ten pages. A tournament uses its own name as `<page>`.
+**Page titles:** `<page> | Blaco` on all ten pages. A tournament uses its own name as `<page>`.
 
-**Header:** "Brainstud Padel", "Ranglijst", "Toernooien", "Ladder", "Spelers", "Nieuw toernooi", "Wedstrijd registreren". Navigation name: "Hoofdmenu". Page links: "Bekijk de toernooien", "Gespeelde wedstrijden", "Spelregels".
+**Header:** "Blaco", "Ranglijst", "Toernooien", "Ladder", "Spelers", "Nieuw toernooi", "Wedstrijd registreren". Navigation name: "Hoofdmenu". Page links: "Bekijk de toernooien", "Gespeelde wedstrijden", "Spelregels".
 
 **Status tags:** "Gepland", "Bezig", "Afgerond". **Round mark:** "Nu".
 
@@ -245,7 +245,7 @@ Every button, input, standalone link and overlay option is at least 44px high **
 
 Neutral on every page. It holds, in this code order:
 
-1. **App name** "Brainstud Padel", a link to `/`. Plain text, heavy weight, never wraps.
+1. **App name** "Blaco", a link to `/`. Plain text, heavy weight, never wraps.
 2. **Action button**: "Wedstrijd registreren" (to `/ladder/matches/create`) under `/ladder`, otherwise "Nieuw toernooi" (to `/tournaments/create`).
 3. **Navigation** (`nav`, name "Hoofdmenu"): Ranglijst, Toernooien, Ladder, Spelers. The current link has `aria-current="page"` and a bar under it, so colour is not the only signal. Each label stays on one line.
 
@@ -254,14 +254,14 @@ The action goes to a page, so it is a link styled as a button.
 **At 360px** (two rows, 107px high, scrolls away with the page; the same up to 767px):
 
 ```
-| Brainstud Padel            [ Nieuw toernooi ] |   row 1, 44px targets
+| Blaco                      [ Nieuw toernooi ] |   row 1, 44px targets
 | Ranglijst  Toernooien  Ladder  Spelers        |   row 2, tabs 48px
 ```
 
 **At desktop width** (768px and up, one row, 63px high, stays fixed):
 
 ```
-| Brainstud Padel     Ranglijst Toernooien Ladder Spelers     [ Nieuw toernooi ] |
+| Blaco               Ranglijst Toernooien Ladder Spelers     [ Nieuw toernooi ] |
 ```
 
 - Desktop order is name, tabs, button. Render the button before the `nav` for phone and after it for desktop, and hide one (see "Order on screen").
@@ -443,7 +443,7 @@ Known limit: all rounds are listed in order, so later rounds need more scrolling
 
 | Text        | Final copy                                                                                        |
 | ----------- | ------------------------------------------------------------------------------------------------- |
-| Title       | "Ranglijst \| Brainstud Padel"                                                                    |
+| Title       | "Ranglijst \| Blaco"                                                                              |
 | Heading     | "Ranglijst"                                                                                       |
 | Intro       | "De punten van alle toernooien bij elkaar. Wie bovenaan staat, mag opscheppen."                   |
 | Empty state | "Nog geen uitslagen. Start een toernooi of vul een uitslag in, dan verschijnt hier de ranglijst." |
@@ -478,7 +478,7 @@ Known limit: all rounds are listed in order, so later rounds need more scrolling
 
 | Text        | Final copy                                                          |
 | ----------- | ------------------------------------------------------------------- |
-| Title       | "Toernooien \| Brainstud Padel"                                     |
+| Title       | "Toernooien \| Blaco"                                               |
 | Heading     | "Toernooien"                                                        |
 | Intro       | none                                                                |
 | Empty state | "De banen zijn nog leeg." with the link "Start het eerste toernooi" |
@@ -513,7 +513,7 @@ Known limit: all rounds are listed in order, so later rounds need more scrolling
 
 | Text              | Final copy                                                                                               |
 | ----------------- | -------------------------------------------------------------------------------------------------------- |
-| Title             | "{name} \| Brainstud Padel"                                                                              |
+| Title             | "{name} \| Blaco"                                                                                        |
 | Heading           | "{name}", the tournament name                                                                            |
 | Intro (meta line) | "{date} · {players} spelers · {points} punten per wedstrijd · {played} van {total} wedstrijden gespeeld" |
 | Section headings  | "Rondes", "Ronde {round}", "Stand"                                                                       |
@@ -561,7 +561,7 @@ The phone order applies in every tournament state (user decision). Render the st
 
 | Text         | Final copy                                                                                                  |
 | ------------ | ----------------------------------------------------------------------------------------------------------- |
-| Title        | "Nieuw toernooi \| Brainstud Padel"                                                                         |
+| Title        | "Nieuw toernooi \| Blaco"                                                                                   |
 | Heading      | "Nieuw toernooi"                                                                                            |
 | Intro        | "Een Americano: elke ronde speel je met een andere partner en de punten die je scoort, tellen voor jezelf." |
 | Labels       | "Naam", "Spelers", "Banen", "Rondes", "Punten per wedstrijd" (choices "{points} punten")                    |
@@ -610,7 +610,7 @@ The phone order applies in every tournament state (user decision). Render the st
 
 | Text        | Final copy                            |
 | ----------- | ------------------------------------- |
-| Title       | "Spelregels padel \| Brainstud Padel" |
+| Title       | "Spelregels padel \| Blaco"           |
 | Heading     | "Padel Americano" (from the MDX file) |
 | Intro       | none                                  |
 | Empty state | none: static text                     |
@@ -642,7 +642,7 @@ The phone order applies in every tournament state (user decision). Render the st
 
 | Text        | Final copy                                                    |
 | ----------- | ------------------------------------------------------------- |
-| Title       | "Spelers \| Brainstud Padel"                                  |
+| Title       | "Spelers \| Blaco"                                            |
 | Heading     | "Spelers"                                                     |
 | Intro       | none                                                          |
 | Form        | label "Nieuwe speler", placeholder "Naam", button "Toevoegen" |
@@ -681,7 +681,7 @@ The phone order applies in every tournament state (user decision). Render the st
 
 | Text              | Final copy                                                                                                     |
 | ----------------- | -------------------------------------------------------------------------------------------------------------- |
-| Title             | "Ladder \| Brainstud Padel"                                                                                    |
+| Title             | "Ladder \| Blaco"                                                                                              |
 | Heading           | "Ladder"                                                                                                       |
 | Intro             | "Wie is de baas van de voetbaltafel? Daag iemand van de trede boven je uit. Als je wint, is die plek van jou." |
 | Intro, new ladder | "Wie is de baas van de voetbaltafel? Iedereen staat nog onderaan, dus daag uit wie je wilt."                   |
@@ -722,7 +722,7 @@ So a row holds **3 players at 360px** (3 × 96 + 16 = 304 of 328px) and **2 at 3
 
 | Text        | Final copy                                                                     |
 | ----------- | ------------------------------------------------------------------------------ |
-| Title       | "Gespeelde wedstrijden \| Brainstud Padel"                                     |
+| Title       | "Gespeelde wedstrijden \| Blaco"                                               |
 | Heading     | "Gespeelde wedstrijden"                                                        |
 | Intro       | none                                                                           |
 | Empty state | "Het wachten is op de eerste wedstrijd." with the link "Wedstrijd registreren" |
@@ -757,7 +757,7 @@ So a row holds **3 players at 360px** (3 × 96 + 16 = 304 of 328px) and **2 at 3
 
 | Text           | Final copy                                                                             |
 | -------------- | -------------------------------------------------------------------------------------- |
-| Title          | "Wedstrijd registreren \| Brainstud Padel"                                             |
+| Title          | "Wedstrijd registreren \| Blaco"                                                       |
 | Heading        | "Wedstrijd registreren"                                                                |
 | Intro          | none                                                                                   |
 | Group headings | "Uitdager", "Uitgedaagde"                                                              |
@@ -811,7 +811,7 @@ Two columns from 768px (groups side by side), one below. Each label is linked to
 
 | Text        | Final copy                                |
 | ----------- | ----------------------------------------- |
-| Title       | "Spelregels ladder \| Brainstud Padel"    |
+| Title       | "Spelregels ladder \| Blaco"              |
 | Heading     | "De laddercompetitie" (from the MDX file) |
 | Intro       | none                                      |
 | Empty state | none: static text                         |
